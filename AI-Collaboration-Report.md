@@ -1,2 +1,1 @@
-# AI Collaboration Report
 # NoTouch
