@@ -1,12 +1,12 @@
 # NoTouch
 ## Table of Contents
-* [Document Revision History](Requirements-and-Specifications#1.-Document-Revision-History)
-* Project Abstract
-* Customer
-* Competitive Landscape
-* Functional Requirements
-* Non-Functional Requirements
-* User Interface Requirements
+* [Document Revision History](Requirements-and-Specifications#1-document-revision-history)
+* [Project Abstract](Requirements-and-Specifications#2-project-abstract)
+* [Customer](Requirements-and-Specifications#3-customer)
+* [Competitive Landscape](Requirements-and-Specifications#4-competitive-landscape)
+* [Functional Requirements](Requirements-and-Specifications#5-functional-requirements)
+* [Non-Functional Requirements](Requirements-and-Specifications#6-non-functional-requirements)
+* [User Interface Requirements](Requirements-and-Specifications#7-user-interface-requirements)
 
 # 1. Document Revision History
 | Version | Date | Description |
@@ -20,10 +20,11 @@ NoTouch is an Android prototype that explores hands-free smartphone interaction 
 # 3. Customer
 
 # 4. Competitive Landscape
+| Features | No Touch | Apple Gaze Tracker | Siri | Others |
+|----------|----------|--------------------|------|--------|
+
 # 5. Functional Requirements
 # 6. Non-Functional Requirements
 # 7. User Interface Requirements
 ### App Home Screen & Calibration Workflow
-![Calibration Workflow](url)
-
-
+<img width=70% alt="Screenshot 2026-10-23 010639" src="https://github.com/user-attachments/assets/14b12352-3a0a-46b5-bba2-0f0f91ce33a5" />
