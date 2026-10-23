@@ -11,7 +11,7 @@
 | Version | Date | Description |
 |---------|------|-----------------------------|
 | Rev.1.0 | 2026.10.09 | Initial Version; Related research on calibration pipeline design|
-| Rev.2.0 | 2026.10.23 | Branch descriptions, designed pipeline,  |
+| Rev.2.0 | 2026.10.23 | Branch descriptions, high-level architecture, pipeline, tech-stack added|
 
 # 2. Branch Description
 Since the last iteration, branches were created for developing features and front-end. No merging has yet been done because all branches are still under development/ just finished development. Merging will be done starting in the next iteration. Current branches and states are as follow:
@@ -20,8 +20,7 @@ Since the last iteration, branches were created for developing features and fron
 | `main` | Initial baseline UI, camera setup, and calibration | ❌ | ❌ | ❌ |
 | `feature/home-screen` | Refined home screen based on the Figma design; app tutorial; baseline camera setup and calibration | ❌ | ❌ | ✅ |
 | `feature/gaze-dwell-click` | Refined home screen, baseline camera setup and calibration, and gaze dwell-click | ✅ | ❌ | ❌ |
-| `home-gaze-integration` | Integrate the whole end-to-end pipeline, add more features including advanced scrolling, re-calibrating | ✅ | ✅ | ✅ |
-| `feature/[branch-name]` | [Briefly describe the branch’s changes] | ❌ | ❌ | ❌ |
+| `home-gaze-integration` | Integrate the whole end-to-end pipeline, add more features including advanced scrolling, re-calibratration | ✅ | ✅ | ✅ |
 
 
 # 3. System Design
