@@ -1,11 +1,15 @@
 # Design Documentation
 # Project: NoTouch
 ## Table of Contents
-* [Document Revision History](Requirements-and-Specifications#1-document-revision-history)
-* [System Design](Requirements-and-Specifications#2-project-abstract)
-> * [System Architecture]()
-> * [Design Details]()
-> * [Design Patterns]()
+* [1. Document Revision History](Design-Documentation#1-document-revision-history)
+* [2. Branch Description](Design-Documentation#2-branch-description)
+* [3. System Design](Design-Documentation#3-system-design)
+* [3.1 System Architecture](Design-Documentation#31-system-architecture)
+* [3.1.1 High-level Architecture](Design-Documentation#311-high-level-architecture)
+* [3.1.2 Technology Stack & Libraries](Design-Documentation#312-technology-stack--libraries)
+* [3.2 Design Details](Design-Documentation#32-design-details)
+* [3.2.1 Gaze-dwell Algorithm](Design-Documentation#321-gaze-dwell-algorithm)
+* [3.2.2 Design Patterns](Design-Documentation#33-design-patterns)
 
 # 1. Document Revision History
 | Version | Date | Description |
