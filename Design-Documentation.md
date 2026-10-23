@@ -20,8 +20,9 @@ Since the last iteration, branches were created for developing features and fron
 | `main` | Initial baseline UI, camera setup, and calibration | ❌ | ❌ | ❌ |
 | `feature/home-screen` | Refined home screen based on the Figma design; app tutorial; baseline camera setup and calibration | ❌ | ❌ | ✅ |
 | `feature/gaze-dwell-click` | Refined home screen, baseline camera setup and calibration, and gaze dwell-click | ✅ | ❌ | ❌ |
+| `home-gaze-integration` | Integrate the whole end-to-end pipeline, add more features including advanced scrolling, re-calibrating | ✅ | ✅ | ✅ |
 | `feature/[branch-name]` | [Briefly describe the branch’s changes] | ❌ | ❌ | ❌ |
-| 'home-gaze-integration' | [Integrate the whole end-to-end pipeline, add more features including advanced scrolling, re-calibrating | ✅ | ✅ | ✅ |
+
 
 # 3. System Design
 ## 3.1 System Architecture
