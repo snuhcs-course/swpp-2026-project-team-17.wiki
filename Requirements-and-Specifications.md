@@ -25,7 +25,7 @@ The initial target users are Android smartphone users who can use the front-faci
 # 4. Competitive Landscape
 | Features | No Touch | Apple Gaze Tracker | Siri | Others |
 |----------|:--------:|:------------------:|:----:|:------:|
-| In-app interaction | O | O | X | ? |
+| In-app interaction | O | O | X | O |
 | User-intent prediction | O | X | X | X |
 
 # 5. Functional Requirements
