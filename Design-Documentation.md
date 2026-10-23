@@ -26,7 +26,7 @@ Since the last iteration, branches were created for developing features and fron
 # 3. System Design
 ## 3.1 System Architecture
 ### 3.1.1 High-level Architecture
-<img width="3648" height="352" alt="mermaid-diagram" src="https://github.com/user-attachments/assets/db5e1c7d-4354-46f3-8d6e-3ef3d3daa97b" />
+<img width="520" height="240" alt="image" src="https://github.com/user-attachments/assets/eec10309-e82c-4b76-b272-9ac56311152a" />
 
 ### 3.1.2 Technology Stack & Libraries
 * **Platform:** Android
@@ -36,8 +36,7 @@ Since the last iteration, branches were created for developing features and fron
 
 ## 3.2 Design Details
 ### 3.2.1 Gaze-dwell Algorithm
-
-<img width="520" height="240" alt="image" src="https://github.com/user-attachments/assets/eec10309-e82c-4b76-b272-9ac56311152a" />
+<img width="926" height="1264" alt="image" src="https://github.com/user-attachments/assets/ac43364a-b534-4f82-9742-5ca272d59402" />
 
 ## 3.3 Design Patterns
 Not available yet—will be added in Iteration 5 as instructed
