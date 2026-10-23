@@ -2,7 +2,7 @@
 
 ***
 
-# NoTouch
+# Project: NoTouch
 
 **Hands-free smartphone interaction through gaze tracking.**
 
@@ -41,11 +41,9 @@ The updated gaze pipeline is being integrated. Testing and decisions about the n
 
 ## Team
 
-| Member | Role |
-|---|---|
-| 김규림 | — |
-| 정윤선 | — |
-| Josephine Elysia Linfred | — |
-| Anna Kozhemyakina | — |
-
-## Wiki pages
+| Member |
+|---|
+| 김규림 | 
+| 정윤선 | 
+| Josephine Elysia Linfred | 
+| Anna Kozhemyakina | 
