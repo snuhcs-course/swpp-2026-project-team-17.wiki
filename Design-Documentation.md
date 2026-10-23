@@ -36,7 +36,6 @@ Since the last iteration, branches were created for developing features and fron
 
 ## 3.2 Design Details
 ### 3.2.1 Gaze-dwell Algorithm
-Implementation on progress.
 
 <img width="520" height="240" alt="image" src="https://github.com/user-attachments/assets/eec10309-e82c-4b76-b272-9ac56311152a" />
 
