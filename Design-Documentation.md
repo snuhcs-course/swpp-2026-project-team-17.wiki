@@ -37,7 +37,7 @@ Since the last iteration, branches were created for developing features and fron
 
 ## 3.2 Design Details
 ### 3.2.1 Gaze-dwell Algorithm
-<img width="926" height="1264" alt="image" src="https://github.com/user-attachments/assets/ac43364a-b534-4f82-9742-5ca272d59402" />
+<img width="100%" alt="mermaid-diagram (1)" src="https://github.com/user-attachments/assets/193a2a4d-07e9-4955-bf2a-be18a452f645" />
 
 ## 3.3 Design Patterns
 Not available yet—will be added in Iteration 5 as instructed
