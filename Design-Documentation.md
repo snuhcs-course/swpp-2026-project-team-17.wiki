@@ -25,10 +25,18 @@ Since the last iteration, branches were created for developing features and fron
 # 3. System Design
 ## 3.1 System Architecture
 ### 3.1.1 High-level Architecture
+<img width="3648" height="352" alt="mermaid-diagram" src="https://github.com/user-attachments/assets/db5e1c7d-4354-46f3-8d6e-3ef3d3daa97b" />
 
-### 3.1.2 External Libraries
+### 3.1.2 Technology Stack & Libraries
+* **Platform:** Android
+* **UI:** Native Android Views built with Kotlin
+* **Camera:** CameraX
+* **Face and eye landmarks:** MediaPipe Tasks Vision
 
 ## 3.2 Design Details
 ### 3.2.1 Gaze-dwell Algorithm
+Implementation on progress.
+<img width="520" height="240" alt="image" src="https://github.com/user-attachments/assets/eec10309-e82c-4b76-b272-9ac56311152a" />
+
 ## 3.3 Design Patterns
 Not available yet—will be added in Iteration 5 as instructed
