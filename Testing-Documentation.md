@@ -8,10 +8,10 @@
 
 # 1. Test Responsibility & Schedule
 ## Responsibility and Schedule
-| Component / Test Area | Responsible Member | Responsibility |
-|---|---|---|
-| [Component or test area] | [Name] | Write and maintain tests for this component |
-| [Component or test area] | [Name] | Write and maintain tests for this component |
+| Iteration | Component / Test Area | Responsible Member | Responsibility |
+|---|---|---|---|
+| 2 | [Component or test area] | [Name] | Write and maintain tests for this component |
+| | [Component or test area] | [Name] | Write and maintain tests for this component |
 # 2. Unit Testing and Integration Testing
 
 # 3. AI Module Testing
