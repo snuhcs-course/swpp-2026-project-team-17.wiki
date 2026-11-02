@@ -65,7 +65,7 @@ so that I can handle everyday phone tasks without touching the screen.
 
 GIVEN gaze control is active, calibration is complete,
 
-WHEN the user looks at a button and dwell on it for a specified time,
+WHEN the user looks at a button and dwell on it for one continuous second,
 
 THEN NoTouch "clicks" and run the highlighted button's function without requiring a physical touch. 
 
