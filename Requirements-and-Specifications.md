@@ -67,7 +67,21 @@ GIVEN gaze control is active, calibration is complete,
 
 WHEN the user looks at a button and dwell on it for a specified time,
 
-THEN NoTouch opens the highlighted app without requiring a physical touch. 
+THEN NoTouch "clicks" and run the highlighted button's function without requiring a physical touch. 
+
+
+GIVEN gaze control is active and calibration is complete
+
+WHEN the user looks at a button
+
+THEN a progress indicator should appear around the gaze dot, showing how much longer the user needs to dwell before the button is activated.
+
+
+GIVEN gaze control is active, calibration is complete, and user is currently dwelling at a button
+
+WHEN the user looks away from the button,
+
+THEN the dwelling and clicking process will be cancelled and restarted. 
 
 ### ↕️ Scrolling
 As a person with limited hand or arm mobility, 
