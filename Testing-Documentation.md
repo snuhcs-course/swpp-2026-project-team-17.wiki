@@ -10,9 +10,7 @@
 
 # 1. Test Responsibility & Schedule
 
-The table below records the team's current testing responsibilities. Assignments may change as implementation needs develop; any changes will be recorded here. Submitted plans and thresholds will be retained, with revisions documented rather than silently replacing the original commitments.
-
-The feature author writes and maintains the relevant tests alongside the implementation. A reviewer checks the tests before merging. Applicable Android unit/integration tests, Python tests and Android lint checks must pass before a change is merged; skipped checks must be identified and justified. Device experiments use a recorded build so results can be traced to the tested implementation.
+The table below records the team's current testing responsibilities. Assignments may change as implementation needs develop; any changes will be recorded here. 
 
 | Iteration | Component / Test Area | Responsible Member | Responsibility |
 |---|---|---|---|
@@ -158,21 +156,12 @@ Full numerical results are in [`data/derived/`][derived], particularly `sessions
 
 The four figures are available in the [figures directory][figures].
 
-**Figure 1. ANNA / S1: target vs mean estimated gaze.**
+<img width="450" alt="Gaze map" src="https://github.com/user-attachments/assets/c3ee0b2c-2f54-4c91-acb4-66b0596fd324" />
+<img width="450" alt="Target error" src="https://github.com/user-attachments/assets/cee6cdbd-2fc9-4078-866d-64c12e41f811" />
 
-<!-- Insert anna_s1_afe0cec4_gaze_map.png here. -->
+<img width="450" alt="Gaze map" src="https://github.com/user-attachments/assets/39259dba-36fa-4941-a7a4-d1ef5aa532ba" />
+<img width="450" alt="Target error" src="https://github.com/user-attachments/assets/f941a235-9663-4d70-8215-f96a6eb9e2a9" />
 
-**Figure 2. ANNA / S1: mean target error by pass.**
-
-<!-- Insert anna_s1_afe0cec4_target_error.png here. -->
-
-**Figure 3. ANNA / S3: target vs mean estimated gaze.**
-
-<!-- Insert anna_s3_5333a1c9_gaze_map.png here. -->
-
-**Figure 4. ANNA / S3: mean target error by pass.**
-
-<!-- Insert anna_s3_5333a1c9_target_error.png here. -->
 
 Crosses show targets and circles show mean estimates; arrows indicate displacement. Target means weight the two presentations equally. Bars show mean individual-sample error, which can remain large even when errors cancel in the mean position. The dashed 0.10 line is only the error part of the presentation-success rule.
 
@@ -203,14 +192,6 @@ Planned follow-up work is to compare repeated independent calibrations, examine 
 # 4. Acceptance Testing
 
 ## Plan — Iteration 3
-
-UAT stories, acceptance criteria and procedures are defined in Iteration 3. Story text must not be modified after Iteration 3. Results will be reported in Iteration 4 with pass/fail, test date, tester and deviations from the criteria.
-
-The clicking and scrolling plans below are drafted. The remaining rows are intentionally incomplete and must be completed by their owners before the Iteration 3 submission.
-
-Tests use an identified build, completed calibration, active tracking and the required accessibility permission. The phone is fixed in portrait orientation at a measured distance, with lighting and eyewear recorded. Manual preparation is allowed between trials; measured actions use eye control.
-
-The initial click/scroll procedures use a controlled practice screen with a counter button and scrollable list. They test actual accessibility interactions on that screen; they do not establish compatibility with every third-party application.
 
 | UAT | Acceptance Criteria | Test | Tester |
 |---|---|---|---|
