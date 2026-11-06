@@ -10,11 +10,12 @@
 
 # 1. Test Responsibility & Schedule
 
-The table below records the team's current testing responsibilities. Assignments may change as implementation needs develop; any changes will be recorded here. 
+The table below records the team's current testing responsibilities. Assignments may change as implementation needs develop; any changes will be recorded here.
 
 | Iteration | Component / Test Area | Responsible Member | Responsibility |
 |---|---|---|---|
 | 3 | Main gaze pipeline | Anna | Develop the evaluation tools and frozen case protocol, declare metrics and thresholds before collection, and record, analyze and report performance against those criteria. |
+| 3 | Setup and calibration | Gyulim | Review and run shared tests for calibration fitting, fresh inputs, model replacement and cancellation; document results and prepare UAT-01. |
 | 3 | Clicking | Josephine | Write and run unit/integration tests for dwell selection, cancellation and repeated-click prevention, including integration with accessibility taps. |
 | 3 | Scrolling | Yoonseon | Write and run unit/integration tests for mode entry/exit, direction selection, timing and scroll execution. |
 | 3 | Text entry | Josephine | Write and run unit/integration tests for recognition callbacks, focused-field insertion, cancellation and error handling. |
@@ -28,19 +29,101 @@ Acceptance-test owners complete their plans during Iteration 3 and execute and r
 
 # 2. Unit Testing and Integration Testing
 
-## 👆 Clicking
-### TutorialDwellTest — 9 tests
+## ⚙️ Setup and Calibration
+
+Owner: Gyulim. The contribution reports existing tests executed and reviewed for Iteration 3; these shared suites are not claimed as newly authored tests.
+
+### Scope and implementation reference
+
+The tests cover calibration fitting, input freshness, safe model replacement, cancellation and delivery of gaze coordinates to the tutorial. The automated-test reference is `main` at `fd387ccf785582c016793da30c5789e5153e9253`; the contribution's documentation branch is `setup-calibration-iter3`.
+
+Calibration fits a personal mapping from iris features to screen coordinates; it does not retrain MediaPipe. The tested state logic saves an accepted calibration before activating it and retains the previous model when recalibration fails or is cancelled.
+
+### GazeMathTest — 3 tests
+
 | Test | What it checks |
-| --   | --|
-|slowProcessingDoesNotExpireContinuousResultsBetweenFrames | Slow processing between fresh samples does not incorrectly cancel continuous dwell.|
-|durationStartsWhenFirstValidResultArrivesNotWhenItWasCaptured | Dwell timing starts when the first valid gaze result arrives.|
-|receiptGapStillExpiresEvenWhenCaptureTimestampsAreClose | A long pause between received samples resets dwell, even if their capture times are close. |
-|selectsOnlyAfterOneSecondOfFreshSamples | Selection happens only after one second of fresh gaze samples on the button.|
-|leavingButtonOrInvalidGazeRestartsTheFullSecond | Looking away or providing invalid gaze resets progress; a full dwell is then required.|
-|missingFramesExpireWithoutSelectingAndCannotBridgeAGap | Missing samples cannot count toward dwell or bridge a gap to selection. |
-|rejectsStaleFutureAndRepeatedSamples | Stale, future-dated, or repeated samples are rejected. |
-|convertsNormalizedDisplayCoordinatesToActualButtonScreenBounds | Normalized gaze coordinates are mapped to the button’s screen bounds correctly. |
-|enlargedTutorialAcceptsTheEntireBoxIncludingPreviouslyExcludedEdges | The enlarged tutorial button bounds include the intended edge area. |
+| -- | -- |
+| recoversMappingAtUnseenPoint | Fits synthetic anchors and predicts an unseen coordinate within tolerance; rejects a large face-position change and invalid input. |
+| rejectsStationaryEyesAndContradictoryCalibration | Rejects insufficient eye variation and inconsistent calibration anchors. |
+| medianRejectsOutlier | Reduces the effect of an extreme feature outlier using the median. |
+
+### TrackerStateIntegrationTest — 10 tests
+
+| Test | What it checks |
+| -- | -- |
+| startingRecalibrationKeepsSelectedAndSavedModelsAndCancelsActions | Retains the previous model and cancels pending actions when recalibration starts. |
+| successfulExplicitCalibrationSavesBeforeReplacingTheModel | Saves calibration before making its model active. |
+| failedCalibrationKeepsPreviousModelsAndClearsCollection | A rejected fit does not overwrite the previous model. |
+| cancelledOrInterruptedCalibrationCannotBeSavedByALateCallback | A cancelled session cannot save through a delayed callback. |
+| supersededSessionCannotReplaceTheModelOrEndNewCollection | An older session cannot overwrite or end a newer session. |
+| storageFailureKeepsPreviousModelAndClearsCollection | A throwing save callback retains the previous model and exits collection. |
+| deliveryAndShutdownClearAllCoordinatesWithoutChangingSelectedModel | Clears tracking coordinates without deleting the selected model. |
+| homeAndSettingsBlockGeneralControlsAndCancelPendingActions | Blocks general controls in the home/settings state and cancels pending actions. |
+| homeCannotStartCalibrationWithMissingStaleOrFutureEyeFeatures | Missing, stale and future-dated inputs cannot enable calibration. |
+| trackingShutdownCancelsCalibrationAndKeepsThePreviousModelAndSavedValues | Stopping tracking cancels calibration and prevents delayed saves. |
+
+### ScreenGazeIntegrationTest — 8 tests
+
+These are shared JVM integration tests for the boundary between gaze estimation, calibration and the tutorial.
+
+| Test | What it checks |
+| -- | -- |
+| cameraPipelineDeliversTheSameFinalPointAndTimestampToTutorial | Delivers the final coordinate and timestamp consistently to the tutorial. |
+| bridgeDoesNotPredictAgainOrUseRawOrCloudCandidateCoordinates | Uses the final smoothed point without substituting another candidate. |
+| offscreenPointSurvivesDeliveryButCannotSelectTutorial | Off-screen coordinates cannot activate the tutorial button. |
+| bridgePreservesInvalidQualityAndMissingPoints | Invalid tracking quality, missing points and non-finite coordinates remain invalid. |
+| queuedCameraFramesAreNotMadeFreshByDeliveryTime | Delayed delivery cannot make an old sample appear fresh. |
+| normalizedTargetsAndHitTestsUseTheSameDisplayAndInsetOffset | Calibration targets and tutorial hit tests use consistent display coordinates. |
+| invalidCameraObservationResetsDwellAndRequiresAnotherFullSecond | Closed, uncertain or lost eyes reset tutorial dwell. |
+| calibrationUsesFreshUnderlyingFeaturesWhenTheSelectedModelRejectsThePose | Fresh features remain available for recalibration when the current model rejects the pose. |
+
+### Commands and environment
+
+Run from the Android repository root with JDK 17 and the Android SDK configured:
+
+```powershell
+.\gradlew.bat :app:testDebugUnitTest :app:assembleDebug :app:lintDebug --no-daemon --console=plain
+```
+
+The reported Windows host required process-local `JAVA_HOME` pointing to JDK 17 and `JAVA_TOOL_OPTIONS=-Djdk.net.unixdomain.tmpdir=Z:/notouch-nonexistent-socket-dir` to work around a Java loopback-socket error. That path must remain nonexistent. This is a host workaround, not an app requirement.
+
+### Results — 2026-11-06
+
+| Check | Actual result |
+| -- | -- |
+| Three setup/calibration-related suites listed above | 21 passed; 0 failures |
+| Full project JVM suite at the stated reference, including those 21 tests | 92 passed across 11 suites; 0 failures, 0 errors, 0 skipped |
+| Debug APK assembly | PASS |
+| Android lint | 0 errors, 42 warnings; warnings remain unresolved |
+| Setup/calibration code coverage | Not reported; no coverage measurement or report was supplied |
+
+The 21 tests are included in the 92-test total. These counts describe the stated reference build and are not added to the test counts from Anna's separate gaze-evaluation branch.
+
+Evidence files reported in `docs/iteration3/evidence/`:
+
+- `setup-calibration-gradle-2026-11-06.txt`
+- `setup-calibration-junit-2026-11-06.csv`
+- `setup-calibration-lint-2026-11-06.txt`
+
+### Limitations
+
+These JVM tests do not exercise real camera images, Android permission dialogs, actual disk-failure rollback or physical-device lifecycle behaviour. Synthetic coordinate tests do not establish real-world gaze accuracy. Preliminary device observations for this feature are recorded under UAT-01 below.
+
+## 👆 Clicking
+
+### TutorialDwellTest — 9 tests
+
+| Test | What it checks |
+| -- | -- |
+| slowProcessingDoesNotExpireContinuousResultsBetweenFrames | Slow processing between fresh samples does not incorrectly cancel continuous dwell. |
+| durationStartsWhenFirstValidResultArrivesNotWhenItWasCaptured | Dwell timing starts when the first valid gaze result arrives. |
+| receiptGapStillExpiresEvenWhenCaptureTimestampsAreClose | A long pause between received samples resets dwell, even if their capture times are close. |
+| selectsOnlyAfterOneSecondOfFreshSamples | Selection happens only after one second of fresh gaze samples on the button. |
+| leavingButtonOrInvalidGazeRestartsTheFullSecond | Looking away or providing invalid gaze resets progress; a full dwell is then required. |
+| missingFramesExpireWithoutSelectingAndCannotBridgeAGap | Missing samples cannot count toward dwell or bridge a gap to selection. |
+| rejectsStaleFutureAndRepeatedSamples | Stale, future-dated, or repeated samples are rejected. |
+| convertsNormalizedDisplayCoordinatesToActualButtonScreenBounds | Normalized gaze coordinates are mapped to the button’s screen bounds correctly. |
+| enlargedTutorialAcceptsTheEntireBoxIncludingPreviouslyExcludedEdges | The enlarged tutorial button bounds include the intended edge area. |
 
 # 3. AI Module Testing
 
@@ -174,7 +257,6 @@ The four figures are available in the [figures directory][figures].
 <img width="450" alt="Gaze map" src="https://github.com/user-attachments/assets/39259dba-36fa-4941-a7a4-d1ef5aa532ba" />
 <img width="450" alt="Target error" src="https://github.com/user-attachments/assets/f941a235-9663-4d70-8215-f96a6eb9e2a9" />
 
-
 Crosses show targets and circles show mean estimates; arrows indicate displacement. Target means weight the two presentations equally. Bars show mean individual-sample error, which can remain large even when errors cancel in the mean position. The dashed 0.10 line is only the error part of the presentation-success rule.
 
 ### Interpretation and failure analysis
@@ -207,7 +289,7 @@ Planned follow-up work is to compare repeated independent calibrations, examine 
 
 | UAT | Acceptance Criteria | Test | Tester |
 |---|---|---|---|
-| **UAT-01 — Setup and calibration** | | | Gyulim |
+| **UAT-01 — Setup and calibration.** As a user, I want to grant permissions, start tracking and calibrate the pointer so that I can begin using gaze controls and recalibrate when needed. | **Normal:** granting overlay and camera permissions permits tracking startup. With tracking running and fresh eye features available, following nine targets completes calibration and opens the tutorial. Recalibration can complete, and the app remains usable after restarting. Compatible saved-model reuse must be checked separately from startup.<br><br>**Negative:** missing required tracking permissions must block tracking. Cancelled, interrupted or failed recalibration must not replace the previous model or report false completion. Stale or invalid gaze input must not advance selection.<br><br>**Performance:** record startup and calibration duration, retries and failures. No timing verdict is assigned without recorded durations. Calibration completion alone does not demonstrate accurate pointing. | **Test 1 — Normal:** grant overlay and camera permissions, start tracking and follow all nine calibration targets. Confirm completion and tutorial availability. Recalibrate, then close/reopen the app and restart tracking. Check compatible saved-model reuse separately before starting another calibration. Record each outcome, duration, retries and observed pointing accuracy. Enable accessibility separately when testing global interaction.<br><br>**Test 2 — Negative:** deny a required tracking permission, confirm tracking is blocked, then grant and retry. With an existing calibration, start another collection and cancel it; separately interrupt collection by stopping tracking. Confirm no successful replacement is reported and the previous model is retained. Record each scenario separately; rejected fits and stale/invalid inputs are also covered by the automated suites above. | Gyulim |
 | **UAT-02 — Clicking.** As a user, I want to select an intended button by holding my gaze on it so that I can activate a control without touching the screen. | **Normal:** after the start cue, the intended button activates exactly once within 5 s. No additional activation occurs during the following 2 s after the participant looks away. At least **16/20 trials** must meet these conditions.<br><br>**Negative:** a brief 0.5 s glance, followed by looking away for 2 s, must not activate the button. Require **0 unwanted activations in 10 trials**. | **Test 1 — Normal:** complete calibration, turn scroll mode OFF and display the counter button. Record the initial count. At GO, look at the button until activation or the 5 s deadline; then look at the neutral mark for 2 s. Record the counter change, time and any unintended action. Repeat 20 times, looking away between trials to release the previous selection.<br><br>**Test 2 — Negative:** with tracking and controls active and scroll mode OFF, record the count, look at the button for 0.5 s using timed cues, then look at the neutral mark for 2 s. Record any increment, including delayed activation. Repeat 10 times. | Anna |
 | **UAT-03 — Scrolling.** As a user, I want to enable scrolling, move content in the intended direction and turn scrolling off so that I can navigate a page without touching the screen. | **Normal:** starting with scroll mode OFF, the participant enables it and actual movement in the requested direction begins within 5 s of GO. Following the stop cue, the mode turns OFF within 3 s. Allow 1 s for an ongoing animation to finish, then require no movement for 2 s. Wrong-direction movement or an unintended activation fails the trial. Require **≥8/10 successful UP trials and ≥8/10 successful DOWN trials**.<br><br>**Negative:** while tracking and controls are active but scroll mode is OFF, gaze toward the upper/lower region and ordinary single bilateral blinks must not enable the mode or move the list. Require **0 unexpected mode activations and 0 movements in 10 trials**. | **Test 1 — Normal:** position the list away from both boundaries. Alternate DOWN and UP for 20 trials. At GO, wink to enable scrolling and look at the requested upper/lower region. At the stop cue, return to the neutral mark and wink to disable the mode. Record mode changes, first movement time, direction and movement during the quiet window. Reset list position only between trials. DOWN means increasing scroll position/revealing later items.<br><br>**Test 2 — Negative:** keep scroll mode OFF and the list away from boundaries. Conduct five upper-region and five lower-region trials, each lasting 5 s. Do not intentionally wink or double-blink. Record any mode activation or real list movement. | Anna |
 | **UAT-04 — Text entry** | | | Josephine |
@@ -216,6 +298,30 @@ Planned follow-up work is to compare repeated independent calibrations, examine 
 Record every attempted trial, including failures and interruptions. Keep unstarted trials separate. An unavailable input stream cannot establish a successful negative test. Use counter changes and real list movement as evidence; a dispatched gesture alone is insufficient.
 
 Preserve automatic records and human observations separately, with trial IDs and video timestamps where available. Report success counts, unwanted-action counts and task times. These prototype thresholds are team-defined targets, not evidence of reliability for all users or applications.
+
+## UAT-01 — Preliminary device observations, Iteration 3
+
+Gyulim reported successful permission setup, camera startup, nine-point calibration, recalibration and app restart on the branch used by the team as main. These are qualitative observations, not a completed execution of every UAT-01 condition.
+
+| Check | Tester-reported result |
+| -- | -- |
+| Permission setup | PASS — setup could be completed. |
+| Camera startup | PASS — tracking could be started. |
+| Nine-point calibration | PASS — calibration could be completed. |
+| Recalibration | PASS — calibration could be repeated. |
+| App restart | PASS — the app could be used after restarting. Saved-model restoration was not separately evidenced. |
+| Gaze-point accuracy | Problem observed — pointing remained inaccurate despite successful calibration; no numeric error was recorded for this run. |
+
+The exact APK/commit, device/OS, attempt counts, durations and test date were not supplied for this phone run. Its build is not assumed identical to the automated-test reference in Section 2 or Anna's separately measured gaze-evaluation build. No success percentage, timing verdict or quantitative accuracy result is inferred.
+
+Permission-denial, cancellation, saved-model restoration and failure-recovery outcomes remain unverified on the device. Complete and record the planned normal and negative scenarios in Iteration 4.
+
+### Setup/calibration issues and follow-up
+
+- Successful setup or calibration does not establish accurate pointing; accuracy remains unresolved in the reported phone test.
+- Posture and distance changes can invalidate predictions and may require recalibration. The basic model rejects large pose changes rather than fully compensating for them.
+- Initial permission setup may require touch or assistance.
+- Before comparing accuracy across builds, record the installed APK/commit, device and viewing conditions. Follow-up tests should use held-out targets and repeated calibrations at controlled distance and head position.
 
 # 5. Alpha & Beta Testing
 
