@@ -43,5 +43,25 @@ Since the last iteration, branches were created for developing features and fron
 ### 3.2.1 Gaze-dwell Algorithm
 <img width="100%" alt="mermaid-diagram (1)" src="https://github.com/user-attachments/assets/193a2a4d-07e9-4955-bf2a-be18a452f645" />
 
+### 3.2.2 Scrolling
+A wink toggles scroll mode, changing the cursor from red to blue. The screen is divided into directional zones: the outer thirds control up, down, left, and right scrolling, while the center acts as a neutral zone. Holding gaze in a directional zone for 350 ms triggers scrolling, which repeats at intervals of at least 1.1 seconds. Clicking is disabled during scroll mode to prevent accidental selections. A second wink exits scroll mode.
+### 3.2.3 Enlarge Feature
+Users can enable or disable the feature:
+During the tutorial, after scroll practice.
+Through Home → Easy Control · Settings.
+By selecting Normal Control (일반 조작) in the assistance panel to turn it off.
+The preference is saved across app restarts. The default is OFF.
+Turning the feature off removes the assistance interface. Normal gaze tracking, dwell clicking, wink scrolling, and dictation remain available.
+
+1. The app observes recent calibrated gaze positions and dwell progress.
+2. Repeated unsuccessful selection attempts within a small area can trigger assistance.
+3. Visible, accessible buttons and input fields near that area are ranked by their distance from the recent gaze positions.
+4. Up to three candidates appear as large cards.
+5. The user selects a card by looking at it for one second or by touching it.
+6. The panel closes and activates the original control in the source app.
+
+Automatic assistance requires at least two nearby candidates. Users can also open the panel manually through the Easy Control launcher.
+
+
 ## 3.3 Design Patterns
 Not available yet—will be added in Iteration 5 as instructed
