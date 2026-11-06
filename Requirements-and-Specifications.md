@@ -13,6 +13,7 @@
 |---------|------|-----------------------------|
 | Rev.1.0 | 2026.10.09 | Initial Version; User stories, Acceptance Criteria, Wireframe, Use Case |
 | Rev.2.0 | 2026.10.23 | Wireframe -> UI, User Interview Questions Added, User Stories for Onboarding Added |
+| Rev.3.0 | 2026.11.06 | Added Acceptance Criteria for Onboarding, |
 
 # 2. Project Abstract
 NoTouch is an Android prototype that explores hands-free smartphone interaction through gaze tracking. Designed for users who may have difficulty using touch controls, the system uses a smartphone’s front-facing RGB camera and MediaPipe facial and iris landmarks to estimate where the user is looking. After calibration, the estimated gaze position can control an on-screen pointer and support interactions such as dwell-based selection and gaze-based scrolling. The project focuses on making mobile interaction more accessible while addressing practical challenges such as pointer stability and changes in the user’s posture or distance from the device. The updated gaze pipeline is currently being integrated for testing. Evaluation will examine how reliably users can control the interface and help guide future improvements.
