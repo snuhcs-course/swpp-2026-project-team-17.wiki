@@ -109,7 +109,7 @@ so that I can handle everyday phone tasks without touching the screen.
 
 TBD — the decision or details haven’t been determined yet
 
-### ⌨️ Typing
+### ⌨️ Type-entry
 As a person with limited hand or arm mobility, 
 
 I want to type a short message using a gaze-controlled keyboard, 
