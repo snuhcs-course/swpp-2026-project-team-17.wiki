@@ -28,7 +28,7 @@ Acceptance-test owners complete their plans during Iteration 3 and execute and r
 
 # 2. Unit Testing and Integration Testing
 
-## 👆 Clicking and
+## 👆 Clicking
 ### TutorialDwellTest — 9 tests
 | Test | What it checks |
 | --   | --|
