@@ -37,6 +37,13 @@ I want the app to guide me through its key features when I open it for the first
 
 so I can understand how to use it without confusion.
 
+
+As a first-time user,
+
+I want to setup the app easily,
+
+so I can use the app without any issues.
+
 **_Acceptance Criteria_**
 
 
@@ -53,6 +60,14 @@ GIVEN NoTouch is open, camera permission is granted, and the user has completed 
 WHEN the user’s face and eyes are visible to the front camera,
 
 THEN NoTouch displays a gaze cursor and updates its position based on the user’s estimated gaze. 
+
+
+GIVEN NoTouch is open and camera has not been started,
+
+WHEN the user clicks on the first step "Start Camera",
+
+THEN NoTouch will guide users to allow all required permissions.
+
 
 ### 👆 Clicking
 As a person with limited hand or arm mobility, 
@@ -123,6 +138,10 @@ When the user dwells on a point on the screen, a circular progress indicator app
 
 ## ↕️ Scrolling
 TBD — the decision or details haven’t been determined yet
+
+## ⌨️ Text-entry
+TBD — the decision or details haven’t been determined yet
+
 ## 👀 User Intent Prediction
 In progress — currently being developed
 
