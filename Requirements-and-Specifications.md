@@ -190,7 +190,12 @@ When the user dwells on a point on the screen, a circular progress indicator app
 
 ## ↕️ Scrolling
 
-TBD — the decision or details haven’t been determined yet
+When the user winks either eye, scroll mode is activated and the gaze cursor turns blue. Looking at the top, bottom, left, or right third of the screen scrolls in that direction, while looking at the center pauses scrolling. Winking again exits scroll mode and returns the cursor to red.
+
+## User assisting tool
+The Enlarge feature, labeled Easy Control (쉬운 조작) in the app, helps users select small or closely positioned controls when gaze movement makes ordinary dwell clicking difficult.
+
+It presents nearby controls as large selectable cards. It does not magnify the entire screen or change the gaze estimation model.
 
 ## ⌨️ Text-entry
 
