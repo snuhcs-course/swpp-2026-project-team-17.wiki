@@ -28,7 +28,19 @@ Acceptance-test owners complete their plans during Iteration 3 and execute and r
 
 # 2. Unit Testing and Integration Testing
 
-*Iteration 3 updates are pending from the feature owners. The existing Iteration 2 plan and results will be retained when this section is updated.*
+## 👆 Clicking and
+### TutorialDwellTest — 9 tests
+| Test | What it checks |
+| --   | --|
+|slowProcessingDoesNotExpireContinuousResultsBetweenFrames | Slow processing between fresh samples does not incorrectly cancel continuous dwell.|
+|durationStartsWhenFirstValidResultArrivesNotWhenItWasCaptured | Dwell timing starts when the first valid gaze result arrives.|
+|receiptGapStillExpiresEvenWhenCaptureTimestampsAreClose | A long pause between received samples resets dwell, even if their capture times are close. |
+|selectsOnlyAfterOneSecondOfFreshSamples | Selection happens only after one second of fresh gaze samples on the button.|
+|leavingButtonOrInvalidGazeRestartsTheFullSecond | Looking away or providing invalid gaze resets progress; a full dwell is then required.|
+|missingFramesExpireWithoutSelectingAndCannotBridgeAGap | Missing samples cannot count toward dwell or bridge a gap to selection. |
+|rejectsStaleFutureAndRepeatedSamples | Stale, future-dated, or repeated samples are rejected. |
+|convertsNormalizedDisplayCoordinatesToActualButtonScreenBounds | Normalized gaze coordinates are mapped to the button’s screen bounds correctly. |
+|enlargedTutorialAcceptsTheEntireBoxIncludingPreviouslyExcludedEdges | The enlarged tutorial button bounds include the intended edge area. |
 
 # 3. AI Module Testing
 
