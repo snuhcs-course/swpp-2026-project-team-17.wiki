@@ -149,7 +149,7 @@ so that I can handle everyday phone tasks without touching the screen.
 
 TBD — the decision or details haven’t been determined yet
 
-### ⌨️ Type-entry
+### ⌨️ Text-entry
 
 As a person with limited hand or arm mobility,
 
