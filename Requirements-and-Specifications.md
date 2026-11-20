@@ -181,9 +181,9 @@ The current implementation includes input-field adapters for KakaoTalk, Samsung 
  Six customizable Korean phrases appear in a fixed 2×3 layout. Saved changes persist between sessions.
 **Direct typing**
  Large jamo buttons support Korean composition, deletion, spacing, and undo. Drafts are applied through Add to input field.
-**Optional AI suggestions**
+**Optional AI suggestions**//
  Up to two word completions and one sentence continuation are available through an optional AI connection. Suggestions require explicit selection.
-** Preserving content and handling failure**s
+**Preserving content and handling failure**s
   NoTouch validates the target field and preserves selected text. Failed or uncertain insertions retain the draft without automatic reinsertion.
 **Gaze interaction and exiting**
  Controls support touch and one-second dwell selection while blocking background gaze actions. Turn off NoTouch writing closes the interface and preserves the draft.
