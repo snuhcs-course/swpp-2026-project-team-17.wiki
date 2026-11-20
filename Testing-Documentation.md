@@ -23,7 +23,7 @@ The table below records the team's current testing responsibilities. Assignments
 | 4 | Setup and calibration | Gyulim | Conduct device-based acceptance tests for permissions, tracking startup and calibration; record outcomes and recovery from unsuccessful setup. |
 | 4 | Clicking | Josephine | Coordinate normal and negative acceptance tests for dwell selection, preserve trial records and observations, and report correct selections, unwanted actions and completion times. |
 | 4 | Scrolling | Anna | Coordinate normal and negative acceptance tests for mode changes and directional scrolling; preserve trial records and report successful movement, unwanted actions and stopping behaviour. |
-| 4 | Text entry | Gyulim | Conduct acceptance tests for entering text into the intended field and handling unsuccessful or interrupted input. |
+| 4 | Text entry | Reassigned (new owner to be recorded by the team) | Transferred from Gyulim; acceptance-test follow-up belongs to the reassigned owner. |
 | 4 | Assisting interaction | Yoonseon | Conduct acceptance tests for choosing the intended action through assistance, including cancellation and stale-screen scenarios. |
 | 5 | Retargeting against the basic pipeline | Anna / Josephine | Plan and run a matched accuracy comparison of baseline and retargeted outputs. Declare criteria before collection, control calibration and viewing conditions, preserve trial data, and report target error, correct selections and unintended activations. |
 
@@ -460,3 +460,7 @@ Each colored line represents one trial. Diamond markers denote timeouts.
 [frozen]: https://github.com/snuhcs-course/swpp-2026-project-team-17/blob/72411ec35d5d6e9547c322de3d7a14e65812b82e/docs/evaluation/iteration3/data/raw-inputs.sha256
 [derived]: https://github.com/snuhcs-course/swpp-2026-project-team-17/tree/72411ec35d5d6e9547c322de3d7a14e65812b82e/docs/evaluation/iteration3/data/derived
 [figures]: https://github.com/snuhcs-course/swpp-2026-project-team-17//72411ec35d5d6e9547c322de3d7a14e65812b82e/docs/evaluation/iteration3/figures
+
+## Calibration contribution — Iteration 4
+
+[Calibration and Gaze Accuracy — Iteration 4](Calibration-and-Gaze-Accuracy-Iteration-4) documents Gyulim's five-target iTracker branch (`gaze-tracking-improvements`, v29 / `0b65352`), calibration quality checks, diagnostic workflow, automated evidence and pending physical-device validation. This branch-specific update does not replace the baseline nine-point implementation or imply integration into main.

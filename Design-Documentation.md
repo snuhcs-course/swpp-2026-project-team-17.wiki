@@ -124,3 +124,8 @@ The correction is applied only when **at least three of the five points** produc
 
 ## 3.3 Design Patterns
 Not available yet—will be added in Iteration 5 as instructed
+
+
+## Calibration contribution — Iteration 4
+
+[Calibration and Gaze Accuracy — Iteration 4](Calibration-and-Gaze-Accuracy-Iteration-4) documents Gyulim's five-target iTracker branch (`gaze-tracking-improvements`, v29 / `0b65352`), calibration quality checks, diagnostic workflow, automated evidence and pending physical-device validation. This branch-specific update does not replace the baseline nine-point implementation or imply integration into main.
