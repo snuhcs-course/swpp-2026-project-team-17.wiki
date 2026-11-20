@@ -20,12 +20,12 @@
 # 2. Branch Description
 Since the last iteration, branches were created for developing features and front-end. No merging has yet been done because all branches are still under development/ just finished development. Merging will be done starting in the next iteration. Current branches and states are as follow:
 | Branch | Main Contents | Clicking | Scrolling | App Tutorial | Retargeting | Text-Entry | 
-|---|---|:---:|:---:|:---:|
-| `main` | Initial baseline UI, camera setup, and calibration | ❌ | ❌ | ❌ |
-| `feature/home-screen` | Refined home screen based on the Figma design; app tutorial; baseline camera setup and calibration | ❌ | ❌ | ✅ |
-| `feature/gaze-dwell-click` | Refined home screen, baseline camera setup and calibration, and gaze dwell-click | ✅ | ❌ | ❌ |
-| `home-gaze-integration` | Integrate the whole end-to-end pipeline, add more features including advanced scrolling, re-calibratration | ✅ | ✅ | ✅ |
-| `gazecapture-experiment` | An experimental gaze-estimation branch integrating the pretrained GazeCapture iTracker model into the existing home screen, nine-point calibration, and tutorial flow.  | only in tutorial | ❌ | ✅ |
+|---|---|:---:|:---:|:---:||:---:||:---:|
+| `main` | Initial baseline UI, camera setup, and calibration | ❌ | ❌ | ❌ | | |
+| `feature/home-screen` | Refined home screen based on the Figma design; app tutorial; baseline camera setup and calibration | ❌ | ❌ | ✅ | | |
+| `feature/gaze-dwell-click` | Refined home screen, baseline camera setup and calibration, and gaze dwell-click | ✅ | ❌ | ❌ | | |
+| `home-gaze-integration` | Integrate the whole end-to-end pipeline, add more features including advanced scrolling, re-calibratration | ✅ | ✅ | ✅ | | |
+| `gazecapture-experiment` | An experimental gaze-estimation branch integrating the pretrained GazeCapture iTracker model into the existing home screen, nine-point calibration, and tutorial flow.  | only in tutorial | ❌ | ✅ | | | | 
 | `feature/retargeting` | After calibration is completed, and before heading towards tutorial, users complete retargeting and gaze correction is added from there.  | ✅ | ✅ | ✅ | ✅ | ❌ |
 | `evaluation/clicking` | Evaluate clicking accuracy through time, location, and button sizes  | ✅ | ✅ | ✅ | ❌ | ❌ |
 
@@ -68,8 +68,31 @@ Turning the feature off removes the assistance interface. Normal gaze tracking, 
 Automatic assistance requires at least two nearby candidates. Users can also open the panel manually through the Easy Control launcher.
 
 ### 3.2.3 Retargeting
-Retargeting applies a small screen-coordinate correction after the initial gaze model predicts a gaze position. The implementation on origin/feature/retargeting measures a user’s cursor bias at several screen locations, then uses the average bias to shift subsequent predictions.
+Retargeting applies a small screen-coordinate correction after the initial gaze model predicts a gaze position. The implementation on retargeting measures a user’s cursor bias at several screen locations, then uses the average bias to shift subsequent predictions. This is a global translation correction: it adjusts the same horizontal and vertical offsets everywhere on screen.
 
-This is a global translation correction: it adjusts the same horizontal and vertical offsets everywhere on screen.
+After initial calibration, the app presents five targets in this order:
+1. Top-left: (20%, 20%)
+2. Top-right: (80%, 20%)
+3. Bottom-right: (80%, 80%)
+4. Bottom-left: (20%, 80%)
+5. Center: (50%, 50%)
+For each target, it waits 900 ms for the user’s gaze to settle, then collects valid tracking samples. A point is measured after at least 2 seconds and 12 samples. If that threshold is not reached, the app advances after 8 seconds; the point is recorded as invalid if it still has fewer than 12 samples.
+
+For each valid point, the app calculates the median predicted gaze position and its median absolute deviation (MAD), which indicates how much the samples varied while the user fixated on the target.
+
+Target and predicted positions are normalized to the display dimensions. The signed bias is averaged across all valid points:
+
+biasX = average(predictedX − targetX)
+biasY = average(predictedY − targetY)
+
+The correction reverses that bias and limits each axis to at most 8% of the screen:
+
+correctionX = clamp(−biasX, −0.08, +0.08)
+correctionY = clamp(−biasY, −0.08, +0.08)
+
+The correction is applied only when at least three of the five points produced valid measurements. It is added to subsequent gaze predictions, and the corrected coordinates are clamped to the normalized screen bounds [0, 1].
+
+
+
 ## 3.3 Design Patterns
 Not available yet—will be added in Iteration 5 as instructed
