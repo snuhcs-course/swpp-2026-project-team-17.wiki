@@ -171,8 +171,11 @@ The Enlarge feature, labeled Easy Control (쉬운 조작) in the app, helps user
 It presents nearby controls as large selectable cards. It does not magnify the entire screen or change the gaze estimation model.
 
 ## ⌨️ Text-entry
+The Text-entry feature helps users compose messages through touch or gaze selection. It provides two writing methods: choosing a frequently used phrase and typing Korean text directly, with optional AI suggestions. Existing message content is preserved, and the user remains responsible for sending the message.
 
-TBD — the decision or details haven’t been determined yet
+When an eligible message input field is focused, a Write with NoTouch (NoTouch로 작성) button appears. The writing interface opens only after the user selects this button. Search fields, password fields, and input fields that cannot be identified are excluded.
+
+The current implementation includes input-field adapters for KakaoTalk, Samsung Messages, and Google Messages. An adapter must identify the expected message field and conversation header before offering text entry. Compatibility with individual app versions still requires device testing.
 
 ## 👀 User Intent Prediction
 
