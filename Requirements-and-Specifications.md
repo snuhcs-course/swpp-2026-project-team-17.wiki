@@ -130,7 +130,6 @@ These criteria follow the text-entry scenarios recorded in the UAT workbook. Eac
 | The frequent-phrase screen is open. | The user glances at an unintended phrase card for 0.5 seconds and then looks away for two seconds. | No phrase is inserted and the draft remains unchanged. |
 | The message is ready for review. | The user exits NoTouch writing mode, reviews the draft and explicitly gaze-selects Send. | The message is sent exactly once and only after the explicit Send action. |
 
-**_Acceptance Criteria_**
 
 # 6. Non-Functional Requirements
 
