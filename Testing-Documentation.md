@@ -285,7 +285,7 @@ Target-to-centroid distances of 0.244 and 0.241 were close to the overall mean e
 
 # 4. Acceptance Testing
 
-## Heuristic Evaluation Reflection — Iteration 4
+## Heuristic Evaluation Reflection
 
 Iteration 3 HE identified problems with tracking feedback, calibration, recovery and interaction guidance. The following table summarizes the findings and the proposed directions for usability improvements during Iteration 4.
 
