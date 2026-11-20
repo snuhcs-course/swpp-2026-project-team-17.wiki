@@ -28,6 +28,10 @@ NoTouch is designed for people who have difficulty interacting with smartphones 
 
 The initial target users are Android smartphone users who can use the front-facing camera and are comfortable looking at on-screen controls. NoTouch aims to make common interactions—such as selecting buttons and scrolling—more accessible through gaze.
 
+In an interview, a participant with limited hand mobility described using her knuckles to tap, but experiencing fatigue during prolonged use. Limited reach and positioning constraints sometimes require assistance from others. She found voice assistants useful for basic tasks, but reported unreliable recognition during more complex interactions and app navigation. Sensitive tasks, including password entry, often still required manual input.
+
+These findings support prioritizing reliable hands-free interaction that reduces physical effort and the need to repeatedly reach for the phone. They also identify safe, private entry of sensitive information as a user need to address in the text-entry requirements. The broader goal is to help users complete everyday smartphone tasks more independently and with less reliance on external assistance.
+
 # 4. Competitive Landscape
 
 | Features | No Touch | Apple Gaze Tracker | Siri | Others |
