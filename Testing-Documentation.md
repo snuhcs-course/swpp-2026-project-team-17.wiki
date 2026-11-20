@@ -283,15 +283,13 @@ Target-to-centroid distances of 0.244 and 0.241 were close to the overall mean e
 - Viewing conditions were declared; processing latency excludes physical eye-to-display delay.
 - Results apply to the evaluated build and do not validate later interaction changes.
 
-Planned follow-up work is to compare repeated independent calibrations, examine calibration/evaluation vertical feature ranges, separate time from target order, and repeat measurements at controlled viewing distances. Any revised mapping or calibration rule must be tested on new recordings rather than fitted and assessed on these same targets.
-
 # 4. Acceptance Testing
 
 ## Heuristic Evaluation Reflection — Iteration 4
 
 Iteration 3 HE identified problems with tracking feedback, calibration, recovery and interaction guidance. The following table summarizes the findings and the proposed directions for usability improvements during Iteration 4.
 
-| HE finding and impact | Proposed Iteration 4 action |
+| HE finding and impact | Proposed action |
 |---|---|
 | **Unclear tracking status.** Users could not reliably distinguish lost tracking, unavailable input and paused controls, making pointer disappearance difficult to interpret. | Show persistent, clearly distinguishable tracking states and explain why control is unavailable. Make setup instructions reflect completed permissions and distinguish camera operation from readiness for gaze interaction. |
 | **Fragile calibration.** Repeated attempts and strict positioning made setup difficult and reduced confidence in the resulting pointer. | Improve guidance on viewing distance, lighting and head position. Test tolerance to small natural movements and evaluate alternative calibration procedures under controlled conditions. Assess calibration completion separately from pointing accuracy. |
