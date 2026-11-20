@@ -24,6 +24,7 @@ The entries below cover selected interactions. Anna's prompts are condensed summ
 | Member & Date | AI Agent/Model | Prompt | Result (Good / Error) | Prompt Revision (if any) | Manual Fixes & Reason |
 |---|---|---|---|---|---|
 | Josephine [11.10] | Codex | Add a retargeting feature where we add correction after calculating calibration accuracy/errors. while keeping the same UI design for consistency. do it after calibration is done before heading to tutorial. | Good | None | None |
+| Anna [11.14–11.16] | Claude | Research alternative calibration methods for our smartphone gaze pipeline. Implement separate experimental candidates without changing the prediction pipeline, and adapt the existing evaluation tools to verify recordings, calculate metrics and generate figures and reports. | Good — prepared alternative calibration candidates and a reproducible evaluation workflow. The work supported exploration, rather than establishing an adopted accuracy improvement. | Follow-up prompts clarified the calibration procedures, restricted the scope of code changes and adapted the evaluation and plotting tools. | Conducted phone sessions and reviewed the figures and reports. The team selected a different calibration version, so these experimental results were kept separate from the documentation validating the selected version. |
 
 
 
