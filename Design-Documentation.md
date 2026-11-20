@@ -31,7 +31,8 @@ Since the last iteration, branches were created for developing features and fron
 | `gazecapture-experiment` | An experimental gaze-estimation branch integrating the pretrained GazeCapture iTracker model into the existing home screen, nine-point calibration, and tutorial flow.  | only in tutorial | ❌ | ✅ | | | | 
 | `feature/retargeting` | After calibration is completed, and before heading towards tutorial, users complete retargeting and gaze correction is added from there.  | ✅ | ✅ | ✅ | ✅ | ❌ |
 | `evaluation/clicking` | Evaluate clicking accuracy through time, location, and button sizes  | ✅ | ✅ | ✅ | ❌ | ❌ |
-
+| 'feature/recovering-from-error' | Help user recover from eye-tracking error state. | ✅ | ✅ | ✅ | ❌ | ❌ |
+| 'feature/texting' | Users can compose messages through gaze or touch using preset phrases, Korean typing, and optional AI suggestions. | ✅ | ✅ | ✅ | ✅ | ✅ | 
 
 
 
@@ -121,6 +122,40 @@ correctionY = clamp(−biasY, −0.08, +0.08)
 The correction is applied only when **at least three of the five points** produced valid measurements. It is added to subsequent gaze predictions, and the corrected coordinates are clamped to the normalized screen bounds **[0, 1]**.
 
 ### 3.2.5 Recovering from Error
+
+The recovery feature explains tracking problems and lets users choose how to continue. Missing face or eye detection is not interpreted as user inactivity, fatigue, or an intention to pause.
+Tracking status and feedback
+The app distinguishes between:
+- Missing face or eye detection.
+- Missing calibration or unavailable gaze coordinates.
+- User-paused controls.
+- Camera, permission, and accessibility errors.
+- Delayed or missing camera results.
+During normal tracking, no additional status banner is displayed. Problem states use short text messages in the existing overlay. Ordinary blinks and winks remain part of gesture handling and are not classified as detection loss.
+
+Action | Behavior
+-- | --
+인식 문제 해결하기 | Opens the recovery screen with the current status and relevant guidance.
+잠시 쉬기 | Pauses interaction controls and clears the help card and timer. Users explicitly resume through Home or the tracking notification.
+
+ The timer requires calibrated tracking and active interaction controls. It does not run while tracking is stopped, controls are paused, calibration is active, or another NoTouch input flow owns control. Camera errors and missing camera results are handled separately.
+ The card appears once per continuous detection-loss episode. Users may ignore it without selecting a button. When detection recovers, the card closes and the loss interval resets.
+
+The recovery screen provides:
+- Lighting, camera-obstruction, and face-position guidance for missing detection.
+- Relevant settings or camera-restart paths for confirmed execution errors.
+- 다시 보정하기 when the camera is running and fresh eye features are available.
+Recalibration starts only after explicit user selection. If its prerequisites are unavailable, the button is disabled with an explanation.
+
+Recovery controls support touch and, when valid gaze is available, the existing one-second dwell selection. Without usable gaze, users may need touch assistance.
+Input safety and cleanup
+Invalid input resets pending dwell selection and prevents new gaze clicks or scrolling. Input time accumulated before detection loss is not reused after recovery.
+
+While the help card or recovery screen is active, background gaze interaction is blocked. Screen transitions cancel pending selections, and stale callbacks cannot reopen dismissed help or execute old actions.
+
+Relevant timers, overlays, and pending interactions are cleared when tracking stops, controls pause, calibration starts, the service ends, or display conditions prevent tracking.
+
+Help is also available from Home and the tracking notification, providing alternative access when an overlay is unavailable.
 
 
 
