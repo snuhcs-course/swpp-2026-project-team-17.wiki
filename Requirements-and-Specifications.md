@@ -19,6 +19,8 @@
 | Rev.3.0 | 2026.11.06 | Added onboarding and setup/calibration acceptance criteria; clarified permissions, recalibration, saved-model reuse and calibration workflow. |
 | Rev.4.0 | 2026.11.20 | Added target-user interview findings to Customer; structured and clarified acceptance criteria for onboarding, clicking, scrolling and text entry; documented scroll-mode behaviour and the Easy Control UI. |
 
+| Rev.4.1 | 2026.11.20 | Added Gyulim's branch-scoped calibration quality, failure feedback and diagnostic requirements; distinguished v29 from the nine-point baseline. |
+
 # 2. Project Abstract
 
 NoTouch is an Android prototype that explores hands-free smartphone interaction through gaze tracking. Designed for users who may have difficulty using touch controls, the system uses a smartphone’s front-facing RGB camera and MediaPipe facial and iris landmarks to estimate where the user is looking. After calibration, the estimated gaze position can control an on-screen pointer and support interactions such as dwell-based selection and gaze-based scrolling. The project focuses on making mobile interaction more accessible while addressing practical challenges such as pointer stability and changes in the user’s posture or distance from the device. The updated gaze pipeline is currently being integrated for testing. Evaluation will examine how reliably users can control the interface and help guide future improvements.
@@ -74,6 +76,25 @@ Basic setup and calibration require Android API 26 or later, a front-facing came
 Calibration fits a personal gaze mapping from MediaPipe features; it does not retrain the landmark model. Large changes in head position or distance can invalidate predictions and may require recalibration. Invalid gaze output must not advance gaze-based selection.
 
 Completing calibration does not by itself establish pointing accuracy. Accuracy is evaluated separately in the [Testing Documentation](Testing-Documentation#3-ai-module-testing).
+
+### Calibration quality and diagnosis — Iteration 4 contribution
+
+**Owner:** Kim Gyulim. **Implementation scope:** `gaze-tracking-improvements`, v29 / `0b65352`. The preceding nine-point and saved-model criteria describe the team baseline. This contribution uses five targets and a session-local iTracker-to-screen mapping; it does not claim baseline integration or cross-session reuse. These criteria state intended behavior, not completed UAT results.
+
+**User story**
+
+> As a user operating my phone with gaze, I want calibration to identify unstable estimates and explain failure, so that I can retry instead of receiving an unreliable pointer without guidance.
+
+| ID | Given | When | Then |
+|---|---|---|---|
+| CAL4-R1 | Tracking is active and valid eye input is available. | The user completes the pre-calibration face/iris measurement and follows five targets. | The app collects valid samples, fits a personal screen mapping and checks its quality before activation. Pretrained iTracker and MediaPipe weights are not trained by the user. |
+| CAL4-R2 | A candidate mapping has been fitted. | Its quality is evaluated. | Acceptance requires maximum within-target mapped RMS jitter ≤ 0.08, temporal-holdout RMS target error ≤ 0.12 and P90 error ≤ 0.20 in normalized screen coordinates. A failed condition rejects the candidate. These are engineering gates, not proven small-button accuracy targets. |
+| CAL4-R3 | Calibration is rejected, with or without a prior valid session mapping. | The app reports the outcome. | Failure is explained, the rejected mapping is not activated, and any previous valid session mapping is retained. Without a prior mapping, the app must not claim calibration success. |
+| CAL4-R4 | The user reports unstable pointing. | The user starts the six-second fixed-target diagnostic. | The pointer and interaction actions are suppressed during collection; the report separates raw model output, mapped output when available, filtered output and timing. Running diagnostics does not automatically alter calibration. |
+| CAL4-R5 | Calibration has failed and no mapping is available. | The user starts diagnostics. | Raw model output can still be inspected; unavailable mapped accuracy is not presented as measured. |
+| CAL4-R6 | A diagnostic report is generated. | The user reviews or explicitly shares it. | Numeric reports are stored in app-private storage, contain no camera images and are not uploaded automatically. |
+
+**Verification status:** implementation and automated checks are recorded in [Testing Documentation](Testing-Documentation#calibration-follow-up--iteration-4-v29). Physical-device acceptance and independent target accuracy for v29 remain pending. Calibration completion alone does not satisfy the goal of accurate gaze interaction.
 
 ### 👆 Clicking
 
@@ -146,6 +167,8 @@ These criteria follow the text-entry scenarios recorded in the UAT workbook. Eac
 User interface was designed on Figma and can be accessed through the following [link](https://www.figma.com/design/JroNBA5ddd7cnJrVkefQN7/SWPP?node-id=13-4&t=bAX7UDSTvNGWA5NP-1).
 
 ## 🏠 Home Screen & Calibration Workflow
+
+**Version scope:** the nine-point workflow and saved-model reuse below describe the baseline. Gyulim's v29 branch instead uses face/iris measurement followed by five targets, explicit calibration-quality failure feedback and an optional six-second fixed-target diagnostic. Its mapping is session-local. See [Design Documentation](Design-Documentation#327-calibration-and-gaze-accuracy--iteration-4).
 
 The home screen displays three steps. **Start Camera** guides the user through overlay and camera permissions and starts front-camera tracking. Accessibility must be enabled separately for global clicking and scrolling. Initial system permission dialogs may require touch or assistance.
 

@@ -29,6 +29,25 @@ The entries below cover selected interactions. Anna's prompts are condensed summ
 | 정윤선 [11.14] | Codex | Inspect the code and branch state without editing. Then propose the screens, keyboard reuse, external input sync, and files to change. Wait for approval and decisions on the supported messaging app and AI connection before implementing.Add a NoTouch composer for saved phrases or Korean jamo typing. Show it only for supported message fields, preserve existing text, and never send automatically. Provide the six specified Korean phrases in a 2×3 layout; allow edits that persist across restarts, with cancel preserving the original phrase. Typing should support Korean composition, delete, space, undo, and optional suggestions: up to two completions for the current word and one sentence continuation. Debounce requests, discard stale results, and preserve drafts on errors. Online predictions require opt-in and use only draft text.Before insertion, verify the app, field, and existing content. Append without overwriting; if verification or insertion fails, keep the draft in NoTouch. Provide a consistent way to turn off NoTouch and prevent gaze input from reaching background controls.Follow the existing white, navy, and blue style. Exclude emergency calls, conversation collection, automatic sending, and unrelated changes. Report automated checks separately from real-device validation. | Good | None | None |
 
 
+### Gyulim — calibration and gaze diagnosis
+
+The following prompts are English summaries of actual requests in this conversation, not verbatim quotations. Exact session dates and model versions were not retained for each request; the implementation and verification reference is v29 / `0b65352`, documented on 2026-11-20.
+
+| Member | AI Agent | Prompt summary | Result and limitation | Follow-up / human decision |
+|---|---|---|---|---|
+| Kim Gyulim | Codex | Integrate a pretrained iTracker model with the existing pipeline without requiring users to perform lengthy head-movement training. | Implemented an on-device pretrained-model path with personal coordinate calibration. Integration alone did not establish accurate gaze control. | The user tested APKs and reported recognition failures, sensitivity to head position and unstable pointing, prompting further debugging. |
+| Kim Gyulim | Codex | Check whether the jumping pointer comes from calibration or raw iTracker output; do not keep adding filters. | Identified a calibration-validation weakness: median anchors and training-fit error could hide fixation noise. v29 uses multiple samples, temporal validation and explicit quality gates, plus separate raw/mapped/filtered diagnostics. | The user's requirement redirected the work from smoothing symptoms to collecting evidence about the earliest unstable stage. Actual S23 root-cause identification is still pending. |
+| Kim Gyulim | Codex | Verify the build and existing features before providing another APK; provide a diagnostic path when USB connection is unavailable. | Recorded 126 passing JVM tests, a successful debug build and lint execution; added a six-second fixed-target diagnostic and shareable numeric reports. | No physical device was connected during verification. The user must still run the new device tests; automated success was not treated as proof of human gaze accuracy. |
+
+The implementation reference and test limits are documented in [Design Documentation](Design-Documentation#327-calibration-and-gaze-accuracy--iteration-4) and [Testing Documentation](Testing-Documentation#iteration-4-automated-verification--v29). No manual source-code fix by Gyulim is claimed; the recorded human contribution was selecting scope, testing earlier builds, reporting failures and rejecting inadequate approaches.
+
 # 3. Key Takeaways
 
 - 
+
+### Gyulim's takeaways
+
+- AI accelerated model integration, diagnostic instrumentation and regression-test preparation, but generated changes still required device feedback and implementation review.
+- A smoother pointer is not necessarily a more accurate pointer. Raw model output, calibrated output and filtered output need separate measurements.
+- Fitting and evaluating the same calibration anchors can hide instability. Later samples provide a useful temporal check, but independent screen positions and real users are still required for accuracy evaluation.
+- Physical limitations, crop-domain mismatch and missing recordings cannot be resolved by a confident AI explanation. The remaining device-validation gap is stated explicitly.

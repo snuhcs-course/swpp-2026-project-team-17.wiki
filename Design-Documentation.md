@@ -9,6 +9,7 @@
 * [3.1.2 Technology Stack & Libraries](Design-Documentation#312-technology-stack--libraries)
 * [3.2 Design Details](Design-Documentation#32-design-details)
 * [3.2.1 Gaze-dwell Algorithm](Design-Documentation#321-gaze-dwell-algorithm)
+* [3.2.7 Calibration and Gaze Accuracy](Design-Documentation#327-calibration-and-gaze-accuracy--iteration-4)
 * [3.2.2 Design Patterns](Design-Documentation#33-design-patterns)
 
 # 1. Document Revision History
@@ -18,6 +19,8 @@
 | Rev.1.0 | 2026.10.09 | Initial Version; Related research on calibration pipeline design |
 | Rev.2.0 | 2026.10.23 | Branch descriptions, high-level architecture, pipeline, tech-stack added |
 | Rev.3.0 | 2026.11.20 | Added retargeting design and algorithm analysis, including target sampling, global bias correction and application limits; improved formatting of the Enlarge and retargeting sections. |
+
+| Rev.3.1 | 2026.11.20 | Documented Gyulim's five-target iTracker calibration, quality gates and raw/mapped diagnostics, with branch and evidence limits. |
 
 # 2. Branch Description
 Since the last iteration, branches were created for developing features and front-end. No merging has yet been done because all branches are still under development/ just finished development. Merging will be done starting in the next iteration. Current branches and states are as follow:
@@ -190,6 +193,8 @@ Buttons use the existing one-second dwell selection. Invalid gaze resets dwell t
 ### 3.2.7 Calibration and Gaze Accuracy — Iteration 4
 
 Owner: Kim Gyulim. Updated: 2026-11-20.
+
+Related [calibration requirements](Requirements-and-Specifications#calibration-quality-and-diagnosis--iteration-4-contribution) and [acceptance evidence](Testing-Documentation#calibration-follow-up--iteration-4-v29) distinguish implemented behavior from pending device validation.
 
 #### Scope and implementation reference
 
