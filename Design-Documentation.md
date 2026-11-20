@@ -187,7 +187,7 @@ Buttons use the existing one-second dwell selection. Invalid gaze resets dwell t
  While writing, background gaze clicks, scrolling, and dictation are blocked. Exiting dismisses the overlay, cancels pending prediction activity, and preserves unapplied drafts. Recovery requires user confirmation, particularly when an earlier insertion could not be verified.
 
 
-### 3.2.5 Calibration and Gaze Accuracy — Iteration 4
+### 3.2.7 Calibration and Gaze Accuracy — Iteration 4
 
 Owner: Kim Gyulim. Updated: 2026-11-20.
 
