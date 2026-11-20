@@ -122,10 +122,64 @@ The correction is applied only when **at least three of the five points** produc
 
 
 
+### 3.2.5 Calibration and Gaze Accuracy — Iteration 4
+
+Owner: Kim Gyulim. Updated: 2026-11-20.
+
+#### Scope and implementation reference
+
+This contribution covers personal calibration, gaze stability and diagnosis of inaccurate predictions. Text-entry has been reassigned and is outside this contribution.
+
+- Branch: [`gaze-tracking-improvements`](https://github.com/snuhcs-course/swpp-2026-project-team-17/tree/gaze-tracking-improvements)
+- Implementation reference: [`0b65352`](https://github.com/snuhcs-course/swpp-2026-project-team-17/commit/0b65352), APK v29.
+- [Download the v29 test APK](https://drive.google.com/file/d/1GTfUeOlvOmeWxU4NBA6mwk80Vl0pI5Nm/view)
+
+**Status:** implemented with automated verification; physical-device accuracy validation of v29 is pending. This is a branch-specific contribution, not a claim that the team baseline or main already includes these changes. The team's existing nine-point calibration documentation and UAT records refer to a different implementation and must not be combined with v29 results without identifying the tested build.
+
+#### Implemented behavior and dependencies
+
+CameraX captures front-camera frames. MediaPipe detects face, eye and iris landmarks, providing regions and tracking information. The pretrained iTracker model uses face/eye crops and a face grid to produce a raw two-dimensional gaze estimate. A personal affine regression maps that estimate to normalized screen coordinates. Stabilization then produces the displayed pointer, with input-validity checks before interaction.
+
+The Android implementation uses CameraX, MediaPipe Tasks Vision and OpenCV DNN to execute the bundled Caffe iTracker model locally. This core pipeline does not require an LLM API or network connection. Calibration fits the small coordinate mapping; it does not retrain iTracker or MediaPipe. Head-pose information is available for diagnostics, but arbitrary head movement and distance changes are not established as compensated successfully.
+
+The current flow retains the pre-calibration face/iris measurement step, followed by five calibration targets. The pretrained model weights remain fixed. An accepted mapping is held in the current tracking session; persistence across a stopped/restarted service is not promised by this version.
+
+#### Iteration 4 changes and intended effects
+
+| Change | Reason and expected effect | Evidence limit |
+|---|---|---|
+| Stabilization from v28: median/time-based smoothing and spike confirmation | Reduce visible jitter and isolated coordinate jumps; uncertain input should not immediately trigger actions. | Filtering cannot correct systematic gaze-estimation errors. No measured human accuracy gain is claimed. |
+| Fit multiple observations per calibration target | The previous implementation reduced each fixation to one median anchor, concealing within-fixation noise. Keeping samples exposes unstable estimates. | Noisy model output can still prevent usable calibration. |
+| Separate later samples for temporal validation | Avoid accepting a mapping based only on the points used to fit it. | These are later samples at the same targets, not unseen spatial targets or independent users. |
+| Check mapped jitter and validation error before activation | Reject a fit that amplifies raw fluctuations or fails to map held-out samples consistently. | Thresholds are engineering gates, not demonstrated usability guarantees. |
+| Explicit calibration failure report | Explain rejection and distinguish whether a previous session mapping remains available. | Device-level UI and recovery verification is still required. |
+| Raw/mapped/filtered diagnostics | Determine whether instability starts in iTracker output, is amplified by calibration, or appears later. | Actual S23 recordings are still needed to establish the user's root cause. |
+
+No additional smoothing filter was introduced or tuned in v29.
+
+##### Calibration fitting and acceptance logic
+
+For the normal five-target collection, the audit retains the last 22 valid samples at each target. The first 14 samples per target fit the affine mapping; the remaining eight validate it. Targets contribute equal numbers of observations. Ridge regularization scales with training-row count (`0.006 × n`). The audit helper also supports groups with 20–21 samples, with correspondingly fewer validation samples; it rejects groups below 20.
+
+All three quality conditions must hold:
+
+| Metric | Current acceptance limit |
+|---|---|
+| Largest within-target mapped RMS jitter | ≤ 0.08 |
+| Temporal-holdout RMS target error | ≤ 0.12 |
+| Temporal-holdout P90 target error | ≤ 0.20 |
+
+Metrics use normalized screen coordinates, not degrees of visual angle or measured millimetres on the display. A rejected candidate does not replace the previous in-memory mapping. If no prior mapping exists, rejection must not be described as successful calibration.
+
+#### Usage and diagnostic procedure
+
+1. Place the phone steadily in portrait orientation, enable the required camera/overlay/accessibility permissions and start tracking.
+2. Complete the face/iris measurement and follow the five calibration targets with open eyes. Record any prompts, retries or failure messages.
+3. If calibration fails, read the quality report and retry under stable viewing conditions. Completing collection alone is not proof of accurate pointing.
+4. For unstable pointing, open **Home → settings/developer → 시선 원인 진단 · 6초 고정 응시**. Look at the stationary centre target: one second is used for settling and five seconds for measurement. The pointer and actions are suppressed during the measurement.
+5. Use **진단 결과 공유** to share the numeric report when needed. The diagnostic can also run without an accepted mapping to inspect raw iTracker output alone. It does not automatically change calibration.
+
+The app stores `last-calibration-audit.json` and `last-gaze-diagnostic.json` in app-private storage. Reports separate raw gaze, unclipped mapped coordinates and filtered coordinates, with timing and available head-pose information. They do not contain camera images or upload automatically.
+
 ## 3.3 Design Patterns
 Not available yet—will be added in Iteration 5 as instructed
-
-
-## Calibration contribution — Iteration 4
-
-[Calibration and Gaze Accuracy — Iteration 4](Calibration-and-Gaze-Accuracy-Iteration-4) documents Gyulim's five-target iTracker branch (`gaze-tracking-improvements`, v29 / `0b65352`), calibration quality checks, diagnostic workflow, automated evidence and pending physical-device validation. This branch-specific update does not replace the baseline nine-point implementation or imply integration into main.

@@ -111,6 +111,22 @@ Evidence files reported in `docs/iteration3/evidence/`:
 
 These JVM tests do not exercise real camera images, Android permission dialogs, actual disk-failure rollback or physical-device lifecycle behaviour. Synthetic coordinate tests do not establish real-world gaze accuracy. Preliminary device observations for this feature are recorded under UAT-01 below.
 
+
+### Iteration 4 automated verification — v29
+
+Recorded v29 verification: **126 JVM tests, zero failures/errors**, debug APK build and Android lint completed successfully. These are whole-application suite results, not 126 new calibration tests. Existing results were inspected for this documentation update; tests were not rerun solely to edit the wiki.
+
+```powershell
+.\gradlew.bat :app:testDebugUnitTest :app:assembleDebug :app:lintDebug -PtargetAbi=arm64-v8a --offline --no-daemon --console=plain
+```
+
+Relevant evidence includes `CalibrationAuditTest.kt`, the app's other calibration/model tests, Gradle JUnit XML results and `build-audit-v29-final.log`. The CPU model smoke test checks loading and expected fixture behavior, not gaze accuracy on people. Synthetic tests exercise fitting and rejection logic; they cannot establish physical-device usability.
+
+Implementation details and evidence limits are recorded in [`docs/calibration-audit-v29.md`](https://github.com/snuhcs-course/swpp-2026-project-team-17/blob/0b65352/docs/calibration-audit-v29.md).
+
+Reference: `gaze-tracking-improvements` at `0b65352`. These results belong to the five-target iTracker branch, not the earlier nine-point baseline. See [Design Documentation](Design-Documentation#325-calibration-and-gaze-accuracy--iteration-4) for the implementation.
+
+
 ## 👆 Clicking
 
 ### TutorialDwellTest — 9 tests
@@ -377,6 +393,32 @@ Permission-denial, cancellation, saved-model restoration and failure-recovery ou
 - Initial permission setup may require touch or assistance.
 - Before comparing accuracy across builds, record the installed APK/commit, device and viewing conditions. Follow-up tests should use held-out targets and repeated calibrations at controlled distance and head position.
 
+## Calibration follow-up — Iteration 4, v29
+
+**User story:** As a user who operates the phone with gaze, I want calibration to detect unusable estimates and explain failure, so that I can retry instead of receiving an unstable pointer without guidance.
+
+**Given** active tracking and valid eye input, **when** I follow the calibration targets, **then** an accepted mapping becomes active only after the quality checks pass; otherwise the app reports failure and retains any previous valid session mapping.
+
+| ID | Test procedure and expected outcome | Current evidence |
+|---|---|---|
+| CAL4-01 | Complete the five targets with stable viewing. Record elapsed time, retries and acceptance/rejection; an accepted result activates the mapping. | Physical v29 test pending. |
+| CAL4-02 | Supply unstable fixation samples. A candidate exceeding a quality limit must be rejected rather than accepted from median-anchor fit alone. | Synthetic regression test passes; device check pending. |
+| CAL4-03 | Recalibrate after a successful session, then induce failure. Previous mapping remains available; rejection is explained. | Implemented; physical recovery check pending. |
+| CAL4-04 | Run the six-second diagnostic after failure without a mapping. It reports raw output without inventing mapped accuracy. | Automated diagnostic coverage; device check pending. |
+| CAL4-05 | Compare raw variation, unclipped mapped variation and filtered variation during one fixed-target trial. Record results without conflating smoothing with accuracy. | Instrumentation implemented; S23 recording pending. |
+| CAL4-06 | Evaluate separate screen targets after successful calibration, with a fixed phone, recorded lighting/distance and pointer hidden during measurement. Preserve every trial, including failure. | Planned independent accuracy evaluation; no results claimed. |
+
+The shared [UAT workbook](https://docs.google.com/spreadsheets/d/16JfrzlziJdIhAqZH4Fbq10mdSylyT8FmrWpruvUVfX0/edit#gid=351641391) currently has eight Calibration scenarios marked **Not Tested** in both tester sheets. Its nine-point and saved-calibration expectations must be matched to the actual test build before reuse. Earlier owner reports indicate successful setup/calibration/recalibration on a previously used team branch but problematic pointing accuracy; they do not establish a v29 pass. Recent reports of pointer jumps and intermittent missing output motivate the diagnostic changes and remain unresolved at device-evidence level.
+
+### Remaining calibration limitations and next steps
+
+- Raw iTracker noise versus calibration amplification has not yet been isolated on the affected S23. Collect numeric reports before modifying input geometry or adding more filters.
+- MediaPipe-derived crop geometry differs from the original model's training detector; this remains an unvalidated source of domain mismatch.
+- Temporal validation at calibration targets does not establish accuracy elsewhere, robustness across head movement, or performance for different users.
+- Rejected calibration may require retries; stricter quality gates do not themselves make the underlying model more accurate.
+- Full head-motion/distance compensation, small-button accuracy and cross-session mapping reuse are not verified capabilities of this branch.
+- Next: obtain fixed-target raw/mapped traces, identify the earliest unstable stage, address that cause, and repeat an independent target evaluation with exact APK/commit and viewing conditions recorded.
+
 # 5. Alpha & Beta Testing
 
 To be completed in Iteration 5.
@@ -460,7 +502,3 @@ Each colored line represents one trial. Diamond markers denote timeouts.
 [frozen]: https://github.com/snuhcs-course/swpp-2026-project-team-17/blob/72411ec35d5d6e9547c322de3d7a14e65812b82e/docs/evaluation/iteration3/data/raw-inputs.sha256
 [derived]: https://github.com/snuhcs-course/swpp-2026-project-team-17/tree/72411ec35d5d6e9547c322de3d7a14e65812b82e/docs/evaluation/iteration3/data/derived
 [figures]: https://github.com/snuhcs-course/swpp-2026-project-team-17//72411ec35d5d6e9547c322de3d7a14e65812b82e/docs/evaluation/iteration3/figures
-
-## Calibration contribution — Iteration 4
-
-[Calibration and Gaze Accuracy — Iteration 4](Calibration-and-Gaze-Accuracy-Iteration-4) documents Gyulim's five-target iTracker branch (`gaze-tracking-improvements`, v29 / `0b65352`), calibration quality checks, diagnostic workflow, automated evidence and pending physical-device validation. This branch-specific update does not replace the baseline nine-point implementation or imply integration into main.
