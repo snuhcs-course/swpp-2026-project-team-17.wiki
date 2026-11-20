@@ -13,10 +13,11 @@
 # 1. Document Revision History
 
 | Version | Date | Description |
-|---------|------|-----------------------------|
+|---------|------|-------------|
 | Rev.1.0 | 2026.10.09 | Initial Version; User stories, Acceptance Criteria, Wireframe, Use Case |
 | Rev.2.0 | 2026.10.23 | Wireframe -> UI, User Interview Questions Added, User Stories for Onboarding Added |
 | Rev.3.0 | 2026.11.06 | Added onboarding and setup/calibration acceptance criteria; clarified permissions, recalibration, saved-model reuse and calibration workflow. |
+| Rev.4.0 | 2026.11.20 | Added target-user interview findings to Customer; structured and clarified acceptance criteria for onboarding, clicking, scrolling and text entry; documented scroll-mode behaviour and the Easy Control UI. |
 
 # 2. Project Abstract
 
