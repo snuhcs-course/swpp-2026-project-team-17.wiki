@@ -19,13 +19,17 @@
 
 # 2. Branch Description
 Since the last iteration, branches were created for developing features and front-end. No merging has yet been done because all branches are still under development/ just finished development. Merging will be done starting in the next iteration. Current branches and states are as follow:
-| Branch | Main Contents | Gaze Dwell-Click | Scrolling | App Tutorial |
+| Branch | Main Contents | Clicking | Scrolling | App Tutorial | Retargeting | Text-Entry | 
 |---|---|:---:|:---:|:---:|
 | `main` | Initial baseline UI, camera setup, and calibration | ❌ | ❌ | ❌ |
 | `feature/home-screen` | Refined home screen based on the Figma design; app tutorial; baseline camera setup and calibration | ❌ | ❌ | ✅ |
 | `feature/gaze-dwell-click` | Refined home screen, baseline camera setup and calibration, and gaze dwell-click | ✅ | ❌ | ❌ |
 | `home-gaze-integration` | Integrate the whole end-to-end pipeline, add more features including advanced scrolling, re-calibratration | ✅ | ✅ | ✅ |
 | `gazecapture-experiment` | An experimental gaze-estimation branch integrating the pretrained GazeCapture iTracker model into the existing home screen, nine-point calibration, and tutorial flow.  | only in tutorial | ❌ | ✅ |
+| `feature/retargeting` | After calibration is completed, and before heading towards tutorial, users complete retargeting and gaze correction is added from there.  | ✅ | ✅ | ✅ | ✅ | ❌ |
+| `evaluation/clicking` | Evaluate clicking accuracy through time, location, and button sizes  | ✅ | ✅ | ✅ | ❌ | ❌ |
+
+
 
 
 # 3. System Design
@@ -45,6 +49,7 @@ Since the last iteration, branches were created for developing features and fron
 
 ### 3.2.2 Scrolling
 A wink toggles scroll mode, changing the cursor from red to blue. The screen is divided into directional zones: the outer thirds control up, down, left, and right scrolling, while the center acts as a neutral zone. Holding gaze in a directional zone for 350 ms triggers scrolling, which repeats at intervals of at least 1.1 seconds. Clicking is disabled during scroll mode to prevent accidental selections. A second wink exits scroll mode.
+
 ### 3.2.3 Enlarge Feature
 Users can enable or disable the feature:
 During the tutorial, after scroll practice.
@@ -62,6 +67,9 @@ Turning the feature off removes the assistance interface. Normal gaze tracking, 
 
 Automatic assistance requires at least two nearby candidates. Users can also open the panel manually through the Easy Control launcher.
 
+### 3.2.3 Retargeting
+Retargeting applies a small screen-coordinate correction after the initial gaze model predicts a gaze position. The implementation on origin/feature/retargeting measures a user’s cursor bias at several screen locations, then uses the average bias to shift subsequent predictions.
 
+This is a global translation correction: it adjusts the same horizontal and vertical offsets everywhere on screen.
 ## 3.3 Design Patterns
 Not available yet—will be added in Iteration 5 as instructed
