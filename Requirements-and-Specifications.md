@@ -43,123 +43,92 @@ These findings support prioritizing reliable hands-free interaction that reduces
 
 ## 5.1 User Stories
 
+The following user stories and acceptance criteria define the intended behaviour of NoTouch. Test results, unresolved issues and implementation limitations are recorded in the [Testing Documentation](Testing-Documentation#4-acceptance-testing).
+
 ### 🤗 Onboarding and Setup
 
-As a first-time user,
+**User stories**
 
-I want the app to guide me through its key features when I open it for the first time,
+> As a first-time user, I want the app to guide me through its key features when I open it for the first time, so I can understand how to use it without confusion.
 
-so I can understand how to use it without confusion.
+> As a first-time user, I want to set up the app easily, so I can use the app without any issues.
 
-As a first-time user,
+**Acceptance criteria**
 
-I want to setup the app easily,
-
-so I can use the app without any issues.
-
-**_Acceptance Criteria_**
-
-GIVEN I am a first-time user,
-
-WHEN I finish calibration for the first time,
-
-THEN the app guides me through its key features with an onboarding tutorial so I can understand how to use them
-
-GIVEN NoTouch is open, camera permission is granted, and the user has completed calibration,
-
-WHEN the user’s face and eyes are visible to the front camera,
-
-THEN NoTouch displays a gaze cursor and updates its position based on the user’s estimated gaze.
-
-GIVEN NoTouch is open and camera has not been started,
-
-WHEN the user clicks on the first step "Start Camera",
-
-THEN NoTouch guides the user through overlay and camera permissions required for tracking. Tracking must not start while a required tracking permission is missing.
-
-GIVEN NoTouch is open,
-
-WHEN the user starts calibration,
-
-THEN tracking must be running and fresh underlying eye features must be available. Missing, stale or invalid eye features must not enable calibration. Invalid gaze output must not advance gaze-based selection.
-
-GIVEN tracking is running and the user's eyes are visible,
-
-WHEN the user follows the nine calibration targets,
-
-THEN NoTouch collects valid open-eye samples at the target positions, allowing settling time and a blink break. Excessive face movement causes a retry of the affected collection.
-
-GIVEN a new calibration has been accepted,
-
-WHEN NoTouch activates the new model,
-
-THEN it saves the calibration before replacing the previous active model and opens the tutorial.
-
-GIVEN a previous calibration exists,
-
-WHEN recalibration is rejected, cancelled or interrupted, or saving the new calibration fails,
-
-THEN NoTouch keeps the previous model and saved calibration, exits the cancelled or failed collection, and does not report a successful replacement. A delayed result from an older collection must not overwrite the current model.
-
-GIVEN a compatible calibration has been saved,
-
-WHEN the user reopens NoTouch and restarts tracking,
-
-THEN the saved calibration can be reused without requiring a new calibration solely because the app was restarted. The user can still choose to recalibrate when needed.
+| Given | When | Then |
+|---|---|---|
+| NoTouch is opened before tracking has started. | The user views the home screen. | The interface presents camera startup, calibration and gaze testing in order. Start Camera is available; Start Calibration and Stop Tracking are unavailable until their prerequisites are met. |
+| NoTouch is open and the camera has not been started. | The user selects Start Camera. | NoTouch guides the user through the required Android setup, including overlay and camera permissions and accessibility guidance for global interaction. Tracking must not start while a required tracking permission is missing. |
+| Tracking is active, calibration is complete, and valid gaze output is available. | The user's face and eyes remain visible to the front camera. | NoTouch displays a gaze cursor and updates its position using the estimated gaze coordinates. |
+| The user wants to calibrate. | The user attempts to start calibration. | Tracking must be running and fresh underlying eye features must be available. Missing, stale or invalid eye features must not enable collection. |
+| Tracking is running and the user's eyes are visible. | The user follows the nine calibration targets. | NoTouch collects valid open-eye samples at the target positions, allowing settling time and a blink break. Closed-eye samples are excluded. Excessive face movement causes a retry of the affected collection. |
+| A new calibration has been accepted. | NoTouch activates the new model. | The calibration is saved before the previous active model is replaced, and the tutorial opens to guide the user through the interaction features. |
+| A previous calibration exists. | Recalibration is rejected, cancelled or interrupted, or saving the new calibration fails. | NoTouch retains the previous model and saved calibration, exits the unsuccessful collection and does not report a successful replacement. A delayed result from an older collection must not overwrite the current model. |
+| A compatible calibration has been saved. | The user reopens NoTouch and restarts tracking. | The saved calibration can be reused without requiring a new calibration solely because the app was restarted. The user can still choose to recalibrate. |
 
 **Scope and prerequisites**
 
-Basic setup and calibration require Android API 26 or later, a front-facing camera, and overlay and camera permissions. Initial Android permission dialogs may require touch or assistance. The accessibility service must be enabled separately for clicking or scrolling in other applications.
+Basic setup and calibration require Android API 26 or later, a front-facing camera, and overlay and camera permissions. Initial Android permission dialogs may require touch or assistance. The accessibility service must be enabled for clicking or scrolling in other applications.
 
-Calibration fits a personal gaze mapping from MediaPipe features; it does not retrain the landmark model. Large changes in head position or distance can invalidate predictions and may require recalibration. Completing calibration does not by itself establish pointing accuracy; accuracy is evaluated separately in the [Testing Documentation](Testing-Documentation#3-ai-module-testing).
+Calibration fits a personal gaze mapping from MediaPipe features; it does not retrain the landmark model. Large changes in head position or distance can invalidate predictions and may require recalibration. Invalid gaze output must not advance gaze-based selection.
+
+Completing calibration does not by itself establish pointing accuracy. Accuracy is evaluated separately in the [Testing Documentation](Testing-Documentation#3-ai-module-testing).
 
 ### 👆 Clicking
 
-As a person with limited hand or arm mobility,
+**User story**
 
-I want to open apps, move between screens,
+> As a person with limited hand or arm mobility, I want to open apps and move between screens, so that I can handle everyday phone tasks without touching the screen.
 
-so that I can handle everyday phone tasks without touching the screen.
+**Acceptance criteria**
 
-**_Acceptance Criteria_**
+The following criteria assume that gaze control is active, calibration is complete, valid tracking is available and scroll mode is OFF. Global interaction also requires the accessibility service.
 
-GIVEN gaze control is active, calibration is complete,
-
-WHEN the user looks at a button and dwell on it for one continuous second,
-
-THEN NoTouch "clicks" and run the highlighted button's function without requiring a physical touch.
-
-GIVEN gaze control is active and calibration is complete
-
-WHEN the user looks at a button
-
-THEN a progress indicator should appear around the gaze dot, showing how much longer the user needs to dwell before the button is activated.
-
-GIVEN gaze control is active, calibration is complete, and user is currently dwelling at a button
-
-WHEN the user looks away from the button,
-
-THEN the dwelling and clicking process will be cancelled and restarted.
+| Given | When | Then |
+|---|---|---|
+| An intended button or control is visible. | The user maintains valid gaze on it for one continuous second. | NoTouch activates the intended control once without requiring physical touch. |
+| A dwell selection is in progress. | The user continues looking at the control. | A progress indicator appears around the gaze cursor and shows progress towards activation. |
+| A dwell selection has started but is incomplete. | The user looks away or gaze input becomes invalid. | The pending selection is cancelled. Returning to the control requires a new full dwell; previous progress is not carried forward. |
+| A control has just been activated. | The user continues looking at the same selected control. | No additional activation occurs during the following two seconds. |
+| A dwell selection is incomplete. | Eye input is lost and subsequently restored. | No click is produced by the interrupted dwell or merely by tracking recovery. A later selection requires a new full dwell. |
+| Interaction controls are paused, even if camera tracking remains active. | The user looks at a control. | No click is issued while controls remain paused. |
 
 ### ↕️ Scrolling
 
-As a person with limited hand or arm mobility,
+**User story**
 
-I want to scroll using my gaze,
+> As a person with limited hand or arm mobility, I want to scroll using my gaze, so that I can handle everyday phone tasks without touching the screen.
 
-so that I can handle everyday phone tasks without touching the screen.
+**Acceptance criteria**
 
-**_Acceptance Criteria_**
+The following criteria assume that calibration is complete, tracking and interaction controls are active, and the accessibility service is enabled. Directional checks require content that supports scrolling in the tested direction.
 
-TBD — the decision or details haven’t been determined yet
+| Given | When | Then |
+|---|---|---|
+| Scroll mode is OFF. | The user performs a deliberate wink. | Scroll mode turns ON, and the cursor changes from red to blue to indicate the active mode. |
+| Scroll mode is ON and scrollable content is visible. | The user looks towards the upper, lower, left or right scrolling region. | The content scrolls in the intended supported direction. Gaze interaction does not activate content items while scrolling. |
+| Scroll mode is ON. | The user performs another deliberate wink. | Scroll mode turns OFF and the cursor returns to red. No new scroll action is issued in response to gaze position while the mode is OFF. |
+| Scroll mode is OFF. | The user blinks normally or looks towards a scrolling region without deliberately enabling the mode. | Ordinary bilateral blinking and gaze position alone do not enable scroll mode or initiate scrolling. |
+| Scroll mode is ON. | Eye input is lost and subsequently restored. | No new scroll action is issued while input is unavailable. Restoring tracking does not automatically re-enable scrolling; another deliberate wink is required. |
 
 ### ⌨️ Text-entry
 
-As a person with limited hand or arm mobility,
+**User story**
 
-I want to type a short message using a gaze-controlled keyboard,
+> As a person with limited hand or arm mobility, I want to type a short message using a gaze-controlled keyboard, so that I can communicate without touching the screen.
 
-so that I can communicate without touching the screen.
+**Acceptance criteria**
+
+These criteria follow the text-entry scenarios recorded in the UAT workbook. Each check starts from its specified field, draft and input state.
+
+| Given | When | Then |
+|---|---|---|
+| A message field is active and the frequent-phrase screen is open. | The user gaze-selects a phrase and continues looking at it. | The phrase is appended once without replacing existing text or being inserted repeatedly. |
+| The writing options and keyboard are visible. | The user selects direct input (`직접 입력하기`) and composes the prepared message using gaze. | The intended message is entered correctly without physical typing. |
+| A draft is present and the cursor is at its end. | The user deletes and replaces the intended part using gaze controls. | Only the intended text changes. For example, changing `내일 오후 3시` to `내일 오후 4시` preserves the earlier text. |
+| AI continuation candidates are visible for a prepared draft and include the intended continuation. | The user selects that continuation. | The draft becomes the intended completed message. |
+| The frequent-phrase screen is open. | The user glances at an unintended phrase card for 0.5 seconds and then looks away for two seconds. | No phrase is inserted and the draft remains unchanged. |
+| The message is ready for review. | The user exits NoTouch writing mode, reviews the draft and explicitly gaze-selects Send. | The message is sent exactly once and only after the explicit Send action. |
 
 **_Acceptance Criteria_**
 
