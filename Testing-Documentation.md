@@ -287,6 +287,23 @@ Planned follow-up work is to compare repeated independent calibrations, examine 
 
 # 4. Acceptance Testing
 
+## Heuristic Evaluation Reflection — Iteration 4
+
+Iteration 3 HE identified problems with tracking feedback, calibration, recovery and interaction guidance. The table connects these findings to Iteration 4 work and the available follow-up evidence. Reported implementation and verified usability improvements are distinguished below.
+
+| HE finding and impact | Iteration 4 response | Evidence and remaining validation |
+|---|---|---|
+| **Unclear tracking status.** Users could not reliably distinguish lost tracking, unavailable input and paused controls, making pointer disappearance difficult to interpret. | Show clear tracking states and explain why control is unavailable. Make setup instructions reflect completed permissions and distinguish camera operation from interaction readiness. | Cycle 1 comments still identified ambiguity in the disabled camera-start state and stop-tracking wording. Updated messages and state indicators require device verification. |
+| **Fragile calibration.** Repeated attempts and strict positioning made setup difficult and reduced confidence in the resulting pointer. | Improve guidance on distance, lighting and positioning. Evaluate repeated static and multiple-position calibration, and examine tolerance to small movements while preserving the underlying prediction model. | Calibration A/B experiments and reports are available, but accuracy criteria remain unmet. Successful calibration must be assessed separately from accurate pointing; the dedicated Cycle 1 calibration checks remain unverified. |
+| **Weak recovery support.** Users received insufficient guidance when tracking failed and could not easily determine how to regain control. | A tracking-loss prompt and a route to recalibration were reported as added. Verify troubleshooting guidance, recalibration availability, cancellation, rest and explicit resume behaviour. | The implementation addresses the reported lack of help, but Cycle 1 recovery cases were not tested. Prompt timing, repeated-loss handling and safe recovery still require acceptance evidence. |
+| **Lengthy, blocking tutorial.** Difficult practice tasks could prevent users from progressing, while completion feedback was insufficiently clear. | Shorten and separate instructions, make progress visible, and provide clear retry/help options. Investigate selection failures and the transition from calibration to the tutorial. | One Cycle 1 tester completed the tutorial; the other reported returning to the initial screen after calibration and difficulty selecting the practice button. The flow therefore remains inconsistent. |
+| **Poor instruction visibility.** Small text and bottom-of-screen messages made guidance harder to read and controls potentially difficult to reach. | Enlarge essential text and completion indicators, use consistent sizing, and position instructions and controls clear of system navigation. Check layouts at different screen heights. | Cycle 1 feedback repeated concerns about tutorial text and completion indicators. A comment also raised possible settings accessibility problems on shorter screens; broader layout compatibility remains to be checked. |
+| **Unreliable wink recognition.** Missed intended gestures made mode control unpredictable. | Test deliberate winks separately from ordinary bilateral blinking, including missed detections and unintended mode changes. Keep the active mode visible and evaluate an explicit fallback control. | Cycle 1 additionally exposed false activations: ordinary blinking sometimes changed scroll mode. Gesture separation and reliable mode entry/exit remain open validation priorities. |
+
+Sources: [Iteration 3 HE feedback](https://docs.google.com/spreadsheets/d/1iMfJL5WVceoqJtrxSlWqoYV7PUD6TopICA9SSdY3OY4/edit) and [Cycle 1 UAT records](https://docs.google.com/spreadsheets/d/16JfrzlziJdIhAqZH4Fbq10mdSylyT8FmrWpruvUVfX0/edit).
+
+Each follow-up should record the tested build, the change made and the observed result before an issue is marked resolved. The matched accuracy comparison of retargeting against the basic pipeline is planned for Iteration 5, owned by Anna / Josephine; no improvement from that comparison is claimed here.
+
 ## Plan — Iteration 3
 
 The existing UAT-01–03 criteria are retained below. Text-entry and text-assistance cases are summarized from the current [UAT workbook](https://docs.google.com/spreadsheets/d/16JfrzlziJdIhAqZH4Fbq10mdSylyT8FmrWpruvUVfX0/edit?gid=351641391#gid=351641391). The **Tester** column identifies the current Iteration 4 feature owner responsible for preparation and reporting; actual Cycle 1 tester identities are listed with the results.
