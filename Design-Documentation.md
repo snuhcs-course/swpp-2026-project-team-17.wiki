@@ -19,8 +19,9 @@
 
 # 2. Branch Description
 Since the last iteration, branches were created for developing features and front-end. No merging has yet been done because all branches are still under development/ just finished development. Merging will be done starting in the next iteration. Current branches and states are as follow:
+
 | Branch | Main Contents | Clicking | Scrolling | App Tutorial | Retargeting | Text-Entry | 
-|---|---|:---:|:---:|:---:||:---:||:---:|
+|---|---|:---:|:---:|:---:|:---:|:---:|
 | `main` | Initial baseline UI, camera setup, and calibration | ❌ | ❌ | ❌ | | |
 | `feature/home-screen` | Refined home screen based on the Figma design; app tutorial; baseline camera setup and calibration | ❌ | ❌ | ✅ | | |
 | `feature/gaze-dwell-click` | Refined home screen, baseline camera setup and calibration, and gaze dwell-click | ✅ | ❌ | ❌ | | |
