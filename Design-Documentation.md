@@ -120,6 +120,36 @@ correctionY = clamp(−biasY, −0.08, +0.08)
 
 The correction is applied only when **at least three of the five points** produced valid measurements. It is added to subsequent gaze predictions, and the corrected coordinates are clamped to the normalized screen bounds **[0, 1]**.
 
+### 3.2.5 Recovering from Error
+
+
+
+### 3.2.6 Texting
+
+Text entry uses a touchable accessibility overlay and maintains a separate NoTouch draft. This separates composition and correction from changes to the original message field.
+
+**Entry and writing modes**
+ When an eligible message field is focused, the app offers Write with NoTouch. On entry, it records the source package, window, input node, conversation-header fingerprint, existing text, and selection positions.
+ The user then chooses between frequently used phrases and direct typing. These modes use separate screens, with Turn off NoTouch writing available at the top.
+Phrase selection and personalization
+Six phrases are stored in a fixed 2×3 layout. Selecting a card requests insertion into the original field. Personalization replaces one selected card using a prepared phrase or custom text of up to 200 characters.
+ Changes are saved locally without changing card order. Canceling preserves the previous phrase, and editing does not modify the external message field.
+
+**Direct typing and undo**
+ The keyboard displays individual Korean consonants and vowels without jamo-group selection. Its layout adjusts between one and four columns according to screen width and font scale.
+ The Hangul composer handles syllable composition, compound vowels, final consonants, and deletion. Each draft change advances an input version and records an undo snapshot, retaining up to 100 steps. The external field changes only when the user selects Add to input field.
+
+**Target validation and insertion**
+Before insertion, the app checks that the original target, text, and selection remain valid. Selected text is preserved by inserting after the selection’s end.
+The app reads the field again to verify the result, checking at 75 ms intervals for up to 1.5 seconds. Overlapping requests and insertions within one second of the previous attempt are blocked. If the result is uncertain, the draft is retained without automatic reinsertion.
+
+**AI completion and candidate stability**
+ Each candidate carries its input version and replacement range. Word completion uses Hangul-decomposed prefix matching, while continuations only append text. Outdated candidates are rejected, and replacements are deferred during gaze or touch selection.
+ The client uses a five-second prediction timeout. Failures preserve the draft and leave direct typing available. Online use requires consent, and only draft text is sent as user content.
+
+**Gaze control, recovery, and shutdown**
+Buttons use the existing one-second dwell selection. Invalid gaze resets dwell timing, continued fixation does not repeat selection, and screen transitions require gaze to leave the buttons before rearming.
+ While writing, background gaze clicks, scrolling, and dictation are blocked. Exiting dismisses the overlay, cancels pending prediction activity, and preserves unapplied drafts. Recovery requires user confirmation, particularly when an earlier insertion could not be verified.
 
 
 ### 3.2.5 Calibration and Gaze Accuracy — Iteration 4
