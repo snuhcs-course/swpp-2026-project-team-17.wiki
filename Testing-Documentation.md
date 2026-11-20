@@ -7,7 +7,7 @@
 - [3. AI Module Testing](Testing-Documentation#3-ai-module-testing)
 - [4. Acceptance Testing](Testing-Documentation#4-acceptance-testing)
 - [5. Alpha & Beta Testing](Testing-Documentation#5-alpha--beta-testing)
-- [6. Evaluation Testing](Testing-Documentation#6-evaluation-testing)
+- [6. Feature Evaluation](Testing-Documentation#6-feature-evaluation)
 # 1. Test Responsibility & Schedule
 
 The table below records the team's current testing responsibilities. Assignments may change as implementation needs develop; any changes will be recorded here.
