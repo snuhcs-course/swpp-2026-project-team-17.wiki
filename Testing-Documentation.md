@@ -23,7 +23,7 @@ The table below records the team's current testing responsibilities. Assignments
 | 4 | Setup and calibration | Gyulim | Conduct device-based acceptance tests for permissions, tracking startup and calibration; record outcomes and recovery from unsuccessful setup. |
 | 4 | Clicking | Josephine | Coordinate normal and negative acceptance tests for dwell selection, preserve trial records and observations, and report correct selections, unwanted actions and completion times. |
 | 4 | Scrolling | Anna | Coordinate normal and negative acceptance tests for mode changes and directional scrolling; preserve trial records and report successful movement, unwanted actions and stopping behaviour. |
-| 4 | Text entry | Reassigned (new owner to be recorded by the team) | Transferred from Gyulim; acceptance-test follow-up belongs to the reassigned owner. |
+| 4 | Text entry | Yoonseon | Design text entry from scratch to build the finalized version, introduce AI using feature, and run unit tests to handle errors. |
 | 4 | Assisting interaction | Yoonseon | Conduct acceptance tests for choosing the intended action through assistance, including cancellation and stale-screen scenarios. |
 | 5 | Retargeting against the basic pipeline | Anna / Josephine | Plan and run a matched accuracy comparison of baseline and retargeted outputs. Declare criteria before collection, control calibration and viewing conditions, preserve trial data, and report target error, correct selections and unintended activations. |
 
