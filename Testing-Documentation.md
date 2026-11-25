@@ -25,6 +25,7 @@ The table below records the team's current testing responsibilities. Assignments
 | 4 | Scrolling | Anna | Coordinate normal and negative acceptance tests for mode changes and directional scrolling; preserve trial records and report successful movement, unwanted actions and stopping behaviour. |
 | 4 | Text entry | Yoonseon | Design text entry from scratch to build the finalized version, introduce AI using feature, and run unit tests to handle errors. |
 | 4 | Assisting interaction | Yoonseon | Conduct acceptance tests for choosing the intended action through assistance, including cancellation and stale-screen scenarios. |
+| 4 | Recovering from error | Yoonseon | Conduct tests for errors where the app cannot detect users' eyes and check whether it helps the user to use the app and recover from error. |
 | 5 | Retargeting against the basic pipeline | Anna / Josephine | Plan and run a matched accuracy comparison of baseline and retargeted outputs. Declare criteria before collection, control calibration and viewing conditions, preserve trial data, and report target error, correct selections and unintended activations. |
 
 Iteration 3 rows retain the historical responsibilities. Iteration 4 rows identify the current owners for acceptance-test preparation, follow-up and reporting; the external UAT testers are recorded separately in Section 4. The baseline-versus-retargeting accuracy comparison is planned for Iteration 5 and has not yet been executed.
