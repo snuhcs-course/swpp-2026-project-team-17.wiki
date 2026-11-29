@@ -47,7 +47,7 @@ All dates use Korea Standard Time.
 
 | Dates | Activity |
 | --- | --- |
-| November 30–December 1, 2026 | Recruit participants, obtain consent, verify the APK and instructions, and confirm telemetry receipt. |
+| November 30–December 6, 2026 | Recruit participants, obtain consent, verify the APK and instructions, and confirm telemetry receipt. |
 | December 2–4, 2026 | Conduct independent external sessions and assigned in-class testing. |
 | December 5–6, 2026 | Triage issues, distribute necessary fixes, and repeat affected scenarios. |
 | December 7, 2026 | Analyze results and document remaining limitations. |
@@ -143,7 +143,7 @@ Results will be compared by device, broad lighting condition, and glasses use, w
 
 ### 5.2 Online Text Prediction
 
-Before external testing, two team members will independently review a fixed set of **20 synthetic Korean prompts** covering:
+Before external testing, two team members will independently review a fixed set of total **10 synthetic Korean prompts** covering:
 
 - Schedule changes.
 - Gratitude.
