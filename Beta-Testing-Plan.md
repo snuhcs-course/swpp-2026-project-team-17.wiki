@@ -1,6 +1,7 @@
 # NoTouch — Beta Testing Plan
 
 > Baseline: local `main` commit `72d93c7`, version `0.16.4-calibration` (version code 64).
+> Telemetry update (November 29, 2026): Section 4 reflects `main` commit `f38f60a`, version `0.16.5-telemetry` (version code 65). The remaining test plan and proposed thresholds are unchanged; record the actual distributed build before testing.
 >
 > Recruitment numbers, dates, and success thresholds below are proposed targets, not completed testing results.
 
@@ -86,7 +87,7 @@ Unsupported third-party screens will be reported explicitly. Substitute screens 
 
 ## 4. Telemetry and Instrumentation Plan
 
-The baseline includes Firebase Analytics events and a local recent-event export. It does **not** automatically measure intended task completion, prediction quality, or confirmed message delivery. These outcomes will be collected through structured participant records.
+The v65 implementation includes Firebase Analytics events, Firebase Crashlytics with NDK crash capture, and a local recent-event export. Instrumentation is implemented, but real-device event delivery, crash/ANR reporting, and live ANR-rate aggregation have **not yet been verified**. It does **not** automatically measure intended task completion, prediction quality, or confirmed message delivery. These outcomes will be collected through structured participant records.
 
 | Metric | Definition and calculation | Source |
 | --- | --- | --- |
@@ -96,11 +97,21 @@ The baseline includes Firebase Analytics events and a local recent-event export.
 | **Gesture dispatch outcomes** | Completed, rejected, blocked, and cancelled outcomes by action type. Completion rate is completed divided by completed-or-rejected outcomes; blocks and cancellations are reported separately. | Existing `control_result` events, checked to avoid double-counting intermediate request events. |
 | **Unintended actions** | Reported unintended selections or scrolls per five-minute B2–B3 control block. | Task form. Gesture completion does not establish user intent. |
 | **Tracking availability and latency** | Missing-point frames divided by delivered frames; stale frames divided by delivered frames; distribution of per-window p95 processing/delivery latency. | Existing `gaze_window` and `gaze_sample` events. Calibration and tracking are analyzed separately where identifiable. |
-| **Errors and stability** | `frame_error` counts by exception class, `tracking_wait` counts, and reported crash-free sessions divided by all started sessions. Unknown outcomes remain unknown. | Existing events and participant reports. No dedicated crash-reporting integration has been verified in this baseline. |
-| **AI usefulness and response time** | Useful responses divided by valid reviewed responses; successful responses divided by scripted requests; request-to-visible-result time. | Fixed-prompt evaluation sheet and participant records. These are not existing Firebase metrics. |
+| **Crash reports** | Fatal Java/Kotlin and native crashes, with stack/exception information, build, device/OS, session metadata, and feature breadcrumbs. Report participant-observed stability separately; missing reports do not prove crash-free operation. | Crashlytics and Crashlytics NDK are integrated. Real-device report receipt remains pending; stripped third-party native libraries may limit symbol detail. |
+| **ANR rate — target <1%** | Distinct Firebase sessions containing an ANR divided by distinct eligible collected Firebase sessions, for the same build and reporting period, restricted to Android 11+. Older Android versions are unsupported for this metric, not zero-ANR observations. Report numerator and denominator; no eligible data means insufficient evidence. | Crashlytics system ANR reports plus Firebase sessions export. A BigQuery SQL query is prepared; live execution and scheduled aggregation are not complete. This session-based team KPI differs from Google Play's user-based ANR rate. |
+| **Feature usage** | Count `feature_usage` events grouped by `feature` (`count = 1`): gaze tracking start, calibration start, click/scroll request, writing-panel open, voice-input start, text-insert request, and AI-prediction request. Requests are not successful task completions. | Derived Analytics events. Intermediate and terminal callbacks must not be counted as additional uses. |
+| **Technical response time** | `response_time` records `operation`, `duration_ms`, and `result` for gesture dispatch-to-callback, text insertion-to-result, and AI/config HTTP requests. Report mean/p95 by operation and outcome, including failures. | Instrumented in v65. Gesture timing includes the gesture duration but excludes dwell waiting. HTTP timing excludes debounce/queue time and rendering, so it is not end-to-end visible-result latency. |
+| **Tracking errors and reported stability** | `frame_error` counts by exception class, `tracking_wait` counts, and participant-reported crash-free sessions divided by all started sessions. Unknown outcomes remain unknown. | Existing Analytics events and participant reports. A camera watchdog wait is **not an OS ANR** and must not be counted as one. |
+| **AI usefulness and end-to-end response time** | Useful responses divided by valid reviewed responses; successful responses divided by scripted requests; request-to-visible-result time. | Fixed-prompt evaluation sheet and participant records. HTTP telemetry supports diagnosis but does not replace human quality ratings or visible-result timing. |
 | **Recovery success** | Participants completing B5 within three minutes divided by participants attempting B5. Assisted and independent outcomes are reported separately. | Task form and supporting tracking events. |
 
-Before distribution, the team will verify that the APK includes the appropriate Firebase configuration and that real events arrive in DebugView. A successful build alone is insufficient evidence of telemetry delivery.
+Before distribution, the team will verify that the APK includes `app/google-services.json` for Firebase project `notouch-team-17` and Android package `dev.gazedot`, and that real events arrive in DebugView. This file is ignored by Git: pulling main alone does not supply it, and a build without it can succeed without uploading telemetry. v65 passed 224 automated tests and lint with zero errors; this is not evidence of remote receipt.
+
+On a disposable test build/device, verify one fatal crash and one real OS ANR, restart the app, and confirm reports in Crashlytics. Exclude intentionally induced failures from release KPI reporting. Verify normal feature/response events and persisted opt-out behavior as well.
+
+Crashlytics and Firebase sessions export have been linked to BigQuery in `asia-northeast3` (Seoul), with streaming disabled. Export delivery and table contents have not yet been verified. Google Cloud account setup remains blocked by its commercial-use requirement; no scheduled aggregation or cloud alert has been created. Therefore, **no measured ANR percentage or achievement of the <1% target is claimed**. Late uploads can change historical results; recent incomplete periods must not be treated as final.
+
+Implementation details and the prepared query: [telemetry documentation](https://github.com/snuhcs-course/swpp-2026-project-team-17/blob/f38f60a/docs/telemetry.md) and [ANR session-rate SQL](https://github.com/snuhcs-course/swpp-2026-project-team-17/blob/f38f60a/docs/telemetry-anr-rate.sql). The cloud connection status above is newer than the status recorded in that code commit.
 
 The local export retains only the latest **300 events in memory**. It is a short diagnostic snapshot, not a complete session archive. Participants may share it promptly after a problem if they consent.
 
@@ -108,7 +119,7 @@ The local export retains only the latest **300 events in memory**. It is a short
 
 The baseline enables telemetry by default unless an earlier opt-out is saved. Consent information will therefore be provided **before first launch**, explaining collection and the existing disable setting. A telemetry-free build will be provided when needed; participation will not require analytics upload.
 
-Gaze processing runs on the device. Existing telemetry does not send camera images, audio, message text, other-app labels, package names, or biometric landmark features. It includes estimated gaze coordinates, technical timing, and standard Firebase device/app metadata.
+Gaze processing runs on the device. Custom telemetry does not deliberately log camera images, audio, message text, other-app labels/package names, biometric landmark features, or API keys. It includes estimated gaze coordinates, technical timing, and standard Firebase device/app metadata. Crashlytics additionally collects exception messages and stack traces, installation/session metadata, and feature breadcrumbs; these SDK reports must be included in the privacy disclosure and checked for unintended sensitive content.
 
 Online prediction automatically processes the current editor draft through the prediction relay and AI provider when the panel is active. We will explain this before B4 and use only supplied synthetic text in a designated test conversation. Historical documentation describing a consent dialog will not be treated as evidence of a current in-app opt-in.
 
