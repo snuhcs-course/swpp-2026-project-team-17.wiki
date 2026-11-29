@@ -1,5 +1,5 @@
 <p><strong><span>NoTouch — Beta Testing Plan</span></strong></p>
-<p><strong><span>###1. Scope and Objectives###</span></strong></p><p><span>
+<p><strong><span># 1. Scope and Objectives</span></strong></p><p><span>
 NoTouch is an Android application that supports gaze-based interaction with other apps, including dwell selection, four-direction edge scrolling, and AI-assisted text entry. This beta will evaluate whether users outside the development team can use these features on their own devices with written instructions and without live developer assistance.</span></p><p><span>The baseline is local </span><code dir="ltr">main</code><span> commit </span><code dir="ltr">72d93c7</code><span>, version </span><code dir="ltr">0.16.4-calibration</code><span> (version code 64). The distributed APK’s version and source commit will be recorded before testing. Uncommitted local changes are excluded from this baseline.</span></p><p><span>The beta extends alpha scenarios S1–S5 from controlled feature checks to independent use across devices and everyday environments.</span></p><div><div><div>
 
 | Objective | Importance and evidence | Proposed success criteria |
