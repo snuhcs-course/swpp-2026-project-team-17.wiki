@@ -1,8 +1,7 @@
 # NoTouch — Beta Testing Plan
 
 > Baseline: local `main` commit `72d93c7`, version `0.16.4-calibration` (version code 64).
-> Telemetry update (November 29, 2026): Section 4 reflects `main` commit `f38f60a`, version `0.16.5-telemetry` (version code 65). The remaining test plan and proposed thresholds are unchanged; record the actual distributed build before testing.
->
+> The remaining test plan and proposed thresholds are unchanged; record the actual distributed build before testing.
 > Recruitment numbers, dates, and success thresholds below are proposed targets, not completed testing results.
 
 ## 1. Scope and Objectives
