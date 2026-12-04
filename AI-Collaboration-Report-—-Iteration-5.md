@@ -25,8 +25,7 @@ Team members selected the implementation to evaluate, reviewed proposed changes,
 | Josephine 11/30 | Codex | ok but now another problem arises, because scrolling is located at the bottom, it's hard to click on navigation button, propose a solution to fix this; try implementing that | Good | | 
 | Josephine 11/30 | Codex | can you scan what else AI added UI that should be changed accross the screens? give me what it is, file + line number but dont change anything | Good | | |
 | 정윤선 11/25 | Codex | On the main branch, remove the gray description below the error recovery popup’s title, keeping the title and buttons unchanged. Give users time to choose by keeping the popup visible for 2 seconds after gaze tracking recovers before dismissing it automatically. | Good | | |
-| 정윤선 11/29 | Claude | For now, what I want to fix is that
-for texting assistance feature, it enables users to pick whether they would like to turn on the AI prediction feautre or not, but I would just like to make it turned on as a default, and just remove the turn off/on button , or those contract words. | Good | | |
+| 정윤선 11/29 | Claude | For now, what I want to fix is that for texting assistance feature, it enables users to pick whether they would like to turn on the AI prediction feautre or not, but I would just like to make it turned on as a default, and just remove the turn off/on button , or those contract words. | Good | | |
 
 
 # 3. Key Takeaways
