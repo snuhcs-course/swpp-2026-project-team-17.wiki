@@ -420,9 +420,394 @@ The shared [UAT workbook](https://docs.google.com/spreadsheets/d/16JfrzlziJdIhAq
 - Full head-motion/distance compensation, small-button accuracy and cross-session mapping reuse are not verified capabilities of this branch.
 - Next: obtain fixed-target raw/mapped traces, identify the earliest unstable stage, address that cause, and repeat an independent target evaluation with exact APK/commit and viewing conditions recorded.
 
+## Cycle 2 UAT Results — Iteration 5
+
+### Test Setup and Acceptance Criteria
+
+Cycle 2 evaluated onboarding, calibration, tutorial, scrolling, clicking, text entry and recovery.
+
+The supplied workbook contains one completed result sheet (`Tester 1`), dated **2026-11-23**, using a **Samsung Galaxy S23**. The installed APK/source commit and Android version were not recorded.
+
+The unrelated GPS example and unexecuted sheets are excluded, leaving **55 relevant checks**. Detailed Given/When/Then criteria remain in the submitted workbook.
+
+Key criteria include:
+
+- Completing setup and calibration with appropriate permission and invalid-input handling.
+- Selecting intended controls without unintended or repeated activation.
+- Scrolling in the intended direction and stopping safely.
+- Composing, editing and explicitly sending the intended message.
+- Providing recognition-loss guidance and safe pause/resume behaviour.
+
+The controlled clicking target requires **16/20 successful trials** and **zero unwanted activations across ten brief-glance trials**. Trial-level measurements were not supplied.
+
+### Results
+
+| Area | Accepted | Rejected |
+|---|---:|---:|
+| Onboarding | 13 | 0 |
+| Tutorial | 4 | 1 |
+| Scrolling | 1 | 5 |
+| Clicking | 0 | 8 |
+| Text entry | 0 | 6 |
+| Calibration | 8 | 0 |
+| Recovery | 7 | 2 |
+| **Total** | **33** | **22** |
+
+**33/55 checks (60%) were marked Accepted.** This is checklist acceptance, not task-completion rate or gaze accuracy.
+
+The participant reported that inaccurate gaze control made later testing difficult. Rejected downstream checks are preserved as recorded but are not all treated as independently reproduced defects.
+
+### Key Findings and Follow-up
+
+| Finding | Follow-up |
+|---|---|
+| Calibration checks were accepted, but clicking and text entry remained unsuccessful. | Evaluate independent targets and small controls separately from calibration completion. |
+| Inaccurate gaze control prevented reliable scrolling and subsequent tasks. | Reproduce on a known APK and record intended actions, actual results, timeouts and unintended activations. |
+| A tutorial step expected a wink, but progressed without one. | Match test instructions to the distributed interaction; current v76 uses edge bars. |
+| Live detection messages caused home-screen movement and were difficult to read. | Retest layout stability and guidance readability on the current build. |
+| Recovery could occur before the participant selected rest; explicit resume was unclear. | Test automatic help dismissal, persistent pause and explicit resume separately. |
+| Calibration reuse was accepted, but process termination was not established. | Distinguish activity reopening from full process restart; persistent model restoration is not verified for v76. |
+
+### Changes Since Cycle 1
+
+Cycle 1 recorded two participants; Cycle 2 provides one completed participant sheet.
+
+Cycle 2 adds recorded acceptance results for calibration and recovery, which were previously unverified. However, practical target selection and text entry remain unresolved, and recovery feedback identifies timing and explanation problems.
+
+Participants, builds and conditions were not matched, so acceptance percentages are not interpreted as a controlled improvement or regression.
+
+### Implementation and Verification Status
+
+The reviewed v76 implementation includes edge-bar scrolling, a fixed-height home status area, recovery timing and notification-based resume. These are relevant implementation changes, but no linked device retest establishes that the reported problems are resolved.
+
+Remaining actions are to:
+
+1. Prioritize accurate selection and end-to-end messaging.
+2. Repeat tutorial and scrolling tests with version-matched instructions.
+3. Verify recovery timing, pause/resume and readable guidance.
+4. Record APK, device conditions, trial outcomes, actual times and assistance.
+5. Assign owners and dates in the project schedule.
+
+**Assessment:** setup and calibration procedures have positive recorded results, but reliable hands-free clicking, scrolling and message composition have not been demonstrated. The single-participant sample, missing build information and limited trial-level evidence restrict broader conclusions.
+
+
 # 5. Alpha & Beta Testing
 
-To be completed in Iteration 5.
+## 5.1 Alpha Testing Objectives and Setup
+
+Alpha testing evaluated whether first-time users could understand and use NoTouch's main interaction flows:
+
+1. Calibration and tutorial.
+2. Gaze-based selection.
+3. Gaze-based scrolling.
+4. AI-assisted message composition and sending.
+5. Tracking-interruption recovery.
+
+The evaluation collected scenario completion labels, difficulty reports, free comments and System Usability Scale (SUS) responses.
+
+### Participants
+
+| Participant | Test date | Prior experience with this type of app | Self-rated target-user match, 1–5 | Setup reported complete before testing |
+|---|---|---|---:|---|
+| A1 | 2026-11-30 | None | 2 | Yes |
+| A2 | 2026-11-30 | None | 2 | Yes |
+| A3 | 2026-11-30 | None | 3 | Yes |
+| A4 | 2026-12-01 | None | 2 | Yes |
+
+Participant identifiers correspond to `Tester1` through `Tester4` in the supplied workbook.
+
+Device models, Android versions, external-app versions, keyboards and installed APK/source commits are not recorded in the supplied participant sheets.
+
+All four participants reported that setup was complete before testing. This does not establish independent installation or permission setup without assistance.
+
+Their target-user match ratings were 2–3/5. The results inform first-use usability but do not establish accessibility effectiveness for people with motor impairments.
+
+### Procedure and Recording Limitations
+
+The workbook uses three recorded outcome labels:
+
+- `Success - unaided`
+- `Success - with difficulty`
+- `Failed - gave up`
+
+These labels are preserved without retrospectively assigning assistance levels. In particular, `Success - with difficulty` does not specify whether assistance was provided.
+
+The listed scenario times are estimates or targets, not measured completion times. No actual task-time distribution is calculated.
+
+The Team Info sheet describes a music-app task for S2, while the participant sheets describe a map-app task. The results below follow the participant-sheet descriptions. This mismatch limits task standardization.
+
+S2–S3 describe tutorial completion as a prerequisite, but two participants failed S1 and still recorded later outcomes. Skipping, moderator assistance and the exact continuation procedure were not recorded. Later results remain included, with that limitation stated.
+
+## 5.2 Scenarios and Completion Criteria
+
+| ID | Participant-sheet task | Completion criterion | Estimated time |
+|---|---|---|---|
+| S1 | Complete calibration and the tutorial, including directional scrolling practice. | Reach the tutorial completion screen. | 4–5 min |
+| S2 | Open a map application, select the search field and Seoul National University result, and view directions using gaze selection. | Complete the intended sequence without unintended selections. | 2–3 min |
+| S3 | Navigate supported screens using vertical and horizontal gaze scrolling. | Move the screen in the intended direction without unintended scrolling or hand input. | 2–3 min |
+| S4 | Compose and send a meeting-time message using predictions and send a gratitude message using a prepared phrase. | Both intended messages are sent through explicit user actions without hand input during the gaze task. | 9–10 min |
+| S5 | Encounter a tracking interruption and use the recovery options. | The help prompt appears and the user can choose troubleshooting or rest. | 3–4 min |
+
+S3 includes examples involving launcher/system gestures and in-app content movement. These are different compatibility conditions and require more specific trials in follow-up testing.
+
+## 5.3 Scenario Results
+
+### Participant-Level Results
+
+| Participant | S1 Tutorial | S2 Clicking | S3 Scrolling | S4 Messaging | S5 Recovery |
+|---|---|---|---|---|---|
+| A1 | Failed — gave up | Success — with difficulty | Success — with difficulty | Failed — gave up | Success — unaided |
+| A2 | Success — with difficulty | Success — with difficulty | Failed — gave up | Failed — gave up | Success — unaided |
+| A3 | Failed — gave up | Success — with difficulty | Success — unaided | Failed — gave up | Success — unaided |
+| A4 | Success — with difficulty | Failed — gave up | Success — unaided | Failed — gave up | Success — unaided |
+
+### Scenario Summary
+
+| Scenario | Success — unaided | Success — with difficulty | Failed — gave up | Completion including difficulty |
+|---|---:|---:|---:|---:|
+| S1 Tutorial | 0/4 | 2/4 | 2/4 | 2/4, 50% |
+| S2 Clicking | 0/4 | 3/4 | 1/4 | 3/4, 75% |
+| S3 Scrolling | 2/4 | 1/4 | 1/4 | 3/4, 75% |
+| S4 Messaging | 0/4 | 0/4 | 4/4 | 0/4, 0% |
+| S5 Recovery | 4/4 | 0/4 | 0/4 | 4/4, 100% |
+
+Across the 20 recorded participant-scenario outcomes:
+
+- 6/20, or 30%, were labelled Success — unaided.
+- 6/20, or 30%, were labelled Success — with difficulty.
+- 8/20, or 40%, were labelled Failed — gave up.
+- 12/20, or 60%, were completed when both success categories are combined.
+
+These are descriptive counts across different scenarios completed by the same four participants. They are not 20 independent participant observations, a gaze-accuracy estimate or a population-level success rate.
+
+### Interpretation
+
+Recovery was the strongest recorded scenario. All four participants completed S5 unaided.
+
+Messaging was the most serious barrier. None of the four participants completed S4.
+
+Clicking and scrolling had higher recorded completion than messaging, but clicking was difficult for every participant who completed it. Tutorial completion was also inconsistent, with two participants abandoning it.
+
+The results do not support a claim of reliable end-to-end hands-free phone use.
+
+## 5.4 SUS Results
+
+SUS was calculated from the ten 1–5 responses using the standard item scoring:
+
+- Odd-numbered items: response minus 1.
+- Even-numbered items: 5 minus response.
+- Sum of adjusted item scores multiplied by 2.5.
+
+The recorded totals match recalculation from the responses.
+
+| Participant | SUS score |
+|---|---:|
+| A1 | 72.5 |
+| A2 | 65.0 |
+| A3 | 80.0 |
+| A4 | 35.0 |
+| **Mean** | **63.1** |
+| **Median** | **68.8** |
+| **Range** | **35.0–80.0** |
+
+SUS is a usability score out of 100, not a task-success percentage.
+
+The wide range indicates substantial variation in perceived usability. A3's score of 80 despite an abandoned messaging task also shows why SUS must be interpreted alongside observed scenario outcomes.
+
+No population-level conclusion or subgroup effect is inferred from four participants.
+
+## 5.5 Key Findings
+
+### 5.5.1 Small-Target Selection Blocked Messaging
+
+All four participants described difficulty selecting keyboard keys or maintaining gaze accurately enough to type.
+
+- A1 reported that compact keys and inaccurate gaze made typing difficult.
+- A2 reported difficulty looking accurately at the keyboard.
+- A3 reported difficulty selecting a specific consonant because the layout was dense.
+- A4 could not maintain the cursor on the intended keys long enough to complete input.
+
+**Implication:** AI suggestions do not remove the need for reliable initial input and candidate selection. The full messaging workflow remains unusable for the tested participants even when individual assistance features are implemented.
+
+**Follow-up:** prioritize keyboard-target selection and editing, then repeat the same two-message task. Record text correctness, time, corrections, unintended actions and any touch assistance.
+
+### 5.5.2 Calibration Completion Did Not Guarantee Stable Control
+
+A1 described the cursor moving back towards the centre after blinking or what the participant interpreted as mid-session recalibration. The participant reported a resulting directional offset.
+
+A4 reported substantial cursor movement even while keeping the head still. The map application could be opened with difficulty, but the search field could not be selected.
+
+A3 reported that small gaze deviations prevented selection even after calibration.
+
+**Implication:** successful calibration and the presence of a moving pointer are insufficient evidence of usable targeting.
+
+The description of “recalibration” is a participant interpretation. It does not establish whether the underlying event was recalibration, filter reset, tracking interruption or another state change.
+
+**Follow-up:** reproduce the behaviour using a known APK and fixed targets. Compare raw, mapped and filtered observations where available, and verify that blinking or recovery does not silently redefine the gaze centre.
+
+### 5.5.3 Tutorial Completion and Navigation Were Unreliable
+
+A1 could not return to the tutorial after pressing Back.
+
+A3 completed three scroll directions but reported that attempting the lower direction selected tutorial skipping instead, preventing normal completion.
+
+A2 was unsure whether downward scrolling had succeeded or the tutorial had been exited.
+
+A4 completed the flow with difficulty and requested clearer permission instructions.
+
+**Implication:** tutorial failure can prevent users from learning the interaction and makes later scenario outcomes harder to interpret.
+
+**Follow-up:** verify re-entry, separate skip and scroll regions, and base completion indicators on actual movement. Test the complete flow using the distributed build and its matching instructions.
+
+### 5.5.4 Scrolling Was More Accessible Than Small-Button Selection, but Compatibility Varied
+
+A3 and A4 completed S3 unaided. A4 reported that the larger scroll regions were easier to target.
+
+A1 completed the scenario with difficulty because tracking did not remain stable.
+
+A2 could move left and right but could not perform the edge-origin vertical gestures described for system panels and launcher navigation.
+
+**Implication:** larger interaction regions may be easier in these sessions, but the evidence does not establish that target size alone caused the difference. Content scrolling and system gestures also require separate evaluation.
+
+**Follow-up:** define distinct trials for vertical content scrolls, horizontal pages and system navigation. Record intended direction, actual movement and screen compatibility.
+
+### 5.5.5 Text Spacing and Editing Need Separate Checks
+
+A1 reported a missing space when inserting suggested text, giving an example in which `안녕하세요` and the following word were joined.
+
+The participant also suggested larger keys and cursor movement controls.
+
+**Implication:** an inserted candidate can be technically accepted while producing text that still needs correction.
+
+**Follow-up:** test word completions, sentence continuations and prepared phrases separately. Inspect the final editor text, including spaces, punctuation and caret position. Check whether corrections can be performed through gaze.
+
+### 5.5.6 Recovery Worked, but Resume Instructions Were Not Clear to Everyone
+
+All four participants marked S5 Success — unaided.
+
+A2 nevertheless asked whether reopening the application was the only way to return after resting.
+
+**Implication:** successful completion of the broad recovery scenario does not establish understanding of every pause/resume path.
+
+**Follow-up:** explicitly test notification-based resume, persistent pause and the distinction between automatic help dismissal and explicit resume.
+
+### 5.5.7 Users Needed Guidance Beyond the Tutorial
+
+A4 was unsure what to do after the tutorial, whether to return to the home screen, and whether gaze control remained active in other applications.
+
+The participant also could not easily determine whether poor interaction meant incorrect use, unsuitable calibration or a need to wait.
+
+A1 found it difficult to read instructions while simultaneously looking at a calibration target.
+
+**Follow-up:** explain calibration before target collection, provide a short transition into another application, and make active/paused/recognition-loss states understandable without developer explanation.
+
+### 5.5.8 Positive Feedback Supported the Product Direction
+
+Participants valued controlling other applications without additional equipment. A3 highlighted cross-application use, and A4 described potential value for people who have difficulty using their hands.
+
+This feedback supports continued exploration of the product concept. It does not establish that the current implementation meets the intended users' practical accessibility needs.
+
+## 5.6 Changes Reviewed and Retest Status
+
+The implementation review uses v76 / `8a1c8e8`. The alpha sheets do not record their installed builds, so the table distinguishes current code from verified post-alpha fixes.
+
+| Finding | Current implementation or relevant change | Verification status |
+|---|---|---|
+| Tutorial instructions did not consistently match scrolling. | The reviewed service and v76 tutorial both use four-direction edge bars without requiring a wink. | Implementation reviewed; no linked participant retest supplied. |
+| Downward scrolling conflicted with tutorial interaction. | The lower bar uses a navigation-aware band and the tutorial tracks actual movement. | Original failure still requires reproduction and regression testing. |
+| Home status updates caused layout movement in Cycle 2. | A fixed-height status-area change exists in the reviewed history. | Physical-device readability and stability retest pending. |
+| Cursor shifted after blinking or apparent recalibration. | The current pipeline contains filtering, freshness checks and post-blink handling. | Related mechanisms exist; the reported problem is not marked resolved. |
+| Suggested text could omit a space. | Word-completion construction adds a trailing space; continuation and phrase paths are separate. | Reported example and all insertion paths require retesting. |
+| Resume after rest was unclear. | The tracking notification provides `조작 재개`. | Path availability is implemented; independent discoverability requires testing. |
+| Compact keyboard targets blocked message composition. | The current flow uses the external keyboard with AI and phrase assistance. | Unresolved at user-task level; no successful follow-up messaging results supplied. |
+| Returning to the tutorial after Back was difficult. | A reliable user-facing re-entry flow requires explicit verification. | Open; no closure evidence supplied. |
+
+No row is classified as a verified post-alpha fix without a matching build and retest record.
+
+## 5.7 Unresolved Issues and Follow-up Actions
+
+The priorities below are proposed triage priorities.
+
+| ID | Priority | Issue | Follow-up and closure criterion |
+|---|---|---|---|
+| ALPHA-01 | P1 | Unstable gaze and inaccurate selection. | Reproduce with known targets; link the fix and repeat intended-selection, timeout and unintended-action trials. |
+| ALPHA-02 | P1 | All participants abandoned messaging. | Verify initial input, corrections, prediction/phrase insertion and explicit sending in the original two-message task. |
+| ALPHA-03 | P1 | Tutorial can be blocked or confused with skipping. | Complete all directions, leave/re-enter and verify completion versus skipping on the distributed build. |
+| ALPHA-04 | P2 | Content-scroll and system-gesture expectations are mixed. | Define separate supported cases and report compatibility failures explicitly. |
+| ALPHA-05 | P2 | Candidate spacing and editing usability. | Reproduce the reported text and verify each insertion type, final spacing and correction flow. |
+| ALPHA-06 | P2 | Permission and post-tutorial guidance are insufficient. | First-time users complete the relevant flow without live developer explanation. |
+| ALPHA-07 | P2 | Pause/resume discoverability and timing are unclear. | Verify persistent pause, automatic help dismissal and explicit notification resume separately. |
+
+No unintended sending, privacy incident or inability to stop control is established by the supplied alpha records. The observed core-task blockers are therefore not relabelled as proven P0 incidents.
+
+The project schedule must include owners, planned dates, dependencies and retest evidence for the actions above. These details are not inferred from the workbook.
+
+## 5.8 Adjustments to Telemetry and Beta Testing
+
+### Telemetry Adjustments
+
+Existing technical telemetry is useful for diagnosing failures but does not automatically determine intended task completion.
+
+| Evaluation need | Existing supporting data | Additional record needed |
+|---|---|---|
+| Successful selection | Usage, gesture outcome and technical duration. | Intended target, observed UI result and unwanted activations. |
+| Successful scrolling | Gesture outcome and tracking information. | Requested direction, actual movement and screen type. |
+| Message completion | Panel use, insertion outcome and prediction timing. | Final text, successful explicit send, corrections and assistance. |
+| Tracking stability | Gaze availability, latency and frame/error information. | Known target, posture, glasses and viewing conditions. |
+| Recovery usability | Supporting tracking/error events. | Prompt time, chosen path, recovery time and help required. |
+| Reliability | Crash reports and eligible ANR session aggregation. | Receipt verification, reporting period, build and collection coverage. |
+
+For beta sessions, assign a participant/session identifier and task identifier in the evaluation record, record task start and completion or abandonment, and link the relevant technical evidence where available.
+
+Task identifiers and outcome recording are proposed evaluation improvements; full automatic task instrumentation is not claimed as already implemented.
+
+Before using telemetry in the report:
+
+1. Confirm event receipt from the distributed APK.
+2. Confirm build attribution and collection settings.
+3. Check that request and callback events are not double-counted.
+4. Separate technical operation duration from user time on task.
+5. Treat missing data as unknown rather than success.
+6. Distinguish the implemented ANR process-session KPI from Crashlytics and Play metrics.
+
+### Beta Procedure Adjustments
+
+The detailed plan remains in [Beta Testing Plan](Beta-Testing-Plan).
+
+The next execution should:
+
+- Use a fixed APK/source reference and matching instructions.
+- Verify fixes for blocked tutorial and unusable core interactions before repeating affected participant tasks.
+- Standardize S2 rather than mixing music and map tasks.
+- Separate initial setup assistance from assistance during gaze tasks.
+- Record actual time, incorrect actions, retries, touch intervention and abandonment.
+- Record how testing continues after a failed prerequisite.
+- Use synthetic messages in a designated conversation.
+- Test content scrolling and system gestures separately.
+- Collect device, Android, keyboard, external-app version, glasses and broad viewing-condition information.
+- Preserve failed attempts when fixes are distributed; add retests rather than replacing the originals.
+
+The existing beta success targets remain prospective:
+
+| Objective | Existing beta target |
+|---|---|
+| Independent onboarding | At least 80% complete setup within 15 minutes without live assistance. |
+| Practical control | At least 80% successful selection trials and 80% successful scrolling trials without touch assistance; average unintended actions no more than one per five-minute block. |
+| Messaging | At least 80% complete both scripted messages within 12 minutes without touch assistance after entering the conversation. |
+| Recovery | At least 80% complete recovery within three minutes. |
+| Stability | At least 90% of started sessions are reported crash-free. |
+
+The alpha records are insufficient to evaluate these targets directly because the protocols differ and actual times, trial-level results and assistance details are missing.
+
+Any change to targets or task definitions must be dated and explained. Targets must not be retrospectively lowered to classify the alpha outcomes as successful.
+
+## 5.9 Overall Assessment
+
+Alpha testing showed that participants valued NoTouch's cross-application, equipment-free interaction concept, and the broad recovery scenario was completed unaided by all four participants.
+
+The main barriers were practical targeting accuracy, tutorial reliability and keyboard input. All four participants abandoned the messaging scenario, and no participant recorded unaided success for tutorial or clicking.
+
+The next iteration should prioritize these core-task blockers, verify changes using the original failure conditions, and collect version-matched task and telemetry evidence. Current implementation changes are not presented as proven usability improvements until retesting is recorded.
 
 # 6. Feature Evaluation
 # 6.1 Clicking Evaluation
