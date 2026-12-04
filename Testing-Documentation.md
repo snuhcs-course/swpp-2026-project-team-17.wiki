@@ -424,44 +424,42 @@ The shared [UAT workbook](https://docs.google.com/spreadsheets/d/16JfrzlziJdIhAq
 
 ### Purpose and Test Setup
 
-Cycle 2 UAT evaluated whether users could complete NoTouch's setup, calibration, tutorial, gaze interaction, text entry and recovery flows. It also examined whether successful calibration translated into practical hands-free control.
+Cycle 2 UAT evaluated onboarding, calibration, tutorial, scrolling, clicking, text entry and recovery. It examined whether users could complete the documented flows and whether successful calibration translated into practical hands-free interaction.
 
-| Item | Recorded information |
+| Item | Information |
 |---|---|
-| Source | Supplied Cycle 2 UAT workbook |
 | Completed result sheet | `Tester 1` |
 | Participant | UAT-C2-P1 |
 | Test date | 2026-11-23 |
 | Device | Samsung Galaxy S23 |
-| Android version / APK / source commit | Not recorded |
 | Relevant checks | 55 |
 
 The unrelated GPS example is excluded. `UAT Document` and `Tester2` contain no completed results and are not counted as additional participant sessions.
 
-Original criteria and verdicts are preserved. Later implementation changes are not treated as verified fixes without retest evidence.
+Original criteria and verdicts are preserved. Improvements made after UAT are documented separately from the original results.
 
-### Test Scenarios and Acceptance Criteria
+### Scenarios and Acceptance Criteria
 
 Detailed Given/When/Then conditions remain in the submitted workbook.
 
-| Area | Checks | Main scenarios and acceptance criteria |
+| Area | Checks | Main acceptance criteria |
 |---|---:|---|
-| Onboarding | 13 | Follow the setup sequence; grant or deny required permissions; retry after refusal; enable calibration only when fresh eye input is available. |
-| Tutorial | 5 | Enter click and scroll practice after calibration and reach the completion state using the documented interaction. |
-| Scrolling | 6 | Enable/disable the documented scroll mode; move content vertically and horizontally; prevent unintended scrolling from ordinary blinking or lost input. |
-| Clicking | 8 | Select intended controls through sustained gaze; show dwell progress; cancel interrupted selection; prevent brief-glance, repeated and paused-control activations. |
-| Text entry | 6 | Insert a phrase once; compose and edit a message; apply an intended AI continuation; reject an unintended glance; send only after explicit selection. |
-| Calibration | 8 | Complete, repeat and cancel calibration safely; handle interrupted or unstable collection; check calibration reuse and large-target pointing. |
-| Recovery | 9 | Show recognition-loss help after the defined interval; avoid duplicate prompts; provide troubleshooting, explicit recalibration and safe pause/resume. |
+| Onboarding | 13 | Guide the permission and setup sequence, handle refusal and retry, and enable calibration only when its prerequisites are available. |
+| Tutorial | 5 | Progress through click and scroll practice and reach the completion state using the documented interaction. |
+| Scrolling | 6 | Move content in the intended directions, stop safely and prevent unintended scrolling from ordinary blinking or lost input. |
+| Clicking | 8 | Select intended controls through sustained gaze, cancel interrupted selection and prevent brief-glance, repeated and paused-control activations. |
+| Text entry | 6 | Insert a phrase once, compose and edit a message, apply a continuation and send only after explicit selection. |
+| Calibration | 8 | Complete, repeat and cancel calibration safely; handle interrupted collection; check reuse and large-target pointing. |
+| Recovery | 9 | Show recognition-loss guidance at the defined interval and support troubleshooting, recalibration and safe pause/resume. |
 
-**Quantitative criteria**
+Key quantitative criteria were:
 
-- Clicking: at least **16/20 successful trials**, each producing exactly one intended activation within five seconds and no additional activation during the following two-second look-away period.
-- Brief-glance safety: **zero unwanted activations in ten trials**, using a 0.5-second glance followed by a two-second look-away.
-- Large-target calibration check: all five predefined regions must contain the pointer for at least one continuous second during each three-second fixation.
-- Recognition-loss help: no prompt before 20 seconds; a prompt after continuous eligible loss passes that interval.
+- At least **16/20 successful clicking trials**, each with exactly one intended activation within five seconds and no additional activation during the following two-second look-away period.
+- **Zero unwanted activations in ten brief-glance trials**, using a 0.5-second glance followed by a two-second look-away.
+- Successful pointing within all five predefined large-target regions for at least one continuous second during each three-second fixation.
+- Recognition-loss help appearing after approximately 20 seconds of continuous eligible loss, rather than before that interval.
 
-Trial-level clicking results, region-level pointing measurements and actual prompt timings were not supplied. Checklist verdicts are therefore reported separately from measured achievement of these thresholds.
+Trial-level clicking results, region-level pointing measurements and actual prompt timings were not supplied. Recorded checklist acceptance is therefore distinguished from independently measured achievement of these thresholds.
 
 ### Results
 
@@ -476,104 +474,101 @@ Trial-level clicking results, region-level pointing measurements and actual prom
 | Recovery | 7 | 2 | 9 |
 | **Total** | **33** | **22** | **55** |
 
-**33/55 checks (60%) were marked Accepted.** This is checklist acceptance, not a task-completion rate or gaze-accuracy measurement.
+**33/55 checks (60%) were marked Accepted.** This is checklist acceptance, not gaze accuracy or an end-to-end task-completion rate.
 
-The participant reported that inaccurate gaze control made subsequent testing difficult. Rejected downstream entries remain unchanged, but are not all interpreted as independently executed and reproduced failures.
+The participant reported that inaccurate gaze control made later testing difficult. Rejected downstream entries are preserved, but are not all interpreted as independently reproduced defects.
 
 ### Key Findings
 
 #### Calibration completion did not establish practical accuracy
 
-All eight calibration checks were Accepted, including the large-target check. However, all clicking and text-entry checks were Rejected.
+All eight calibration checks were Accepted, while all clicking and text-entry checks were Rejected.
 
-This shows that completing calibration and selecting large regions do not establish reliable small-button or keyboard interaction. The supplied records do not include region-level or trial-level measurements that would explain this difference.
+The participant reported repeating calibration without obtaining sufficiently accurate control. Successful calibration and large-target pointing therefore did not establish reliable selection of small controls or keyboard keys.
 
-**Follow-up:** evaluate independent targets of different sizes and positions, then repeat practical clicking and messaging tasks.
+#### Inaccurate control limited subsequent tasks
 
-#### Inaccurate gaze control blocked core tasks
+Five scrolling checks, all eight clicking checks and all six text-entry checks were Rejected. The comments indicate that difficulty controlling the pointer prevented comfortable completion of later tasks.
 
-The participant reported repeating calibration without obtaining the intended gaze control. Five scrolling checks, all eight clicking checks and all six text-entry checks were Rejected.
+Follow-up testing must distinguish attempted failures from checks blocked by an unsuccessful prerequisite.
 
-These results identify a major interaction barrier, but do not establish a separate root cause for every rejected item.
+#### Tutorial expectations and observed behaviour differed
 
-**Follow-up:** record whether each check was attempted, failed, blocked by a prerequisite or not started. Preserve the original verdicts while adding this explanatory classification.
+A tutorial step was Rejected because it progressed without the expected wink. This identified a mismatch between the documented procedure and observed interaction.
 
-#### Tutorial instructions and observed interaction differed
+Future executions must use instructions matching the distributed interaction. Historical criteria and results remain unchanged.
 
-The wink-dependent tutorial step was Rejected because the flow progressed without a wink.
+#### Status feedback affected readability
 
-The tested APK was not recorded, so this cannot be conclusively attributed to a specific implementation. The reviewed v76 service and tutorial use edge bars rather than requiring a wink.
+The eye-detection onboarding step was Accepted but received satisfaction **2/5**. Blinking changed the status message and calibration-button availability, causing vertical movement in the interface.
 
-**Follow-up:** retain the historical result and use a separately versioned edge-bar procedure for future tests, including actual movement and completion in all four directions.
+Recovery explanations also changed too quickly to read when detection returned. Functional availability alone did not establish understandable feedback.
 
-#### Status updates affected layout and readability
+#### Recovery timing conflicted with user intent
 
-Although onboarding was Accepted, the eye-detection step received satisfaction 2/5. The participant reported that blinking changed the status message and calibration-button availability, causing vertical UI movement.
+Pause and explicit-resume checks were Rejected. The participant reported that tracking returned before rest could be selected and that face visibility appeared to resume operation without the expected explicit selection.
 
-Recovery guidance also changed too quickly to read when eye detection returned.
+The automatic-recovery check was Accepted, but its comment also described insufficient time to choose rest. Automatic help dismissal and explicit pause/resume therefore require separate evaluation.
 
-**Follow-up:** verify stable layout and readable explanations during repeated detection changes.
+#### Calibration reuse requires further verification
 
-#### Recovery behaviour did not always match user intent
+The reopen-and-reuse check was Accepted, but the record does not establish full process termination or persistent model loading.
 
-Seven recovery checks were Accepted, but pause and explicit-resume checks were Rejected. Comments described tracking returning before the participant could select rest and operation resuming based on face visibility.
-
-The automatic-recovery check was Accepted, yet its comment also reported insufficient time to choose rest. Functional acceptance therefore did not establish satisfactory recovery usability.
-
-**Follow-up:** test automatic help dismissal, explicit pause and explicit resume separately. Confirm that selecting rest keeps controls paused until a deliberate resume action.
-
-#### Calibration reuse needs stronger evidence
-
-The reopen-and-reuse check was Accepted, but the record does not establish process termination or persistent model loading.
-
-The reviewed v76 path applies calibration in memory. Activity reopening must not be used as proof that calibration survives full process termination.
-
-**Follow-up:** test activity reopening, service restart and process restart separately.
+Activity reopening, service restart and process restart must be tested separately before claiming persistent calibration restoration.
 
 ### Changes Since Cycle 1
 
 Cycle 1 recorded two participants and 110 relevant checks. Cycle 2 provides one completed participant sheet with 55 checks.
 
-| Area | Cycle 1 evidence | Cycle 2 evidence |
+| Area | Change in available evidence |
+|---|---|
+| Onboarding | All Cycle 2 checks were Accepted, but live status movement remained a usability concern. |
+| Calibration | Eight checks received recorded acceptance, extending previously unverified coverage. Practical selection remained difficult. |
+| Tutorial and scrolling | Interaction and instruction inconsistencies remained, with inaccurate control limiting task completion. |
+| Clicking and text entry | Reliable practical performance remained unestablished; all corresponding Cycle 2 checks were Rejected. |
+| Recovery | Seven checks received acceptance, while pause/resume timing and guidance problems became clearer. |
+
+Participants and conditions were not matched. Differences in acceptance proportions are not presented as controlled evidence of improvement or regression.
+
+### Improvements Implemented After UAT
+
+Following Cycle 2, we revised the application to address the observed interaction barriers and prepare for further testing.
+
+| Area | Implemented improvement | Intended effect |
 |---|---|---|
-| Onboarding | One participant accepted all checks; the other had limited permission-state coverage. | All 13 checks Accepted; status-layout movement remained a usability issue. |
-| Calibration | Separate calibration checks remained unverified. | Eight checks Accepted, with limited supporting measurements and restart details. |
-| Tutorial | Transition and selection problems were reported. | Four checks Accepted; the expected-wink step was Rejected. |
-| Scrolling | Directional-control and ordinary-blink safety problems were reported. | Five of six checks Rejected; inaccurate control limited testing. |
-| Clicking | Reliable repeated selection and safety thresholds were not established. | All eight checks Rejected; quantitative targets remain unmet or unsupported by trial records. |
-| Text entry | Entry-point difficulty and substantial unverified coverage remained. | All six checks Rejected; end-to-end messaging was not demonstrated. |
-| Recovery | Separate recovery checks remained unverified. | Seven checks Accepted; pause/resume timing and guidance problems were identified. |
+| Calibration | Expanded five-target collection to nine targets; added result review, single-target remeasurement and full restart. | Improve screen coverage and let users repeat problematic measurements. |
+| Calibration sampling | Delayed collection until target presentation and collected time-separated observations. | Reduce collection of pre-target or closely clustered samples. |
+| Tracking continuity | Revised stabilization and retained recent filter history across brief interruptions while continuing to block invalid actions. | Reduce abrupt pointer changes following short detection or delivery gaps. |
+| Scrolling | Extended vertical edge bars to four directions and positioned the lower bar above system navigation. | Support horizontal movement and reduce navigation conflicts. |
+| Tutorial | Updated instructions and directional feedback, added gaze-operated exit controls, and distinguished completion from skipping. | Make the learning flow consistent with the implemented interaction. |
+| Home-screen feedback | Fixed the live status-area height. | Prevent changing messages from shifting the surrounding layout. |
+| Recovery | Added a two-second stable-tracking interval before automatically dismissing help. | Keep recovery choices visible longer after recognition returns. |
+| Text assistance | Added automatic opening in supported messaging apps, explicit reopening and access from other eligible fields. | Reduce the steps required to access writing assistance. |
+| Telemetry | Added usage, response-time, crash and ANR-termination instrumentation. | Support diagnosis and subsequent release evaluation. |
 
-Cycle 2 adds recorded calibration and recovery coverage while confirming that practical control remains unresolved.
+These are implemented changes, not claims of improved participant acceptance rates. Their effectiveness must be established through follow-up tests.
 
-Participants, builds and conditions were not matched. Differences in acceptance proportions are not presented as controlled evidence of improvement or regression.
+### Remaining Validation and Release Actions
 
-### Changes Reviewed and Follow-up Actions
+| Priority | Action | Required evidence |
+|---|---|---|
+| P1 | Verify practical selection after calibration. | Independent target trials, including small controls, timeouts and unintended activations. |
+| P1 | Repeat end-to-end messaging. | Correct composition, editing, candidate application and explicit sending. |
+| P1 | Verify the revised tutorial and scrolling flow. | Actual movement in four directions, clear completion/skipping and safe cancellation. |
+| P2 | Verify layout and guidance readability. | Stable presentation during repeated eye-loss and recovery transitions. |
+| P2 | Test recovery and pause/resume separately. | Appropriate help timing and controls remaining paused until explicit resume. |
+| P2 | Verify calibration reuse boundaries. | Separate activity, service and full process-restart results. |
+| P2 | Confirm telemetry delivery. | Received events attributed to the distributed build and reporting period. |
 
-The implementation review uses v76 / `8a1c8e8`. Because the UAT APK was not recorded, current code cannot automatically be classified as a verified post-UAT fix.
-
-| ID | Priority | Finding and action | Current status / closure evidence |
-|---|---|---|---|
-| C2-01 | P1 | Reproduce inaccurate selection after calibration. | Open. Record exact build, independent target outcomes, timeouts and unintended actions. |
-| C2-02 | P1 | Restore reliable end-to-end text entry. | Open. Repeat composition, editing, candidate application and explicit sending. |
-| C2-03 | P1 | Align tutorial and scrolling tests with the distributed interaction. | Edge-bar implementation reviewed. Four-direction and negative-input device tests remain required. |
-| C2-04 | P2 | Stabilize status layout and improve readable guidance. | A fixed-height status change exists. Device-level readability and layout retest pending. |
-| C2-05 | P2 | Clarify automatic recovery versus explicit pause/resume. | Current recovery delay and notification resume path exist. Behaviour and user understanding require retesting. |
-| C2-06 | P2 | Verify calibration-persistence claims. | Cross-process restoration is not established for v76. Separate restart tests are required. |
-
-Priorities are proposed triage priorities. Each action requires an owner, planned date, linked implementation and retest evidence in the issue tracker and project schedule.
+Owners, dates and dependencies must be reflected in the project schedule. Follow-up results will be added separately rather than replacing the original UAT outcomes.
 
 ### Limitations and Assessment
 
-- Only one completed participant sheet is available.
-- APK/source commit, Android version and detailed viewing conditions are missing.
-- Some rejected downstream checks reflect difficulty proceeding after inaccurate control.
-- Actual task times, clicking-trial results, calibration retries and pointing measurements are not supplied.
-- Historical wink-based cases do not directly validate the current edge-bar workflow.
-- Accepted calibration reuse does not establish persistent restoration after process termination.
-- No linked follow-up device results establish closure of the reported issues.
+Only one completed participant sheet is available. Actual task times, detailed clicking trials, calibration retries and pointing measurements were not supplied. Some downstream rejections reflect inability to proceed after inaccurate control, and historical procedures do not directly validate the revised interaction.
 
-**Assessment:** onboarding and calibration procedures have positive recorded results, and recovery has partial supporting evidence. Reliable hands-free clicking, scrolling and message composition have not been demonstrated. Remaining work prioritizes usable control, version-matched testing and verified recovery behaviour.
+**Assessment:** Cycle 2 identified a gap between successful setup/calibration and usable hands-free interaction. Subsequent improvements address calibration, tracking continuity, scrolling, tutorial controls, feedback and recovery. Reliable clicking and message composition still require follow-up acceptance evidence.
+
+A separate UAT analysis report summarizes the acceptance rate, failure analysis and release preparation for the Iteration 5 submission.
 
 # 5. Alpha & Beta Testing
 
