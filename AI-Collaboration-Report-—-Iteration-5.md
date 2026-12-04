@@ -23,7 +23,9 @@ The entries below cover selected interactions. Anna's prompts are condensed summ
 
 | Member & Date | AI Agent/Model | Prompt | Result (Good / Error) | Prompt Revision (if any) | Manual Fixes & Reason |
 |---|---|---|---|---|---|
-
+|Josephine 11/30 | Codex | can you find out why i cannot click on navigation button n fix it | Changed but issue was not fixed | still cannot click on it, can you recheck bcs the first ever version of main can do it, maybe check it against that? | | 
+| Josephine 11/30 | Codex | ok but now another problem arises, because scrolling is located at the bottom, it's hard to click on navigation button, propose a solution to fix this; try implementing that | Good | | 
+| Josephine 11/30 | Codex | can you scan what else AI added UI that should be changed accross the screens? give me what it is, file + line number but dont change anything | Good | | |
 
 
 # 3. Key Takeaways
