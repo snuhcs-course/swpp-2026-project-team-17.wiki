@@ -26,6 +26,8 @@ Team members selected the implementation to evaluate, reviewed proposed changes,
 | Josephine 11/30 | Codex | can you scan what else AI added UI that should be changed accross the screens? give me what it is, file + line number but dont change anything | Good | | |
 | 정윤선 11/25 | Codex | On the main branch, remove the gray description below the error recovery popup’s title, keeping the title and buttons unchanged. Give users time to choose by keeping the popup visible for 2 seconds after gaze tracking recovers before dismissing it automatically. | Good | | |
 | 정윤선 11/29 | Claude | For now, what I want to fix is that for texting assistance feature, it enables users to pick whether they would like to turn on the AI prediction feautre or not, but I would just like to make it turned on as a default, and just remove the turn off/on button , or those contract words. | Good | | |
+| 정윤선 11/29 | Claude | Make AI typing assistance available whenever a text input field is focused, not just in messaging apps. In non-messaging apps, show an “AI 텍스팅 열기” button so users can open it manually. Do not open the assistance panel automatically. | Good | | |
+| 정윤선 11/29 | Claude | Keep the assistance panel opening automatically when users first enter a conversation in a messaging app. Do not show the “AI 텍스팅 열기” button initially. If users dismiss the panel with “닫기”, show the button in the upper-right corner so they can reopen it. Hide the button while the panel is open. | Good | | |
 
 
 # 3. Key Takeaways
