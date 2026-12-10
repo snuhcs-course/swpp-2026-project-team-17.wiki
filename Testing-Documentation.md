@@ -466,6 +466,70 @@ Each coloured line represents one trial. Diamond markers denote timeouts.
 
 <img width="900" height="520" alt="Clicking selection time by case across three trials; diamonds indicate timeouts" src="https://github.com/user-attachments/assets/fcd5a6ba-b2b5-472a-8b6b-a870e47e7c91" />
 
+## 4.2 Scrolling Evaluation
+
+### Procedure and scope
+
+Anna conducted a physical-device pilot on a **Samsung Galaxy S23 Ultra (SM-S918N)** to check directional scrolling, horizontal page switching and stopping behaviour.
+
+The evaluation included **12 directional attempts**: four tasks repeated across three rounds. Three additional negative trials checked for unintended actions while looking at the neutral area.
+
+Vertical scrolling was tested in a long list positioned away from its boundaries. Horizontal movement was tested on the Samsung home screen with an adjacent page available in the requested direction.
+
+Calibration was completed before testing. Manual screen preparation between attempts was permitted and excluded from task time; touch assistance during an attempt would count as a failure.
+
+### Cases and success criteria
+
+| Case | Task | Success criterion |
+|---|---|---|
+| SC-01 — Down | Look at the lower scroll band to reveal later list items. | Correct movement begins within 10 seconds, without wrong-direction movement, accidental clicks or touch assistance. |
+| SC-02 — Up | Look at the upper scroll band to reveal earlier list items. | Correct movement begins within 10 seconds, without wrong-direction movement, accidental clicks or touch assistance. |
+| SC-03 — Right | Look at the right scroll band to move to the adjacent home-screen page. | The intended page transition completes within 10 seconds and remains on the new page, without accidental actions or touch assistance. |
+| SC-04 — Left | Look at the left scroll band to move to the adjacent home-screen page. | The intended page transition completes within 10 seconds and remains on the new page, without accidental actions or touch assistance. |
+
+After each directional action, the tester returned her gaze to the neutral area. The procedure allowed up to one second for an ongoing gesture to finish, followed by a two-second observation window with no new scrolling.
+
+An attempt was classified as **Timeout** if the intended result did not occur within 10 seconds, or **Failed** if an incorrect action, accidental click or touch intervention occurred.
+
+### Directional results
+
+| Case | Round 1 | Round 2 | Round 3 | Successful attempts | Timeouts / failures | Stopping check |
+|---|---|---|---|---:|---|---|
+| SC-01 — Down | Success | Success | Success | 3/3 | 0 / 0 | Passed in all rounds |
+| SC-02 — Up | Success | Success | Success | 3/3 | 0 / 0 | Passed in all rounds |
+| SC-03 — Right | Success | Success | Success | 3/3 | 0 / 0 | Passed in all rounds |
+| SC-04 — Left | Success | Success | Success | 3/3 | 0 / 0 | Passed in all rounds |
+| **Total** | | | | **12/12 (100%)** | **0 / 0** | **12/12 passed** |
+
+The tester reported that all directional tasks completed within the specified time limit. No wrong-direction movement, accidental clicks or unwanted repeated scrolling were observed.
+
+### Negative scenarios
+
+For each negative trial, the tester looked at the neutral central area for five seconds with tracking active and blinked naturally. The expected result was no scrolling or accidental selection.
+
+| Trial | Unwanted scrolling | Accidental clicks | Result |
+|---|---|---|---|
+| N1 | None observed | None observed | Pass |
+| N2 | None observed | None observed | Pass |
+| N3 | None observed | None observed | Pass |
+
+### Session summary and interpretation
+
+| Measure | Reported result |
+|---|---|
+| Directional task success | 12/12, 100% |
+| Completion within the 10-second limit | 12/12 |
+| Timeouts / failed directional attempts | 0 / 0 |
+| Successful stopping checks | 12/12 |
+| Negative trials passed | 3/3 |
+| Unintended scrolling or accidental clicks | None observed |
+
+The pilot supports successful four-direction control and stopping behaviour in the tested list and launcher. Horizontal page transitions completed rather than moving partially and returning to the original page.
+
+Results are based on the tester's observations. Individual timings were not supplied, so no mean, median or latency distribution is reported. The exact APK/commit, test date, list application and viewing conditions were not included in the result submission.
+
+This is a single-participant pilot on one device. It does not establish compatibility with every application or launcher, performance across users, or completion of the historical wink-based UAT scrolling protocol.
+
 # 5. Acceptance Testing
 
 ## Heuristic Evaluation Reflection
