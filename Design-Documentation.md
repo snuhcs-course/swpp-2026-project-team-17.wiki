@@ -31,6 +31,7 @@
 | Rev.3.0 | 2026.11.20 | Added retargeting design and algorithm analysis, including target sampling, global bias correction and application limits; improved formatting of the Enlarge and retargeting sections. |
 | Rev.3.1 | 2026.11.20 | Documented Gyulim's five-target iTracker calibration, quality gates and raw/mapped diagnostics, with branch and evidence limits. |
 | Rev.5.0 | 2026.12.04 | Updated the design against v76 / 8a1c8e8; documented integrated edge-bar scrolling, native-editor text assistance, current calibration, recovery timing, telemetry and testing-informed follow-up; retained historical feature and branch designs with explicit scope. |
+| Rev.5.1 | 2026.12.11 | Added Kim Gyulim’s final calibration/shared-selection update under Section 3.2.8, including integrated fixes, coordinate contracts and verification limits; other contributors’ sections retained. |
 
 # 2. Branch Description
 
@@ -563,6 +564,53 @@ Therefore:
 - Smoothing does not establish correction of systematic bias.
 - Arbitrary head-motion and distance compensation are not verified capabilities.
 - Independent target selection and end-to-end tasks remain necessary.
+
+#### Final submission update — calibration and shared selection (11 December 2026)
+
+Owner: Kim Gyulim. This update describes the calibration and shared selection contribution in [main at `378bba9`](https://github.com/snuhcs-course/swpp-2026-project-team-17/commit/378bba9). The preceding v76 description is retained as history; the changes below supersede its affected behavior. Text-entry UI, tutorial redesign, navigation and recovery remain their respective owners' scope.
+
+**Personal mapping and coordinate contract**
+
+The active path is CameraX → MediaPipe landmarks → eye-relative features → separate left/right affine mappings → binocular fusion → display stabilization → interaction validity checks. iTracker, infrared-camera input, a second retargeting procedure and learned head-motion correction are not active stages of this path.
+
+[LandmarkFeatures](https://github.com/snuhcs-course/swpp-2026-project-team-17/blob/378bba9/app/src/main/java/dev/gazedot/LandmarkFeatures.kt) projects each iris center relative to its eye-corner midpoint onto the corner axis and its perpendicular, normalizing by eye width. Both eyes use the same image-axis convention. This reduces direct sensitivity to image translation and scale; it does not establish compensation for arbitrary head rotation, perspective or detector error.
+
+The nine targets are defined within the calibration view. Their actual on-screen pixel positions include the view origin and are normalized by full-display dimensions before fitting. Overlay rendering converts the resulting full-display coordinates back into its own view coordinates. A calibration target at 92% of the content view is therefore not assumed to be at 92% of the physical display.
+
+Each eye uses an existing affine mapping over standardized horizontal/vertical features, with ridge regularization. The first 16 samples per target supply equal-weight median anchors and training observations; the final eight remain outside fitting and weight selection. No new nonlinear mapping model was added.
+
+For each screen axis, [GazeMath](https://github.com/snuhcs-course/swpp-2026-project-team-17/blob/378bba9/app/src/main/java/dev/gazedot/GazeMath.kt) combines the two predictions as follows:
+
+```text
+prediction = w * leftPrediction + (1 - w) * rightPrediction
+w = clamp(sum((target - rightPrediction) * (leftPrediction - rightPrediction))
+          / sum((leftPrediction - rightPrediction)^2), 0, 1)
+```
+
+The existing blend now minimizes training-target error directly, including correlated residuals between eyes. Nearly identical predictions use equal weights. This replaces inverse individual-error weighting; it neither increases screen sensitivity nor adds a model. Weights are fixed during use, and ordinary gaze samples do not retrain or recenter the mapping.
+
+**Eye validity, continuity and target selection**
+
+- With low independent blink scores, visible eyes use the same geometric visibility floor before and after a natural open-eye baseline is learned. Previously, a wide-open baseline could cause the same narrowed-eye input to change from OPEN to CLOSED, excluding downward-gaze samples. Actual blink/wink evidence still uses the personal classifier.
+- The existing display interpolation is retained. After a coordinate gap greater than 150 ms, the filter advances by one normal 66 ms interval instead of treating the whole gap as observed motion. Short-gap history retention does not authorize actions from missing data.
+- Shared external dwell may pause for up to 200 ms on applicable short interruptions. A small departure into nearby empty space can pause, but a different identified target starts a fresh dwell. Missing time does not earn progress. Long loss cancels selection.
+- Accessibility content notifications revalidate the current target instead of unconditionally cancelling dwell. Target bounds/identity and local text fingerprints detect changed controls or suggestions. Those fingerprints stay local.
+- The calibration preparation dialog gives a suggested 30–50 cm starting distance and lighting/eyewear guidance. This is not a runtime distance gate or an accuracy guarantee.
+
+These changes are implemented in [EyeObservation](https://github.com/snuhcs-course/swpp-2026-project-team-17/blob/378bba9/app/src/main/java/dev/gazedot/EyeObservation.kt), [GazeStabilizer](https://github.com/snuhcs-course/swpp-2026-project-team-17/blob/378bba9/app/src/main/java/dev/gazedot/GazeStabilizer.kt), [InteractionEngine](https://github.com/snuhcs-course/swpp-2026-project-team-17/blob/378bba9/app/src/main/java/dev/gazedot/InteractionEngine.kt) and the shared accessibility target lookup. They do not imply that every panel-specific dwell implementation has identical behavior.
+
+**Integration and evidence**
+
+| Contribution | Main integration | Verification and limit |
+|---|---|---|
+| v77 blink continuity, dwell pause, target revalidation and preparation guidance | `2968a47` | 281 JVM tests and debug build passed at that integration; no physical accuracy result inferred. |
+| Baseline-independent downward-gaze visibility | `128b00f` / v80 | The regression case changed from OPEN-versus-CLOSED failure to pass; full suite 282 passed. |
+| Target-optimal binocular blend | `3a644e8` / v81 | Correlated-error regression reproduced the old error and passed after the change; full suite 283 passed. |
+| Restore lower scroll band above navigation | `64dd983` / v82 | Restored position calculation from `a8837e5`; band/navigation separation tested; full suite 284 passed. Gaze mapping unchanged by this restoration. |
+
+The subsequent navigation/recovery merge `378bba9` retains these contributions and adds other owners' changes. The latest documented suite contains 300 JVM tests; the counts above are historical runs, not additive feature totals. APK versionCode alone is insufficient because the subsequent merge retained versionCode 82: record the source commit and APK hash with every test.
+
+Regression tests demonstrate specific software behavior using controlled inputs. They do not establish that real-user bias, jitter or edge reachability is resolved. The latest reported owner symptoms include positional mismatch and limited lower-screen reach. No matched device retest after the final mapping changes is recorded here. The agreed target of at least 95% of evaluated samples within 5% of screen width remains unverified; use full-display pixel distance for that criterion, not an unscaled mixture of normalized X and Y errors.
 
 ### 3.2.9 Telemetry and Reliability Instrumentation
 
