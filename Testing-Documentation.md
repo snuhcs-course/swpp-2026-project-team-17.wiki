@@ -1018,7 +1018,7 @@ The [Beta Testing Plan](Beta-Testing-Plan) extends alpha S1–S5 to independent 
 
 The supplied plan identifies `main` at **`72d93c7`**, version **`0.16.4-calibration`**, versionCode **64**, as its planning baseline. Telemetry notes also refer to v65. Neither reference establishes the APK actually distributed to beta participants.
 
-The original dates, participant targets and thresholds below are preserved as **proposed commitments**. No external beta execution dataset was supplied for this update.
+The original dates, participant targets and thresholds below are preserved as **proposed commitments**. Completed beta questionnaires were subsequently supplied; the results subsection below records the 13 December update separately from the original plan.
 
 Alpha identified blocked tutorial/messaging tasks, mixed navigation expectations and unclear recovery guidance. Before beta distribution, the affected flows need verification, S2 must be standardized, and instructions must match the chosen release.
 
@@ -1185,21 +1185,55 @@ Bug reports should include build, device/OS, scenario, expected/actual behaviour
 
 Create linked issues for actionable defects and duplicates. Close an issue only after reproducing the original failure, verifying the change and repeating the affected scenario on the reporting or comparable device. Changes to shared gaze/editor behaviour require related regression checks.
 
-### Results — external beta evidence status
+### Results — completed beta questionnaires (13 December 2026 update)
 
-| Required result | Available evidence |
-|---|---|
-| Distributed release/tag, commit and release date | Not supplied |
-| Actual external participant count | Not supplied |
-| Actual testing period | Not supplied |
-| B1–B5 completion, assistance and measured times | Not supplied |
-| Prediction-quality ratings | Not supplied |
-| Verified crash/ANR aggregate | Not supplied |
-| Beta bugs, severity and verified fixes | Not supplied |
+**Sources:** “Beta Testing - NoTouch (1) (1).xlsx”, five Tester worksheets, cells C9:C28; “Team 17 - Beta Testing Plan (from Wiki).pdf”, objectives on pages 1–2, scenarios on pages 4–5, and AI criteria on pages 9–10. The original [Beta Testing Plan](Beta-Testing-Plan) remains unchanged. The [Release Readiness Report](Release-Readiness-Report) contains the corresponding release assessment.
 
-**Beta verdict: INSUFFICIENT EVIDENCE.** The supplied material defines a plan but does not establish completed external beta execution. The four alpha participants, owner phone checks and automated tests are not substituted for external beta results.
+The team reports five participants (one external and four in-class), tested during **7–11 December 2026**. These dates and group totals are team-provided metadata, not fields in the workbook. The mapping from individual responses to participant group is not supplied, so the pooled results below are descriptive and do not establish external-group acceptance. The planned external recruitment minimum of three was not reached. Device/model coverage and the actual tested APK commit/hash remain unverified.
 
-The final beta analysis should report each objective as **met**, **not met** or **insufficient evidence**, using its original threshold. Keep external and in-class groups separate; retain failures, abandonment and assistance. Record later changes to builds, tasks, dates or thresholds with their date and reason.
+#### Participant outcomes
+
+| Participant | Selection successes / 5 | Scroll successes / 5 | Unintended clicks / scrolls | Successful / attempted messages | AI usefulness / 5 | Calibration retries |
+|---|---:|---:|---:|---:|---:|---|
+| 01 | 2 | 3 | 8 / 4 | 1 / 2 | 5 | 3 |
+| 02 | 1 | 1 | 11 / 6 | 1 / 2 | 4 | 3 |
+| 03 | 1 | 4 | 5 / 1 | 1 / 4 | 2 | About 5 |
+| 04 | 2 | 3 | 8 / 3 | 1 / 3 | 3 | 5 |
+| 05 | 1 | 0 | 0 / 0 | 0 / 3 | 2 | 20 or more |
+| **Total / mean** | **7/25 (28%)** | **11/25 (44%)** | **32 / 14 total; 6.4 / 2.8 mean** | **4/14 (28.6%)** | **3.2/5 mean** | No exact mean: two entries are approximate/open-ended |
+
+Participant 05 reported a cursor stuck in a corner. Their zero unintended actions therefore do not demonstrate successful or stable control. Glasses use is team-confirmed; there is no matched comparison establishing glasses as the cause.
+
+All five reported installation/setup completion, taking under one minute, two minutes, about two–three minutes, three minutes, and about five minutes respectively. Participant 05 qualified setup as poorly functioning. These answers do not establish completion of the full calibration/tutorial endpoint: Participant 01 reported being unable to advance the tutorial.
+
+All five reported recovery or pause, approximately one minute for Participants 01–04 and immediately for Participant 05. These are estimated self-reports, not instrumented timing or proof of every recovery path. B5 permits touch recovery when gaze is unavailable.
+
+#### Assessment against the original plan
+
+| Objective | Original criterion | Observed result and judgment |
+|---|---|---|
+| O1 — Independent onboarding | At least 80% of external testers complete full B1 within 15 minutes without live assistance. | **Insufficient evidence.** Installation/setup answers do not establish tutorial completion, independence, or external-group performance. |
+| O2 — Gaze selection and scrolling | At least 80% of trials succeed without touch assistance for each feature; no more than one unintended action per five-minute block on average. | **Not met in the pooled sample:** 28% selection, 44% scrolling, with mean unintended counts 6.4 and 2.8. Trial-level assistance was not recorded consistently; these are not unassisted success rates. |
+| O3 — AI-assisted messaging | At least 80% of external testers complete both scripted messages within 12 minutes without touch after entering the conversation. | **Not met among recorded respondents:** 0/5 reported two successful messages. The supplementary 4/14 attempt rate is not the original participant-level endpoint. Script adherence and independent delivery are unverified. |
+| O4 — Recovery and stability | At least 80% of external testers recover within three minutes and at least 90% of started sessions are reported crash-free. | Recovery was reported within the limit by 5/5 in the pooled sample; external-only and assisted/independent results cannot be separated. **Overall O4 remains insufficiently evidenced:** all started sessions and explicit crash-free outcomes are unavailable. |
+
+#### Experience ratings and qualitative findings
+
+Mean ratings were setup clarity **3.8/5**, ease of selection **2.4/5**, ease of scrolling **2.8/5**, prediction usefulness **3.2/5**, fatigue **3.6/5**, and willingness to use again **3.2/5**. Higher fatigue means more burden; these descriptive ratings have no original pass/fail threshold.
+
+Feedback identified jitter during fixation, small screen/keyboard targets, posture sensitivity, unclear calibration progress/retry reasons, and a blocked tutorial. Participants 02 and 04 explicitly reported touch assistance. Participant 04 perceived improvement over alpha, but this is qualitative feedback rather than a matched before/after accuracy result. Two missing or brief assistance answers do not establish independent completion.
+
+#### AI quality, telemetry and limitations
+
+The usefulness rating is not the planned 80% useful-response criterion. No completed dataset for ten synthetic Korean prompts, three requests each and two independent raters is supplied. Therefore controlled usefulness, >=95% valid responses, median visible-result latency <=5 seconds/p95 <=15 seconds, and zero stale application/draft loss/prediction-triggered sends remain unverified. Workflow success combines gaze selection, editor usability and prediction quality; it is not standalone language-model accuracy.
+
+No build-matched usage, response-time, crash or eligible Firebase-session ANR export accompanies these questionnaires. The original <1% ANR KPI cannot be inferred from missing reports; the later ANR-termination relay is a different measure. See Release Readiness Sections 2.2–3 for definitions and evidence limits.
+
+The original plan proposed independent sessions on 2–4 December, fixes/retesting on 5–6 December, and analysis on 7 December. The team-reported 7–11 December period and one-external/four-in-class composition are deviations, not changes to the original thresholds. The workbook contains aggregate self-reports, not complete timed trial logs. Keep failed, abandoned and potentially assisted attempts in the totals. Do not combine this sample with the four alpha participants, the early gaze baseline, or single-user feature pilots.
+
+**Beta assessment:** selection and scrolling remain below the original targets, and no respondent reported the required two-message completion. Full independent onboarding, crash-free operation, controlled AI quality and external-group acceptance are not established. These results support further supervised testing rather than a claim of readiness for independent public use.
+
+
 
 [eval-report]: https://github.com/snuhcs-course/swpp-2026-project-team-17/blob/72411ec35d5d6e9547c322de3d7a14e65812b82e/docs/evaluation/iteration3/README.md
 [eval-protocol]: https://github.com/snuhcs-course/swpp-2026-project-team-17/blob/086e87a63e632e3136e4dd1ed94b929bd2300bdc/docs/evaluation/iteration3/protocol.json
