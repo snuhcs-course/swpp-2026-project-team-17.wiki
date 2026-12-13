@@ -204,7 +204,7 @@ Based on the available beta evidence, the proposed public-release blockers are:
 2. Text-entry workflows that still require touch assistance.
 3. Calibration/posture demands that contribute to fatigue.
 4. Incomplete verification of the final build on intended devices and with intended users.
-5. **[TEAMMATE/CONFIRM: add any telemetry or AI-quality blockers.]**
+5. Build-matched telemetry does not yet establish the original crash-free-session and ANR criteria; the planned controlled text-prediction quality, visible-latency and failure-safety criteria remain unverified (Sections 2.2 and 3).
 
 ---
 
@@ -240,7 +240,7 @@ This is a hypothetical post-course plan. Proposed validation work below is not c
 | P1 | Define an accessible pause/resume strategy | Explicit pause currently requires touch to resume | Validate an intentional, reliable resume workflow with intended users or clearly document required caregiver assistance |
 | P1 | Complete device-specific navigation and recovery testing | Emulator direct-action checks do not establish real gaze usability | Execute the documented navigation/recovery cases on target phones and record actual outcomes |
 | P1 | Repair instrumentation tests and rerun final-build regression checks | Existing automated coverage has a documented instrumentation gap | Produce unit, build, lint, and applicable integration/instrumentation reports tied to the release commit |
-| P1 | Validate telemetry and operational monitoring | Reliability and performance need measured evidence | **[TEAMMATE: specify required session coverage, metrics, and acceptance thresholds]** |
+| P1 | Validate telemetry and operational monitoring | Reliability and performance need measured evidence | Retain the tested build and reporting period, all started-session outcomes, eligible Android 11+ Firebase-session numerator/denominator and exclusions; verify received events and crash/ANR reports. Assess crash-free sessions >=90% and the original Firebase-session ANR rate <1%. Report usage and operation/outcome-specific mean/p95 timing; label any relay-based alternative separately (Section 2.2). |
 | P1 | Complete privacy/security and deployment review | Public use introduces data-disclosure, cost, and release-configuration requirements | Verify disclosures against actual data flow, review abuse/cost controls, and test the signed release artifact |
 | P2 | Expand evaluation with intended users | Four responses do not establish general usability | Run a documented study with broader device/user coverage and report assistance separately |
 
@@ -260,9 +260,9 @@ General public release should therefore be deferred. A future release decision s
 - [ ] Identify the APK actually tested using commit, version, and SHA-256.
 - [ ] Confirm beta dates and in-class/external participant counts.
 - [ ] Upload or link the beta workbook.
-- [ ] Insert telemetry analysis and AI-quality evaluation.
+- [x] Insert telemetry analysis and AI-quality evaluation.
 - [ ] Link final-build test reports and relevant issues/PRs.
 - [ ] Distinguish implemented fixes from verified user-level resolutions.
 - [ ] Finalize the release decision consistently across all sections.
-- [ ] Publish the report on the team GitHub Wiki.
+- [x] Publish the report on the team GitHub Wiki.
 - [ ] Export the final Wiki report to PDF for submission.
