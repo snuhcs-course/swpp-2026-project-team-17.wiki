@@ -2,32 +2,42 @@
 
 ## 1. Executive Summary and Release Decision
 
-NoTouch is an Android application that enables gaze-based interaction with other apps and provides AI-assisted text entry. This report evaluates release readiness using beta-user responses, implemented changes, and existing regression-test evidence.
+NoTouch is an Android application that supports gaze-based interaction with other apps and AI-assisted text entry. This report assesses release readiness against the original Beta Testing Plan using five completed beta questionnaires, source-code changes, and documented regression evidence.
 
-### Evaluation scope
+### 1.1 Evaluation Scope
 
 | Item | Details |
 |---|---|
 | Reviewed source revision | `378bba9` — navigation/recovery integration, December 7, 2026 |
-| Version declared at that revision | versionCode `82`, versionName `0.18.2-scroll-above-navigation` |
-| Evaluated beta APK | **[CONFIRM: commit and APK SHA-256 actually distributed to testers. The reviewed source revision must not automatically be treated as the tested build.]** |
-| Beta testing period | **[CONFIRM: start and end dates]** |
-| Completed beta questionnaires | 4 |
-| In-class / external participants | **[CONFIRM: participant counts for each group]** |
-| Intended-user representation | **[CONFIRM: whether participants included people with limited hand mobility]** |
-| Original evaluation criteria | **[CONFIRM: link to the submitted Beta Testing Plan]** |
+| Version declared at that revision | versionCode `82`; versionName `0.18.2-scroll-above-navigation` |
+| Actual distributed beta build | 0.18.2-scroll-above-navigation |
+| Actual beta testing period | 2026/12/07 - 2026/12/11 |
+| Completed questionnaires | **5** |
+| External / in-class participant counts | 1 / 4 |
+| Intended-user representation | No users with hand-mobility included for testing. |
 
-The workbook contains four completed responses and one blank tester worksheet. Only the four completed responses are included in this analysis.
+Participants are identified only by anonymous IDs, Participant 01–05. No participant names are included.
 
-### Proposed release decision: No-Go for general public release
+**Participant 05 wore glasses during testing**, as confirmed by the team. This condition is recorded for interpretation, but the available evidence does not establish that glasses caused the observed difficulties.
 
-All four respondents completed installation/setup and the combined recovery/pause task. However, gaze selection succeeded in 6 of 20 attempts, scrolling in 11 of 20 attempts, and AI-assisted messaging in 4 of 11 attempts. Some participants reported using touch during app navigation or messaging.
+The original plan identified an earlier baseline, commit `72d93c7`, versionCode `64`, and required the actual distributed build to be recorded. Neither that baseline nor the reviewed source revision should automatically be treated as the APK used in the beta sessions.
 
-These results do not yet establish reliable independent hands-free use. The main remaining barriers are gaze instability, difficulty selecting small targets, calibration and posture demands, and incomplete text-entry workflows.
+### 1.2 Release Decision
 
-The team recommends continued supervised evaluation rather than general public release.
+**Recommended decision: No-Go for general public release.**
 
-**[CONFIRM: finalize this decision after incorporating the telemetry and AI-quality sections and comparing results with the original Beta Testing Plan thresholds.]**
+The beta results demonstrate that some users could perform individual gaze actions and complete messages. However, the core interaction outcomes were below the original acceptance targets:
+
+- Gaze selection: **7/25 successful attempts (28%)**, against an 80% target.
+- Scrolling: **11/25 successful attempts (44%)**, against an 80% target.
+- Messaging: **0/5 respondents reported completing both messages**, against an 80% participant-level target.
+- Unintended actions: averages of **6.4 clicks** and **2.8 scrolls** per corresponding five-minute block, against a maximum of one.
+
+All five respondents reported success on the combined recovery/pause item within three minutes. However, full independent onboarding, crash-free-session performance, and compliance with all planned test conditions are not established by the questionnaire.
+
+The recommended next step is further supervised testing after improving core selection reliability, calibration usability, and independent text entry.
+
+**[CONFIRM: obtain team agreement on the final release decision after incorporating Sections 2.2 and 3.]**
 
 ---
 
@@ -35,45 +45,93 @@ The team recommends continued supervised evaluation rather than general public r
 
 ### 2.1 Beta Workflow Results
 
-The following results are aggregated from the four completed beta questionnaires. They are participant-reported workflow results, not automatically collected telemetry.
+#### Data Source and Analysis Rules
 
-| Metric | Definition | Beta result | Original target / assessment |
+This analysis uses the five completed responses in the updated beta questionnaire workbook. These are participant-reported outcomes, not automatically collected telemetry.
+
+Failed, abandoned, and potentially assisted attempts remain in the reported totals. No response is excluded because of poor performance.
+
+The original plan requires external and in-class results to remain separate. The tables below describe all five available responses until group membership is confirmed.
+
+
+#### Participant-Level Results
+
+| Anonymous ID | Installation/setup report | Calibration retries | Selection successes | Scroll successes | Unintended clicks / scrolls | Successful / attempted messages | Recovery/pause report |
+|---|---|---:|---:|---:|---:|---:|---|
+| Participant 01 | Completed; under 1 min | 3 | 2/5 | 3/5 | 8 / 4 | 1/2 | Success; approximately 1 min |
+| Participant 02 | Completed; 2 min | 3 | 1/5 | 1/5 | 11 / 6 | 1/2 | Success; approximately 1 min |
+| Participant 03 | Completed; approximately 2–3 min | Approximately 5 | 1/5 | 4/5 | 5 / 1 | 1/4 | Success; approximately 1 min |
+| Participant 04 | Completed; 3 min | 5 | 2/5 | 3/5 | 8 / 3 | 1/3 | Success; approximately 1 min |
+| Participant 05 | Completed with a qualification that operation was poor; approximately 5 min | 20 or more | 1/5 | 0/5 | 0 / 0 | 0/3 | Success; described as immediate |
+
+**Participant 05 tested while wearing glasses.** The participant reported that the cursor remained in a corner. Therefore, their zero unintended clicks and scrolls must not be interpreted as successful or stable control.
+
+Installation/setup responses do not prove completion of calibration and the tutorial. Participant 01 separately reported being unable to advance through the tutorial.
+
+#### Comparison with Original Acceptance Criteria
+
+| Objective / metric | Original acceptance criterion | Observed evidence | Assessment |
 |---|---|---|---|
-| Setup completion | Participants reporting successful installation/setup | 4/4 participants | **[CONFIRM: original target]** |
-| Setup time | Reported time to complete installation/setup | Under 1 min; 2 min; approximately 2–3 min; 3 min | Approximate self-reports |
-| Gaze-selection success | Successful selections divided by the five requested attempts per participant | 6/20 attempts — **30%** | **[CONFIRM: original target]** |
-| Scrolling success | Successful scrolls divided by the five requested attempts per participant | 11/20 attempts — **55%** | **[CONFIRM: original target]** |
-| Unintended clicks | Reported count during each participant’s five-minute click test | 32 total; **8 per participant on average** | **[CONFIRM: original threshold]** |
-| Unintended scrolls | Reported count during each participant’s five-minute scroll test | 14 total; **3.5 per participant on average** | **[CONFIRM: original threshold]** |
-| AI-assisted messaging completion | Reported successful messages divided by attempted messages | 4/11 attempts — **36.4%** | Includes possible touch assistance |
-| Recovery/pause completion | Participants reporting success on the combined interruption-response task | 4/4 participants | Does not establish independent success for every recovery path |
-| Recovery/pause time | Reported time for the combined task | Approximately 1 minute for each participant | Approximate self-reports |
-| Calibration retries | Reported retry count | 3, 3, approximately 5, and 5 | **[CONFIRM: original target]** |
-| AI-prediction usefulness | Mean response on a 1–5 scale; higher is better | **3.5/5** | User perception, not model accuracy |
-| Eye/body fatigue | Mean response on a 1–5 scale; higher means more fatigue | **3.75/5** | Indicates remaining usability burden |
-| Intention to use again | Mean response on a 1–5 scale; higher is greater willingness | **3.75/5** | Exploratory result from four respondents |
+| **O1 — Independent onboarding** | At least 80% of external testers complete installation, permissions, calibration, and the tutorial within 15 minutes without live assistance | All five reported installation/setup completion, although Participant 05 qualified it as poorly functioning. Full independent tutorial completion is not established; Participant 01 reported being unable to advance. | **Insufficient evidence to establish O1.** Setup completion alone is not the planned B1 endpoint. |
+| **O2 — Gaze selection** | At least 80% of trials succeed without touch assistance | **7/25 (28%)** reported successes; assistance is not recorded per attempt | **Not met in the available sample.** Even the reported success total is below the threshold. |
+| **O2 — Scrolling** | At least 80% of trials succeed without touch assistance | **11/25 (44%)** reported successes | **Not met in the available sample.** |
+| **O2 — Unintended actions** | Average unintended actions no greater than one per five-minute control block | Click blocks: **32 total, mean 6.4**. Scroll blocks: **14 total, mean 2.8**. | **Not met.** Both averages exceed the threshold. |
+| **O3 — Messaging workflow** | At least 80% of external testers complete both scripted messages within 12 minutes without touch assistance after entering the conversation; predictions must also meet Section 5 criteria | Four respondents reported one successful message each; one reported none. **0/5 reported two successful messages.** | **Not met among recorded respondents.** Confirm external-group membership and adherence to the scripted tasks. |
+| **O4 — Crash-free operation** | At least 90% of started sessions are reported crash-free | Started-session counts and explicit crash-free outcomes are not available in the questionnaire | **Insufficient evidence.** Missing crash reports cannot establish crash-free operation. |
+| **O4 — Recovery** | At least 80% of external testers complete B5 within three minutes | **5/5** reported recovery/pause success within three minutes | **Numerical threshold met in the reported sample.** Confirm external-group membership, B5 execution, and assistance. O4 as a whole remains unverified because crash-free evidence is missing. |
 
-#### Interpretation
+For five external participants, the original 80% participant-level threshold requires at least four successes. This rule applies only after confirming that the relevant respondents belong to the external group.
 
-Setup and interruption handling were achievable for all respondents. Scrolling had a higher observed success rate than individual target selection, but both remained unreliable across the tested attempts.
+The supplementary attempt-level messaging result is **4/14 (28.6%)**. It is not the original O3 metric and must not be described as an unassisted hands-free success rate.
 
-AI-assisted messaging produced one successful message per participant, although the number of attempts differed. This is evidence of partial workflow completion, not proof of reliable hands-free communication.
+#### Subjective Experience
 
-One participant explicitly reported improvement over alpha testing in selection, scrolling, calibration, and the larger text-entry interface. This is encouraging qualitative feedback, but it does not establish a measured improvement across the participant group.
+All items use a 1–5 scale.
 
-#### Limitations
+| Item | Mean | Interpretation |
+|---|---:|---|
+| Setup-instruction clarity | **3.8/5** | Higher means easier to understand |
+| Ease of gaze selection | **2.4/5** | Higher means easier |
+| Ease of scrolling | **2.8/5** | Higher means easier |
+| AI-prediction usefulness | **3.2/5** | Higher means more useful |
+| Eye/body fatigue | **3.6/5** | Higher means more fatigue |
+| Willingness to use again | **3.2/5** | Higher means greater willingness |
 
-- The sample consists of four completed questionnaires.
-- Results and times were self-reported, with some approximate values.
-- Participants used different apps, including Google Maps, messaging apps, a notes app, and KakaoTalk.
-- Two participants explicitly reported touch use during navigation or messaging. The questionnaire does not identify assistance for each individual attempt.
-- The 36.4% messaging completion rate must therefore not be described as an unassisted hands-free success rate.
-- Messaging time entries do not consistently distinguish successful-message time from total session time, so a pooled per-message latency is not reported.
-- The questionnaire combines recovery and pause into one item; it does not separately establish success for every recovery/resume path.
-- Build identity, testing dates, participant classification, and compliance with the original test conditions require confirmation.
-- Alpha and beta messaging tasks used different reporting formats. A direct percentage-point improvement should not be claimed.
+The original plan did not assign pass/fail thresholds to these ratings or to calibration retry counts. They are descriptive findings.
 
-**Evidence:** [CONFIRM: upload/link “Beta Testing - NoTouch.xlsx”, worksheets “Tester 01”–“Tester 04”.]
+The AI-usefulness rating is also not equivalent to the planned controlled AI criterion requiring useful suggestions in at least 80% of valid responses.
+
+#### Interpretation and Limitations
+
+The strongest reported result was completion of the recovery/pause task. Some participants also perceived improvements over alpha testing, including better calibration, scrolling, and the larger text-entry interface.
+
+Nevertheless, selection and scrolling remained below their planned targets. Participant 05 reported 20 or more calibration retries, a cursor stuck in a corner, and no successful scrolling or messaging. This is a significant failure case that must remain in the analysis.
+
+The evidence has the following limitations:
+
+- Five responses cannot establish population-wide reliability.
+- Outcomes and times were self-reported and sometimes approximate.
+- Participants used different apps; the reported apps included Google Maps, messaging apps, a notes app, and KakaoTalk. Participant 05 did not specify an app.
+- Two respondents explicitly reported touch use during navigation or messaging. Assistance was not recorded for each attempt.
+- Blank assistance fields do not prove independent completion.
+- The plan required sending both scripted messages in a designated conversation. The responses do not establish consistent adherence to that procedure or independently verify delivery.
+- The questionnaire combines recovery and pause. Under B5, either recovery or taking a break is permitted, and touch recovery is allowed when gaze is unavailable. Assisted and independent outcomes should still be separated.
+- Messaging times do not consistently distinguish total task time from successful-message time; no pooled per-message latency is calculated.
+- The glasses condition for Participant 05 is team-confirmed. There is no matched with/without-glasses comparison, so a causal effect cannot be inferred.
+- The identity of the tested APK, participant groups, device coverage, and actual test dates require confirmation.
+
+#### Deviations and Change Control
+
+The original plan proposed:
+
+- Five external testers, with a minimum of three, separately from approximately three in-class testers.
+- At least two phone models.
+- Independent sessions on December 2–4, fixes/retesting on December 5–6, and analysis on December 7.
+- Trial-level records of success, assistance, unintended actions, and failures.
+
+The available workbook confirms five responses but does not establish all of these conditions. It records aggregate counts rather than complete trial-level logs.
+
+Five participants completed the beta questionnaire: 1 external, 4 in-class participants. Testing took place on 2026/12/07-2026/12/11 . Participant 05 wore glasses. Results were recorded as aggregate counts, so assistance and task adherence could not be verified for every attempt. Original acceptance thresholds were unchanged.
 
 ### 2.2 Quantitative Telemetry Analysis
 
@@ -141,128 +199,138 @@ Further evaluation should separate semantic/fluency errors, unsupported addition
 
 ## 4. Defects, Regression Evidence, and Test Readiness
 
-### 4.1 Defect Status
+### 4.1 Severity and Status Rules
 
-The severity labels below are proposed for this release assessment:
+This report follows the original Beta Testing Plan:
 
-- **High:** prevents reliable completion of a core hands-free task.
-- **Medium:** creates substantial friction or limits supported workflows.
+| Severity | Definition / examples |
+|---|---|
+| **P0 — Critical** | Unintended message sending, private-data exposure, or inability to stop active control |
+| **P1 — High** | Reproducible crash, blocked setup, unusable core gaze control, or draft loss |
+| **P2 — Medium** | Recoverable wrong selection, intermittent prediction failure, or unclear recovery instructions |
+| **P3 — Low** | Cosmetic defects or minor wording problems |
 
-An implemented change is not automatically classified as a verified resolution. Final status depends on evidence from the evaluated build.
+The assignments below are proposed triage classifications. They should be confirmed through reproduction.
 
-| Defect / limitation | Severity | Implemented response | Current assessment |
+A code change is not a verified resolution. Under the original plan, issue closure requires recorded verification of the original failure and the affected scenario.
+
+### 4.2 Defect and Improvement Summary
+
+| Problem | Proposed severity | Implemented response / evidence | Current status |
 |---|---|---|---|
-| Accidental tutorial exit while attempting downward scrolling | Medium | Skip button moved to the top-right in `f54d344` | Change implemented; final-build regression verification required |
-| No direct tutorial re-entry after leaving | Medium | Redo-tutorial button added in `6440698` | Change implemented; verify re-entry using valid session calibration |
-| Small keyboard targets and difficult text editing | High | Larger keyboard controls, cursor buttons, spacing handling, and saved-sentence improvements integrated in `c5a756b` | Partial mitigation; beta participants still reported typing difficulty and touch assistance |
-| Gaze jitter, brief tracking interruptions, and interrupted dwell | High | Calibration/selection stability changes integrated in `2968a47` | Automated coverage documented; beta evidence still shows interaction difficulty |
-| Calibration progress and retry instructions are unclear | Medium | Calibration preparation guidance added | Beta feedback still reports uncertainty about remaining targets and retry reasons |
-| Tutorial cannot advance | High for onboarding | Tutorial progress and four-direction practice updates exist | Reported by one beta participant; cause and resolution not established |
-| System navigation confused with ordinary scrolling | Medium | Separate notification/app-drawer routing integrated in `378bba9` | Automated and emulator evidence available; target-device verification remains pending in the report |
-| Posture sensitivity and fatigue | High for intended independent use | Calibration and selection improvements provide partial mitigation | Unresolved in beta feedback |
-| Resuming after explicit pause requires touch | High for users unable to touch the device | Recovery guidance explicitly explains touch-based resume | Known design limitation; guidance improves clarity but does not remove the limitation |
+| Tutorial skip button interferes with downward scrolling | P2 | Moved to the top-right in `f54d344` | Implemented; verify on the evaluated build |
+| Tutorial cannot advance | P1 | Tutorial progress and four-direction practice updates exist | Reported by Participant 01; cause and resolution not established |
+| Users cannot directly restart the tutorial | P2 | Redo-tutorial button added in `6440698` | Implemented; final-build re-entry verification needed |
+| Difficult keyboard selection and editing | P1 where messaging becomes unusable | Larger keyboard controls, cursor movement, spacing, and saved-sentence improvements integrated in `c5a756b` | Partially mitigated; beta messaging remained below target |
+| Gaze jitter and interrupted selection | P1 where core control becomes unusable; isolated recoverable errors may be P2 | Calibration/selection stability changes integrated in `2968a47` | Automated evidence exists; user-level reliability remains insufficient |
+| Cursor stuck in a corner with repeated calibration | P1 | No verified resolution linked to this beta report | Participant 05 reported 20 or more retries, 0/5 scrolling success, and 0/3 messaging success; reproduction required |
+| Unclear calibration progress and retry reasons | P2 | Preparation guidance added | Beta feedback still identifies confusion |
+| System navigation confused with ordinary scrolling | P2 | Separate navigation/recovery routing integrated in `378bba9` | Automated and emulator checks documented; target-device verification pending in the report |
+| Posture sensitivity and fatigue | P1 when it prevents core task completion | Calibration/selection improvements provide partial mitigation | Unresolved usability limitation in beta feedback |
+| Explicit pause requires touch to resume | P2 guidance issue; broader accessibility limitation | Recovery guidance explains the required touch action | Known design limitation; does not automatically fail B5, which permits touch recovery |
 
-**[CONFIRM: map each item to the team’s issue/PR links and update its status using final-build evidence.]**
+The questionnaires do not establish a confirmed P0 incident. This must not be interpreted as proof that all P0 failure modes have been tested or excluded.
 
-### 4.2 Relevant Implementation Evidence
+**[CONFIRM: add relevant issue/PR links, reproduction details, owners, and verified final statuses. Do not include participant names in public issues or attachments.]**
+
+### 4.3 Source-Code Evidence
 
 - [Tutorial skip-button relocation](https://github.com/snuhcs-course/swpp-2026-project-team-17/commit/f54d344)
-- [Tutorial re-entry button](https://github.com/snuhcs-course/swpp-2026-project-team-17/commit/6440698)
+- [Tutorial restart button](https://github.com/snuhcs-course/swpp-2026-project-team-17/commit/6440698)
 - [Text-entry integration](https://github.com/snuhcs-course/swpp-2026-project-team-17/commit/c5a756b)
 - [Calibration and selection integration](https://github.com/snuhcs-course/swpp-2026-project-team-17/commit/2968a47)
 - [Navigation and recovery integration](https://github.com/snuhcs-course/swpp-2026-project-team-17/commit/378bba9)
 
-### 4.3 Regression and Automated Test Evidence
+These changes demonstrate implementation progress. Whether a particular beta response occurred before or after a fix depends on the participant’s actual APK and test date.
 
-The navigation/recovery verification report documents:
+### 4.4 Regression and Automated-Test Evidence
 
 | Check | Documented result | Scope / limitation |
 |---|---|---|
-| JVM unit tests | **300 passed; 0 failures, errors, or skips** | Recorded for the navigation/recovery branch before integration |
-| Debug APK assembly | Successful | Does not establish production deployment readiness |
+| Navigation/recovery JVM tests | **300 passed; 0 failures, errors, or skips** | Recorded for the integration branch; final evaluated APK linkage must be confirmed |
+| Debug APK assembly | Successful | Not evidence of store-release readiness |
 | Android lint | **0 errors, 62 warnings** | Warnings remain |
-| Emulator navigation checks | Notifications, app drawer, scrolling, and paused-action blocking checked | Direct-action checks, not camera-driven gaze tests |
-| Samsung S23 validation | Pending in the report | Do not claim completed device coverage |
-| Android instrumentation test | Not run; existing test references removed `ITrackerEngine` | Remaining test-maintenance gap |
+| Emulator navigation checks | Notifications, app drawer, scrolling, and paused-action blocking checked | Direct-action checks, not camera-driven gaze evaluation |
+| Samsung S23 validation | Pending in the verification report | Do not claim completed target-device coverage without additional evidence |
+| Existing Android instrumentation test | Not run; references removed `ITrackerEngine` | Test-maintenance gap remains |
 
-The calibration/selection report separately documents 254 passing unit tests and successful debug assembly for v77. Coverage includes brief dwell pauses, neighbouring-target cancellation, long uncertainty, duplicate clicks, and post-gap filtering behavior.
+A separate calibration/selection report documents **254 passing unit tests** and successful debug assembly for v77. Coverage includes brief dwell pauses, neighbouring-target cancellation, long uncertainty, duplicate clicks, and post-gap filtering.
 
-These counts describe different test runs and must not be added together.
-
-**[CONFIRM: attach or link test output tied to the final evaluated commit/APK. Existing branch reports must not be presented as a newly executed final-build test run.]**
+These counts represent different runs and must not be added together. Neither test count measures human gaze accuracy.
 
 Evidence:
 
-- [Navigation/recovery verification report](https://github.com/snuhcs-course/swpp-2026-project-team-17/blob/378bba9/docs/testing/navigation-recovery/README.md)
-- [Calibration/selection verification report](https://github.com/snuhcs-course/swpp-2026-project-team-17/blob/378bba9/docs/beta-calibration-selection.md)
+- [Navigation/recovery verification](https://github.com/snuhcs-course/swpp-2026-project-team-17/blob/378bba9/docs/testing/navigation-recovery/README.md)
+- [Calibration/selection verification](https://github.com/snuhcs-course/swpp-2026-project-team-17/blob/378bba9/docs/beta-calibration-selection.md)
 
-### 4.4 Public-Release Blockers
+**[CONFIRM: link test reports tied to the final evaluated commit/APK and any subsequent physical-device verification. No new test execution is claimed by this report draft.]**
 
-Based on the available beta evidence, the proposed public-release blockers are:
+### 4.5 Public-Release Blockers
 
-1. Low gaze-selection success and frequent unintended clicks.
-2. Text-entry workflows that still require touch assistance.
-3. Calibration/posture demands that contribute to fatigue.
-4. Incomplete verification of the final build on intended devices and with intended users.
-5. Build-matched telemetry does not yet establish the original crash-free-session and ANR criteria; the planned controlled text-prediction quality, visible-latency and failure-safety criteria remain unverified (Sections 2.2 and 3).
+The available evidence supports the following blockers:
+
+1. Gaze selection and scrolling below the original 80% success targets.
+2. Unintended actions above the permitted average of one per five-minute block.
+3. No respondent reporting completion of both required messages.
+4. A severe calibration/control failure reported by Participant 05.
+5. A reported tutorial-progression failure without verified resolution.
+6. Missing evidence connecting user results, regression tests, and telemetry to the same final build.
+7. **[TEAMMATE: add any independently established AI-quality or reliability blockers.]**
 
 ---
 
 ## 5. Final Readiness Assessment and Hypothetical Action Plan
 
-### 5.1 Readiness Assessment
+### 5.1 Readiness by Area
 
 | Area | Assessment |
 |---|---|
-| Core functionality | Major workflows are implemented, but user-level reliability is insufficient for general public release. |
-| Usability | Setup and recovery/pause tasks were completed by all respondents. Selection, calibration clarity, typing, and fatigue remain concerns. |
-| Stability and performance | Automated checks provide useful evidence. Actual beta-session reliability and performance conclusions depend on the telemetry analysis. |
-| AI quality | Final assessment depends on Section 3. Workflow success must not be treated as standalone AI accuracy. |
-| Accessibility | Touch-dependent resume and reported touch assistance limit independent use by people with restricted hand mobility. |
-| Privacy and security | Server-side provider-key handling and signed installation requests are documented. Final disclosure, consent behavior, telemetry configuration, and operational controls still require release review. |
-| Deployment | Confirm release signing, store version requirements, production configuration, and installation/upgrade behavior for the actual release artifact. Debug-build success alone is insufficient. |
+| Core functionality | Major features exist, but selection, scrolling, and messaging do not meet the original workflow criteria in the available sample. |
+| Onboarding | Installation/setup was reported by all five participants, but full independent B1 completion is not established. |
+| Recovery | All five reported recovery/pause within the time limit. Assistance and external-group classification still require confirmation. |
+| Usability | Calibration retries, small targets, posture sensitivity, and fatigue remain barriers. |
+| Stability and performance | Automated evidence is available; final conclusions require actual session-level telemetry and crash-free reports. |
+| AI quality | To be assessed in Section 3. End-to-end workflow outcomes must not be treated as standalone model accuracy. |
+| Accessibility | Touch assistance and touch-only resume limit independent use for some intended users, even though touch recovery is permitted by B5. |
+| Privacy and security | Data-flow controls are documented, but public-release disclosures, actual consent behavior, telemetry settings, and operational controls require verification. |
+| Deployment | Final signing, version requirements, production configuration, installation, and upgrade behavior require release-artifact verification. |
 
-The server documentation describes signed requests and server-side provider-key storage, but installation proof is not app attestation. It also records that prediction-count limits were disabled by default. These are operational considerations for public deployment, not evidence that an exploit occurred.
+The plan states that telemetry may be enabled by default and that online prediction processes the current draft when the panel is active. Therefore, historical references to an opt-in dialog must not be used as proof of current consent behavior.
 
-[Prediction relay documentation](https://github.com/snuhcs-course/swpp-2026-project-team-17/blob/378bba9/server/vercel/README.md)
+The prediction relay documentation describes server-side provider-key storage and signed requests, while noting that installation proof is not app attestation and prediction-count limits were disabled by default. Public-release review should verify the actual configuration and appropriate abuse/cost controls.
 
-### 5.2 Prioritized Follow-up Plan
+References:
 
-This is a hypothetical post-course plan. Proposed validation work below is not claimed as completed.
+- [Telemetry documentation](https://github.com/snuhcs-course/swpp-2026-project-team-17/blob/378bba9/docs/telemetry.md)
+- [Prediction relay documentation](https://github.com/snuhcs-course/swpp-2026-project-team-17/blob/378bba9/server/vercel/README.md)
 
-| Priority | Action | Rationale | Completion evidence |
+### 5.2 Hypothetical Follow-up Plan
+
+This plan describes future work rather than completed implementation. The original acceptance thresholds remain unchanged.
+
+| Priority | Action | Reason | Verification |
 |---|---|---|---|
-| P0 | Improve gaze-selection stability and accidental-click prevention | Selection is central to all workflows; observed success was 30% | Repeat the planned selection tasks under matched conditions and compare success, unintended actions, and completion time against the original criteria |
-| P0 | Improve independent text entry and editing | Messaging completion remained low and included touch assistance | Record each messaging attempt as unassisted, assisted, failed, or abandoned; verify the planned unassisted-completion target |
-| P0 | Reproduce and resolve tutorial progression failure | A blocked tutorial prevents users from learning subsequent controls | Verify all tutorial steps, exit/re-entry paths, and completion on the supported device/build |
-| P1 | Clarify calibration progress and retry reasons | Participants reported repeated retries and uncertainty | Measure retries, completion time, and whether users can explain the next required action without moderator help |
-| P1 | Reduce posture sensitivity and fatigue | Maintaining the calibrated position was difficult | Evaluate supported distances, angles, lighting, and habitual glasses; compare fatigue and task completion |
-| P1 | Define an accessible pause/resume strategy | Explicit pause currently requires touch to resume | Validate an intentional, reliable resume workflow with intended users or clearly document required caregiver assistance |
-| P1 | Complete device-specific navigation and recovery testing | Emulator direct-action checks do not establish real gaze usability | Execute the documented navigation/recovery cases on target phones and record actual outcomes |
-| P1 | Repair instrumentation tests and rerun final-build regression checks | Existing automated coverage has a documented instrumentation gap | Produce unit, build, lint, and applicable integration/instrumentation reports tied to the release commit |
-| P1 | Validate telemetry and operational monitoring | Reliability and performance need measured evidence | Retain the tested build and reporting period, all started-session outcomes, eligible Android 11+ Firebase-session numerator/denominator and exclusions; verify received events and crash/ANR reports. Assess crash-free sessions >=90% and the original Firebase-session ANR rate <1%. Report usage and operation/outcome-specific mean/p95 timing; label any relay-based alternative separately (Section 2.2). |
-| P1 | Complete privacy/security and deployment review | Public use introduces data-disclosure, cost, and release-configuration requirements | Verify disclosures against actual data flow, review abuse/cost controls, and test the signed release artifact |
-| P2 | Expand evaluation with intended users | Four responses do not establish general usability | Run a documented study with broader device/user coverage and report assistance separately |
+| P1 | Improve gaze selection and scrolling reliability | Both are below the original 80% targets | Repeat B2–B3 with trial-level assistance records; verify at least 80% unassisted success for each and no more than one unintended action per five-minute block on average |
+| P1 | Reproduce the corner-stuck cursor failure | Participant 05 reported severe calibration and control difficulty | Reproduce under recorded device, lighting, distance, and glasses conditions; verify target reachability and B2–B3 outcomes after the fix |
+| P1 | Resolve tutorial progression failure | A blocked tutorial prevents full onboarding | Reproduce the failed step and verify at least 80% of external testers complete full B1 within 15 minutes without live assistance |
+| P1 | Improve independent message composition and sending | No respondent reported both required messages | Verify at least 80% of external testers send both scripted messages within 12 minutes without touch after entering the conversation |
+| P1 | Complete final-build stability and AI verification | Required release criteria remain unverified | Complete Sections 2.2 and 3 against the original thresholds, including crash-free sessions and controlled AI failure checks |
+| P2 | Clarify calibration progress and retry reasons | Users could not tell what remained or why retries were required | Repeat onboarding and collect retry counts, completion time, and comprehension feedback |
+| P2 | Reduce posture burden and fatigue | Maintaining the calibrated angle and distance was difficult | Compare matched posture/distance conditions and fatigue ratings; label any new acceptance criteria as future additions |
+| P2 | Validate navigation and recovery on target devices | Emulator direct actions do not establish real gaze usability | Execute the documented device cases and B5; verify the original 80% within-three-minutes criterion and record assistance separately |
+| P2 | Evaluate an accessible resume option | Current explicit pause requires touch to resume | Test an intentional, reliable alternative with intended users or clearly document caregiver assistance requirements |
+| Release prerequisite | Repair instrumentation tests and link all evidence to the release artifact | Existing coverage contains a known instrumentation gap | Produce applicable unit, integration, instrumentation, build, and lint results tied to the final commit/APK |
+| Release prerequisite | Complete privacy and deployment review | Public distribution introduces disclosure and operational responsibilities | Verify actual data flow, pre-launch information, opt-out behavior, retention, signing, and production settings |
+| Further evaluation | Broaden participant and device coverage | The current sample cannot establish general accessibility effectiveness | Confirm the planned external/in-class split and at least two phone models; include intended users where feasible |
+
+Glasses-related evaluation should use controlled comparisons where appropriate. One participant’s failure must not be generalized to all users who wear glasses.
 
 ### 5.3 Final Conclusion
 
-NoTouch demonstrates the feasibility of gaze-based phone interaction and AI-assisted communication. The project also shows concrete progress in tutorial navigation, text entry, selection handling, and recovery guidance.
+NoTouch shows implementation progress and some successful gaze-based interactions. The updated beta evidence nevertheless does not support general public release.
 
-However, implementation and automated-test success do not establish reliable independent use. Current beta evidence identifies substantial remaining difficulties in target selection, text entry, calibration, and fatigue.
+The original O2 criteria are not met in the available sample, and no respondent reported the two-message completion required by O3. O1 remains insufficiently evidenced, while O4’s recovery component is encouraging but its crash-free component remains unverified.
 
-General public release should therefore be deferred. A future release decision should be based on the original Beta Testing Plan criteria, verified final-build evidence, intended-user evaluation, and the completed telemetry and AI-quality assessments.
+The recommended decision is therefore **No-Go for general public release**, with continued supervised evaluation after addressing the identified blockers. A future release decision should use the original criteria, an identified final build, separately reported participant groups, and complete telemetry and AI-quality evidence.
 
 ---
-
-## Evidence and Submission Checklist
-
-- [ ] Link the submitted Beta Testing Plan and preserve its original thresholds.
-- [ ] Identify the APK actually tested using commit, version, and SHA-256.
-- [ ] Confirm beta dates and in-class/external participant counts.
-- [ ] Upload or link the beta workbook.
-- [x] Insert telemetry analysis and AI-quality evaluation.
-- [ ] Link final-build test reports and relevant issues/PRs.
-- [ ] Distinguish implemented fixes from verified user-level resolutions.
-- [ ] Finalize the release decision consistently across all sections.
-- [x] Publish the report on the team GitHub Wiki.
-- [ ] Export the final Wiki report to PDF for submission.
