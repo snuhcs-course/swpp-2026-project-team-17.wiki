@@ -137,7 +137,7 @@ Five participants completed the beta questionnaire: 1 external, 4 in-class parti
 
 #### Evidence scope and interpretation
 
-The original [Beta Testing Plan](https://github.com/snuhcs-course/swpp-2026-project-team-17/wiki/Beta-Testing-Plan) defines the acceptance criteria below. The implementation provides usage, response-time, tracking, and reliability instrumentation, but the available report evidence does not include a build-matched beta telemetry export with an observation period and session denominator. Accordingly, unavailable measurements are reported as **not established**, not zero or passed. The four beta questionnaires in Section 2.1 are participant-reported workflow evidence; they are not four verified Firebase sessions.
+The original [Beta Testing Plan](https://github.com/snuhcs-course/swpp-2026-project-team-17/wiki/Beta-Testing-Plan) defines the acceptance criteria below. The implementation provides usage, response-time, tracking, and reliability instrumentation, but the available report evidence does not include a build-matched beta telemetry export with an observation period and session denominator. Accordingly, unavailable measurements are reported as **not established**, not zero or passed. The five beta questionnaires in Section 2.1 are participant-reported workflow evidence; they are not five verified Firebase sessions.
 
 | Metric | Original requirement / definition | Available evidence and assessment |
 |---|---|---|
@@ -166,7 +166,7 @@ Telemetry implementation is present, but **quantitative reliability and performa
 
 ### 3.1 Gaze Estimation and Personal Calibration
 
-Beta results show **6/20 successful selections (30%)** and **11/20 successful scrolls (55%)**, below the original **80%** targets for each task. Reported unintended actions averaged **8 clicks** and **3.5 scrolls** per participant's five-minute control block, compared with the planned maximum of **one unintended action per block**. Touch assistance was not identified for every attempt; these figures must not be labelled unassisted success rates.
+Beta results show **7/25 successful selections (28%)** and **11/25 successful scrolls (44%)**, below the original **80%** targets for each task. Reported unintended actions averaged **6.4 clicks** and **2.8 scrolls** per participant's five-minute control block, compared with the planned maximum of **one unintended action per block**. Touch assistance was not identified for every attempt; these figures must not be labelled unassisted success rates.
 
 Feedback about jitter, posture maintenance, repeated calibration and small-target selection indicates remaining difficulties in practical gaze control. These are **end-to-end interaction results**, combining gaze estimates, personal calibration, filtering, UI target size, dwell and gesture handling. They do not isolate model accuracy or establish pixel/angular gaze error. Calibration-fit and same-fixation holdout diagnostics likewise do not replace a controlled post-calibration target test.
 
@@ -174,13 +174,13 @@ The findings do not establish sufficiently reliable gaze control for independent
 
 ### 3.2 AI Text Prediction
 
-Beta participants rated prediction usefulness **3.5/5**, while the messaging workflow succeeded in **4/11 attempts (36.4%)**, including possible touch assistance. These findings suggest that predictions can be useful, but the end-to-end messaging workflow remains difficult. Completion combines prediction quality with gaze selection and text-entry usability; it is not a standalone measure of language-model accuracy.
+Beta participants rated prediction usefulness **3.2/5**, while the messaging workflow succeeded in **4/14 attempts (28.6%)**, including possible touch assistance. These findings suggest that predictions can be useful, but the end-to-end messaging workflow remains difficult. Completion combines prediction quality with gaze selection and text-entry usability; it is not a standalone measure of language-model accuracy.
 
 The original plan specified **10 synthetic Korean prompts, three requests per prompt (30 requests), and two independent raters**. A response is useful only if at least one displayed suggestion scores **2/2 for intent preservation**, **2/2 for Korean fluency**, and passes the **no unwarranted additions** check. Original rater scores should be retained when disagreements are resolved.
 
 | Planned controlled criterion | Original threshold | Evidence and assessment |
 |---|---|---|
-| Useful responses | At least **80% of valid responses** contain a useful suggestion under the rubric. | No prompt-level, two-rater results are supplied. **Not established.** The 3.5/5 questionnaire mean is not this percentage. |
+| Useful responses | At least **80% of valid responses** contain a useful suggestion under the rubric. | No prompt-level, two-rater results are supplied. **Not established.** The 3.2/5 questionnaire mean is not this percentage. |
 | Valid responses | At least **95% of scripted requests** return a valid response. | No 30-request validity record is supplied. **Not established.** If all 30 requests are used, at least 29 valid responses are needed. |
 | Request-to-visible-result latency | Median **≤5 s**, p95 **≤15 s**, on the recorded network. | No visible-result timing series is supplied. **Not established.** Technical HTTP duration is not an equivalent measurement. |
 | Stale suggestions applied after draft changes | **Zero** during controlled checks. | No completed controlled-case record is supplied. **Not established**, rather than zero observed failures. |
@@ -274,7 +274,7 @@ The available evidence supports the following blockers:
 4. A severe calibration/control failure reported by Participant 05.
 5. A reported tutorial-progression failure without verified resolution.
 6. Missing evidence connecting user results, regression tests, and telemetry to the same final build.
-7. **[TEAMMATE: add any independently established AI-quality or reliability blockers.]**
+7. No additional standalone AI-model defect or measured ANR-rate violation has been independently established. However, the original crash-free-session and Firebase-session ANR criteria, controlled prediction usefulness/validity, visible-result latency, and zero stale-application/draft-loss/unintended-send requirements remain unverified. This is a release-evidence gap, not a claim that these thresholds were measured and failed (Sections 2.2 and 3).
 
 ---
 
@@ -289,7 +289,7 @@ The available evidence supports the following blockers:
 | Recovery | All five reported recovery/pause within the time limit. Assistance and external-group classification still require confirmation. |
 | Usability | Calibration retries, small targets, posture sensitivity, and fatigue remain barriers. |
 | Stability and performance | Automated evidence is available; final conclusions require actual session-level telemetry and crash-free reports. |
-| AI quality | To be assessed in Section 3. End-to-end workflow outcomes must not be treated as standalone model accuracy. |
+| AI quality | Section 3 finds gaze workflow results below the original targets; controlled prediction quality, visible latency and failure-safety acceptance remain unverified. Workflow success and questionnaire ratings are not standalone model-accuracy measurements. |
 | Accessibility | Touch assistance and touch-only resume limit independent use for some intended users, even though touch recovery is permitted by B5. |
 | Privacy and security | Data-flow controls are documented, but public-release disclosures, actual consent behavior, telemetry settings, and operational controls require verification. |
 | Deployment | Final signing, version requirements, production configuration, installation, and upgrade behavior require release-artifact verification. |
@@ -313,7 +313,7 @@ This plan describes future work rather than completed implementation. The origin
 | P1 | Reproduce the corner-stuck cursor failure | Participant 05 reported severe calibration and control difficulty | Reproduce under recorded device, lighting, distance, and glasses conditions; verify target reachability and B2–B3 outcomes after the fix |
 | P1 | Resolve tutorial progression failure | A blocked tutorial prevents full onboarding | Reproduce the failed step and verify at least 80% of external testers complete full B1 within 15 minutes without live assistance |
 | P1 | Improve independent message composition and sending | No respondent reported both required messages | Verify at least 80% of external testers send both scripted messages within 12 minutes without touch after entering the conversation |
-| P1 | Complete final-build stability and AI verification | Required release criteria remain unverified | Complete Sections 2.2 and 3 against the original thresholds, including crash-free sessions and controlled AI failure checks |
+| P1 | Complete final-build stability and AI verification | Required release criteria remain unverified | Collect build-matched started-session outcomes and eligible Firebase session/ANR counts; verify crash-free sessions >=90% and the original ANR rate <1%, or explicitly report a non-equivalent relay measure. Run 10 synthetic Korean prompts three times with two raters: useful responses >=80%, valid responses >=95%, visible latency median <=5 s/p95 <=15 s, and zero stale applications, draft loss or prediction-triggered sends. Report usage and technical timing separately (Sections 2.2 and 3). |
 | P2 | Clarify calibration progress and retry reasons | Users could not tell what remained or why retries were required | Repeat onboarding and collect retry counts, completion time, and comprehension feedback |
 | P2 | Reduce posture burden and fatigue | Maintaining the calibrated angle and distance was difficult | Compare matched posture/distance conditions and fatigue ratings; label any new acceptance criteria as future additions |
 | P2 | Validate navigation and recovery on target devices | Emulator direct actions do not establish real gaze usability | Execute the documented device cases and B5; verify the original 80% within-three-minutes criterion and record assistance separately |
