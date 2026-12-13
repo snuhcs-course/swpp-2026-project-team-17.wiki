@@ -2,14 +2,34 @@
 
 ## Table of Contents
 
-* [Document Revision History](Requirements-and-Specifications#1-document-revision-history)
-* [Project Abstract](Requirements-and-Specifications#2-project-abstract)
-* [Customer](Requirements-and-Specifications#3-customer)
-* [Competitive Landscape](Requirements-and-Specifications#4-competitive-landscape)
-* [Functional Requirements](Requirements-and-Specifications#5-functional-requirements)
-* [Non-Functional Requirements](Requirements-and-Specifications#6-non-functional-requirements)
-* [User Interface Requirements](Requirements-and-Specifications#7-user-interface-requirements)
-* [Iteration 5 Implementation and Verification Status](Requirements-and-Specifications#8-iteration-5-implementation-and-verification-status)
+## Table of Contents
+
+* [Document Revision History](#1-document-revision-history)
+* [Project Abstract](#2-project-abstract)
+* [Customer](#3-customer)
+* [Competitive Landscape](#4-competitive-landscape)
+* [Functional Requirements](#5-functional-requirements)
+  * [User Stories](#51-user-stories)
+    * [Onboarding and Setup](#-onboarding-and-setup)
+    * [Calibration quality and diagnosis — Iteration 4 contribution](#calibration-quality-and-diagnosis--iteration-4-contribution)
+    * [Calibration quality and review — Iteration 5](#calibration-quality-and-review--iteration-5)
+    * [Clicking](#-clicking)
+    * [Scrolling](#-scrolling)
+    * [Text-entry](#-text-entry)
+    * [Recover from Error](#-recover-from-error)
+    * [Usage Data and Telemetry](#-usage-data-and-telemetry)
+* [Non-Functional Requirements](#6-non-functional-requirements)
+  * [Iteration 5 Measurement and Evaluation](#61-iteration-5-measurement-and-evaluation)
+  * [Privacy and Data Collection](#62-privacy-and-data-collection)
+* [User Interface Requirements](#7-user-interface-requirements)
+  * [Home Screen & Calibration Workflow](#-home-screen--calibration-workflow)
+  * [Clicking](#-clicking-1)
+  * [Scrolling](#-scrolling-1)
+  * [User assisting tool](#user-assisting-tool)
+  * [Text-entry](#-text-entry-1)
+  * [Recovery and Pause](#-recovery-and-pause)
+  * [User Intent Prediction](#-user-intent-prediction)
+* [Iteration 5 Implementation and Verification Status](#8-iteration-5-implementation-and-verification-status)
 
 # 1. Document Revision History
 
