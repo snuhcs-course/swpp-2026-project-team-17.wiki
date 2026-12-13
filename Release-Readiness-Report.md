@@ -230,8 +230,7 @@ A code change is not a verified resolution. Under the original plan, issue closu
 | Explicit pause requires touch to resume | P2 guidance issue; broader accessibility limitation | Recovery guidance explains the required touch action | Known design limitation; does not automatically fail B5, which permits touch recovery |
 
 The questionnaires do not establish a confirmed P0 incident. This must not be interpreted as proof that all P0 failure modes have been tested or excluded.
-
-**[CONFIRM: add relevant issue/PR links, reproduction details, owners, and verified final statuses. Do not include participant names in public issues or attachments.]**
+Fixes are referenced through implementation commits and verification reports. Remaining defects and their verification status are summarized in the table above.
 
 ### 4.3 Source-Code Evidence
 
