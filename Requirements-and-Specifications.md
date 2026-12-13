@@ -21,6 +21,7 @@
 | Rev.4.0 | 2026.11.20 | Added target-user interview findings to Customer; structured and clarified acceptance criteria for onboarding, clicking, scrolling and text entry; documented scroll-mode behaviour and the Easy Control UI. |
 | Rev.4.1 | 2026.11.20 | Added Gyulim's branch-scoped calibration quality, failure feedback and diagnostic requirements; distinguished v29 from the nine-point baseline. |
 | Rev.5.0 | 2026.12.04 | Updated the specification against v76 / 8a1c8e8; revised calibration, edge-bar scrolling, native-editor text assistance and recovery requirements; added telemetry requirements and implementation/verification status informed by Cycle 2 UAT and alpha testing. |
+| Rev 6.0 | 2026.12.13 | Updated the user interface to the most recent one |
 
 # 2. Project Abstract
 
@@ -317,7 +318,9 @@ No API keys or telemetry report-read credentials may be included in the APK, pub
 
 # 7. User Interface Requirements
 
-User interface was designed on Figma and can be accessed through the following [link](https://www.figma.com/design/JroNBA5ddd7cnJrVkefQN7/SWPP?node-id=13-4&t=bAX7UDSTvNGWA5NP-1).
+User interface was designed on Figma and can be accessed through the following [link](https://www.figma.com/design/JroNBA5ddd7cnJrVkefQN7/SWPP?node-id=13-4&t=bAX7UDSTvNGWA5NP-1). Following is the final user design interface currently applied in the application.
+
+<img width=50% alt="Key Features" src="https://github.com/user-attachments/assets/1293be57-f642-4e6c-aa39-f725e1b540f6" />
 
 ## 🏠 Home Screen & Calibration Workflow
 
@@ -336,10 +339,6 @@ After collection, the result view displays internal validation errors and offers
 Applying an available model opens the clicking and scrolling tutorial, except when recalibration returns to the recovery flow. If recalibration is cancelled or fails, the previous in-memory model is retained. Persistent restoration after process termination is not promised by the current implementation.
 
 The home status area should remain stable while live messages and button availability change.
-
-**Historical UI reference:** the image below is retained from the earlier design. Current behaviour follows the version-scoped description above.
-
-<img width=70% alt="Screenshot 2026-10-23 010639" src="https://github.com/user-attachments/assets/14b12352-3a0a-46b5-bba2-0f0f91ce33a5" />
 
 ## 👆 Clicking
 
