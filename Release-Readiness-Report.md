@@ -77,13 +77,65 @@ One participant explicitly reported improvement over alpha testing in selection,
 
 ### 2.2 Quantitative Telemetry Analysis
 
-**[TEAMMATE: insert actual usage, reliability, and performance measurements here, including definitions, observation period, evaluated build, original targets, and missing-data limitations.]**
+#### Evidence scope and interpretation
+
+The original [Beta Testing Plan](https://github.com/snuhcs-course/swpp-2026-project-team-17/wiki/Beta-Testing-Plan) defines the acceptance criteria below. The implementation provides usage, response-time, tracking, and reliability instrumentation, but the available report evidence does not include a build-matched beta telemetry export with an observation period and session denominator. Accordingly, unavailable measurements are reported as **not established**, not zero or passed. The four beta questionnaires in Section 2.1 are participant-reported workflow evidence; they are not four verified Firebase sessions.
+
+| Metric | Original requirement / definition | Available evidence and assessment |
+|---|---|---|
+| Feature usage | Count `feature_usage` by feature and build; distinguish requests from completed tasks. No numerical acceptance threshold. | Instrumentation covers tracking/calibration starts, click/scroll requests, writing, voice input, text insertion, and AI requests. Evaluation-period event counts are not available in the supplied evidence; usage totals are not established. |
+| Technical response time | Report mean and p95 of `response_time.duration_ms` by operation and outcome, including failures. No separate numerical acceptance threshold. | Gesture, text-insertion, and HTTP timing are instrumented. No build-matched event-level distribution is available; mean/p95 are not established. HTTP timing excludes queue/debounce and rendering and cannot establish visible-result latency. |
+| Participant-reported crash-free sessions | At least **90% of all started sessions**. Unknown outcomes remain unknown. | The report does not establish all started sessions and their crash outcomes. Questionnaire completion or successful setup does not prove a crash-free session. Threshold compliance is not established. |
+| Crash reports | Report fatal Java/Kotlin/native failures with build, device/OS and diagnostic context. | Crashlytics/NDK integration is documented. A final-build crash-report export and confirmed device receipt are not supplied; no crash-free claim is made. |
+| Original ANR rate | **<1%**: distinct eligible Firebase sessions containing an ANR / distinct eligible collected Firebase sessions, for the same build and period on Android 11+. | Neither the matched numerator nor denominator is available. The original Firebase-session KPI is not established; absent reports do not mean 0%. |
+| Tracking availability | Missing/stale points per delivered frame and per-window latency, separated by phase. | `gaze_sample` and `gaze_window` provide estimated coordinates and technical diagnostics. No beta aggregate is supplied. These records do not contain actual fixation ground truth. |
+
+#### Alternative ANR measure and collection limitations
+
+The later implementation provides a separate ANR-termination relay: on a subsequent launch, Android 11+ process-exit history identifies ANR terminations, which are associated with recorded process sessions and uploaded to an authenticated endpoint for deduplicated aggregation. Its measure is **ANR-terminated eligible uploaded process sessions / eligible uploaded process sessions**, filtered to the same build and period.
+
+This is an **alternative measure**, not the originally planned Firebase-session ANR rate and not Google Play's user-based rate. It can miss non-terminating ANRs, sessions never uploaded, and terminations not observed on a subsequent launch. Opt-outs, network availability, and bounded local history affect coverage; late uploads can revise results. No matched beta relay export is included here, so no alternative percentage or satisfaction of the original <1% criterion is claimed.
+
+The [telemetry design](https://github.com/snuhcs-course/swpp-2026-project-team-17/wiki/Design-Documentation#329-telemetry-and-reliability-instrumentation) and [implementation notes](https://github.com/snuhcs-course/swpp-2026-project-team-17/blob/378bba9/docs/telemetry.md) document collection and its limits. Firebase configuration must be included in the tested APK; a successful build alone does not prove remote delivery. The local recent-event export retains only 300 in-memory events and is not a complete session archive. Watchdog waits and tracking loss are not OS ANRs. Intentionally induced crash/ANR checks must be excluded from release KPIs.
+
+#### Readiness conclusion and required evidence
+
+Telemetry implementation is present, but **quantitative reliability and performance acceptance remains unverified**. Before a public-release decision, retain the actual tested APK hash/commit, reporting period, eligible session counts, collection exclusions, and received event/report exports. Verify normal events and controlled crash/ANR delivery on a disposable build; then report usage counts and operation/outcome-specific timing from the evaluation build. Calculate the original Firebase KPI only with its required session data, or explicitly document the alternative metric and coverage deviation. An empty dataset must remain “insufficient evidence.”
 
 ---
 
 ## 3. App-specific AI Quality Evaluation
 
-**[TEAMMATE: insert gaze-estimation and text-prediction quality evaluation here. Distinguish controlled evaluation from beta-use evidence and explain whether the AI features are sufficiently reliable for release.]**
+### 3.1 Gaze Estimation and Personal Calibration
+
+Beta results show **6/20 successful selections (30%)** and **11/20 successful scrolls (55%)**, below the original **80%** targets for each task. Reported unintended actions averaged **8 clicks** and **3.5 scrolls** per participant's five-minute control block, compared with the planned maximum of **one unintended action per block**. Touch assistance was not identified for every attempt; these figures must not be labelled unassisted success rates.
+
+Feedback about jitter, posture maintenance, repeated calibration and small-target selection indicates remaining difficulties in practical gaze control. These are **end-to-end interaction results**, combining gaze estimates, personal calibration, filtering, UI target size, dwell and gesture handling. They do not isolate model accuracy or establish pixel/angular gaze error. Calibration-fit and same-fixation holdout diagnostics likewise do not replace a controlled post-calibration target test.
+
+The findings do not establish sufficiently reliable gaze control for independent public use. A matched evaluation should specify intended targets in advance and record successful selections, timeouts, missing tracking, unintended actions and assistance. Earlier single-user pilots (27/30 clicks and 12/12 scroll attempts) used different procedures and remain separate historical evidence; they are not pooled with beta results or used to override them.
+
+### 3.2 AI Text Prediction
+
+Beta participants rated prediction usefulness **3.5/5**, while the messaging workflow succeeded in **4/11 attempts (36.4%)**, including possible touch assistance. These findings suggest that predictions can be useful, but the end-to-end messaging workflow remains difficult. Completion combines prediction quality with gaze selection and text-entry usability; it is not a standalone measure of language-model accuracy.
+
+The original plan specified **10 synthetic Korean prompts, three requests per prompt (30 requests), and two independent raters**. A response is useful only if at least one displayed suggestion scores **2/2 for intent preservation**, **2/2 for Korean fluency**, and passes the **no unwarranted additions** check. Original rater scores should be retained when disagreements are resolved.
+
+| Planned controlled criterion | Original threshold | Evidence and assessment |
+|---|---|---|
+| Useful responses | At least **80% of valid responses** contain a useful suggestion under the rubric. | No prompt-level, two-rater results are supplied. **Not established.** The 3.5/5 questionnaire mean is not this percentage. |
+| Valid responses | At least **95% of scripted requests** return a valid response. | No 30-request validity record is supplied. **Not established.** If all 30 requests are used, at least 29 valid responses are needed. |
+| Request-to-visible-result latency | Median **≤5 s**, p95 **≤15 s**, on the recorded network. | No visible-result timing series is supplied. **Not established.** Technical HTTP duration is not an equivalent measurement. |
+| Stale suggestions applied after draft changes | **Zero** during controlled checks. | No completed controlled-case record is supplied. **Not established**, rather than zero observed failures. |
+| Draft-loss failures | **Zero** during controlled checks. | No completed controlled-case record is supplied. **Not established.** |
+| Sends caused solely by prediction arrival or selection | **Zero** during controlled checks. | No completed controlled-case record is supplied. **Not established.** |
+
+This report does not claim that the planned controlled study was conducted. Automated regression tests can support specific implementation behavior, but do not substitute for semantic ratings, network-specific visible latency, or complete device workflow checks. Offline, timeout and rapid draft-change cases must retain the draft and permit direct input; their final-build outcomes should be recorded separately from language quality.
+
+### 3.3 AI Release Assessment
+
+Neither AI component has sufficient evidence for unrestricted independent use. Gaze interaction falls below the planned task-success thresholds in the observed beta attempts; text predictions have some perceived value, but controlled quality, latency and failure-safety acceptance is not established. These findings support continued supervised evaluation and the report's proposed **No-Go for general public release**.
+
+Further evaluation should separate semantic/fluency errors, unsupported additions, network/latency failures, stale-response or editor-integration defects, and gaze-selection errors. This preserves the distinction between improving the language model's output and improving the interface through which users select that output.
 
 ---
 
