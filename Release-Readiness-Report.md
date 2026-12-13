@@ -37,7 +37,7 @@ All five respondents reported success on the combined recovery/pause item within
 
 The recommended next step is further supervised testing after improving core selection reliability, calibration usability, and independent text entry.
 
-**[CONFIRM: obtain team agreement on the final release decision after incorporating Sections 2.2 and 3.]**
+**Release decision: No-Go for general public release.** Beta results did not meet the original acceptance criteria for gaze selection, scrolling, and messaging. Public release will be deferred until these issues are addressed and improvements are verified through retesting.
 
 ---
 
@@ -262,7 +262,7 @@ Evidence:
 - [Navigation/recovery verification](https://github.com/snuhcs-course/swpp-2026-project-team-17/blob/378bba9/docs/testing/navigation-recovery/README.md)
 - [Calibration/selection verification](https://github.com/snuhcs-course/swpp-2026-project-team-17/blob/378bba9/docs/beta-calibration-selection.md)
 
-**[CONFIRM: link test reports tied to the final evaluated commit/APK and any subsequent physical-device verification. No new test execution is claimed by this report draft.]**
+The team confirmed that the beta participants used the same APK covered by the linked verification report, which documents 300 passing JVM tests, successful debug assembly, and lint results of 0 errors and 62 warnings.
 
 ### 4.5 Public-Release Blockers
 
